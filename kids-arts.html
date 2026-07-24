@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>名画博物馆 🎨</title>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+        --kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Kaiti TC', 'BiauKai', serif;
+        --en:  'Optima', 'Palatino Linotype', 'Palatino', 'Georgia', serif;
+        --bg: #17140f;
+        --gold: #c9a227;
+        --card-bg: #221e17;
+    }
+
+    body {
+        font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        background:
+            radial-gradient(1200px 500px at 50% -100px, rgba(201,162,39,0.13), transparent 70%),
+            linear-gradient(180deg, #1c1812 0%, #17140f 45%, #12100c 100%);
+        min-height: 100vh;
+        padding-bottom: 60px;
+        color: #efe9dc;
+    }
+
+    header { text-align: center; padding: 54px 20px 26px; }
+    header .page-nav { margin-bottom: 18px; }
+    header .page-nav a {
+        display: inline-block;
+        color: rgba(239,233,220,0.65);
+        text-decoration: none;
+        font-size: 0.85em;
+        border: 1px solid rgba(201,162,39,0.35);
+        padding: 6px 18px; border-radius: 20px;
+        transition: background 0.18s, color 0.18s;
+    }
+    header .page-nav a:hover { background: rgba(201,162,39,0.14); color: #f0d98c; }
+    header .site {
+        font-family: var(--en);
+        font-size: 0.85em; letter-spacing: 3px;
+        color: rgba(239,233,220,0.45); text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+    header h1 {
+        font-family: var(--kai);
+        font-size: clamp(2em, 5.5vw, 3.4em);
+        letter-spacing: 6px;
+        color: #f5efe2;
+        text-shadow: 0 3px 14px rgba(0,0,0,0.6);
+        margin-bottom: 14px;
+    }
+    header .sub {
+        font-size: clamp(0.95em, 2.4vw, 1.15em);
+        color: rgba(239,233,220,0.75);
+        line-height: 1.7;
+    }
+    header .theme-chip {
+        display: inline-block; margin-top: 20px;
+        font-family: var(--kai); font-size: 1.15em; letter-spacing: 2px;
+        color: #f0d98c;
+        border: 1.5px solid rgba(201,162,39,0.55);
+        background: rgba(201,162,39,0.12);
+        padding: 8px 30px; border-radius: 30px;
+    }
+
+    .section-banner { text-align: center; margin: 44px 0 20px; }
+    .section-banner span {
+        display: inline-block;
+        font-family: var(--kai);
+        color: #e8ddc4; font-size: 1.25em; font-weight: 700; letter-spacing: 3px;
+        padding: 7px 30px; border-radius: 30px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(201,162,39,0.3);
+    }
+    .section-intro {
+        max-width: 720px;
+        margin: 0 auto 26px;
+        padding: 0 24px;
+        text-align: center;
+        font-family: var(--kai);
+        font-size: clamp(0.88em, 2.1vw, 1em);
+        line-height: 1.8;
+        color: rgba(239,233,220,0.78);
+    }
+
+    /* iPhoto 风格：正方形卡片铺满、极窄缝隙，名称 overlay 在图上 */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 3px;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 3px;
+    }
+    @media (max-width: 640px) {
+        .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 2px; padding: 0 2px; }
+    }
+
+    .card {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        cursor: pointer;
+        background: #0d0c09;
+        user-select: none;
+        touch-action: manipulation;
+    }
+    .card .thumb {
+        width: 100%; height: 100%;
+        object-fit: cover; display: block;
+        transition: transform 0.35s ease;
+    }
+    .card:hover .thumb { transform: scale(1.07); }
+    .card:active .thumb { transform: scale(1.02); }
+
+    .card .badge {
+        position: absolute; top: 6px; right: 6px;
+        width: 26px; height: 26px; border-radius: 50%;
+        background: rgba(10,9,6,0.45);
+        -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.05em; line-height: 1;
+    }
+
+    .card .overlay {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 22px 10px 8px;
+        background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.45) 60%, transparent 100%);
+        pointer-events: none;
+    }
+    .card .cname {
+        font-family: var(--kai);
+        font-size: clamp(0.78em, 2.3vw, 1.05em); font-weight: 700; color: #f9f4e6;
+        line-height: 1.25;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .card .artist {
+        font-size: 0.66em; color: rgba(255,255,255,0.75); margin-top: 2px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+        .card .badge { width: 20px; height: 20px; font-size: 0.82em; top: 4px; right: 4px; }
+        .card .overlay { padding: 16px 6px 6px; }
+        .card .artist { display: none; }
+    }
+
+    /* ── 展厅 / 沉浸式纵向时间瀑布 ── */
+    .explorer-controls {
+        position: sticky; top: 0; z-index: 100;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        gap: 10px 18px; padding: 11px 16px;
+        background: rgba(23,20,15,0.94); border-top: 1px solid rgba(201,162,39,0.18);
+        border-bottom: 1px solid rgba(201,162,39,0.3);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .control-group { display: flex; align-items: center; gap: 7px; }
+    .control-label { color: rgba(239,233,220,0.58); font-size: 0.78em; margin-right: 2px; }
+    .control-btn {
+        min-height: 36px; border: 1px solid rgba(201,162,39,0.35); border-radius: 18px;
+        padding: 6px 14px; color: rgba(239,233,220,0.78); background: rgba(255,255,255,0.035);
+        font: inherit; font-size: 0.84em; cursor: pointer; transition: 0.18s ease;
+    }
+    .control-btn:hover { color: #fff4ca; border-color: rgba(201,162,39,0.7); }
+    .control-btn[aria-pressed="true"] { color: #1b170d; background: #e1bd48; border-color: #e1bd48; font-weight: 700; }
+    .discovery-controls { display: flex; align-items: center; gap: 7px; }
+    .discovery-btn { color: #f5e7bd; }
+    .control-btn:focus-visible, .timeline-card:focus-visible, .timeline-viewport:focus-visible, .card:focus-visible,
+    .timeline-exit:focus-visible, .timeline-search:focus-visible, .timeline-zoom button:focus-visible,
+    .search-close:focus-visible, .search-input:focus-visible, .search-chip:focus-visible, .search-result:focus-visible {
+        outline: 3px solid #f1d46e; outline-offset: 3px;
+    }
+
+    /* ── 馆藏查找 ── */
+    .collection-search[hidden] { display: none; }
+    .collection-search {
+        position: fixed; inset: 0; z-index: 850;
+        display: grid; place-items: center; padding: max(18px, env(safe-area-inset-top, 0px)) 18px max(18px, env(safe-area-inset-bottom, 0px));
+        background: rgba(5,4,3,0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .search-shell {
+        width: min(1040px, 100%); max-height: min(860px, 92vh); overflow: hidden;
+        display: flex; flex-direction: column; border: 1px solid rgba(201,162,39,0.42); border-radius: 24px;
+        background: linear-gradient(155deg, #252018 0%, #14110d 75%); box-shadow: 0 24px 80px rgba(0,0,0,0.64);
+    }
+    .search-head { display: flex; align-items: center; gap: 12px; padding: 20px 22px 12px; }
+    .search-head h2 { font-family: var(--kai); font-size: 1.45em; letter-spacing: 2px; color: #f5e8bd; }
+    .search-head p { margin-left: auto; color: rgba(239,233,220,0.5); font-size: 0.76em; }
+    .search-close {
+        min-width: 58px; height: 40px; padding: 0 13px; flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.16); border-radius: 20px;
+        background: rgba(255,255,255,0.06); color: white; font: inherit; font-size: 0.82em; cursor: pointer;
+    }
+    .search-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 0 22px 14px; }
+    .search-field { position: relative; display: block; }
+    .search-input {
+        width: 100%; min-height: 50px; padding: 11px 74px 11px 16px;
+        border: 1px solid rgba(201,162,39,0.38); border-radius: 16px;
+        background: rgba(255,255,255,0.06); color: #fff8e6; font: inherit; font-size: 1em;
+    }
+    .search-input::placeholder { color: rgba(239,233,220,0.44); }
+    .search-shortcut {
+        position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
+        padding: 2px 8px; border: 1px solid rgba(255,255,255,0.16); border-radius: 7px;
+        color: rgba(239,233,220,0.48); font-size: 0.72em; pointer-events: none;
+    }
+    .search-random {
+        min-height: 50px; padding: 10px 18px; border: 1px solid rgba(201,162,39,0.48); border-radius: 16px;
+        background: rgba(201,162,39,0.13); color: #f5e5ad; font: inherit; cursor: pointer;
+    }
+    .search-filters {
+        display: flex; gap: 7px; overflow-x: auto; padding: 0 22px 12px; scrollbar-width: none;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .search-filters::-webkit-scrollbar { display: none; }
+    .search-chip {
+        flex: 0 0 auto; min-height: 34px; padding: 6px 11px; border: 1px solid rgba(201,162,39,0.25); border-radius: 17px;
+        background: rgba(255,255,255,0.035); color: rgba(239,233,220,0.72); font: inherit; font-size: 0.78em; cursor: pointer;
+    }
+    .search-chip[aria-pressed="true"] { color: #1b170d; background: #e1bd48; border-color: #e1bd48; font-weight: 700; }
+    .search-status { padding: 12px 22px 9px; color: rgba(239,233,220,0.58); font-size: 0.8em; }
+    .search-results {
+        min-height: 180px; overflow: auto; display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+        gap: 10px; padding: 0 22px 24px; overscroll-behavior: contain;
+    }
+    .search-result {
+        min-width: 0; display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 10px; align-items: center;
+        padding: 7px; border: 1px solid rgba(255,255,255,0.1); border-radius: 13px;
+        background: rgba(255,255,255,0.035); color: #efe9dc; text-align: left; cursor: pointer;
+    }
+    .search-result:hover { border-color: rgba(201,162,39,0.65); background: rgba(201,162,39,0.08); }
+    .search-result img { width: 74px; height: 74px; display: block; object-fit: cover; border-radius: 9px; background: #0b0a08; }
+    .search-result-copy { min-width: 0; }
+    .search-result-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--kai); font-weight: 700; color: #fff7df; }
+    .search-result-artist, .search-result-meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+    .search-result-artist { color: rgba(239,233,220,0.72); font-size: 0.74em; }
+    .search-result-meta { color: #d4b858; font-size: 0.67em; }
+    .search-empty { grid-column: 1 / -1; padding: 56px 18px; text-align: center; color: rgba(239,233,220,0.58); line-height: 1.8; }
+    body.search-mode { overflow: hidden; }
+    .timeline-search {
+        flex: 0 0 auto; min-height: 40px; padding: 7px 12px; border: 1px solid rgba(201,162,39,0.4); border-radius: 20px;
+        background: rgba(255,255,255,0.05); color: #f5e7bd; font: inherit; cursor: pointer;
+    }
+
+    @media (max-width: 900px) { .search-results { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (max-width: 640px) {
+        .collection-search { padding: 0; place-items: stretch; }
+        .search-shell { width: 100%; max-height: none; height: 100%; border: 0; border-radius: 0; padding-top: env(safe-area-inset-top, 0px); }
+        .search-head { padding: 14px 14px 10px; }
+        .search-head h2 { font-size: 1.18em; }
+        .search-head p, .search-shortcut { display: none; }
+        .search-close { margin-left: auto; }
+        .search-tools { grid-template-columns: minmax(0,1fr) auto; padding: 0 14px 10px; gap: 7px; }
+        .search-input { min-height: 46px; padding: 10px 12px; font-size: 0.92em; }
+        .search-random { min-height: 46px; padding: 8px 12px; font-size: 0.82em; }
+        .search-filters { padding: 0 14px 10px; }
+        .search-status { padding: 10px 14px 8px; }
+        .search-results { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; padding: 0 10px max(18px, env(safe-area-inset-bottom, 0px)); }
+        .search-result { display: block; padding: 5px; }
+        .search-result img { width: 100%; height: auto; aspect-ratio: 1 / 0.72; }
+        .search-result-copy { padding: 7px 5px 5px; }
+        .search-result-artist { margin-top: 3px; }
+    }
+
+    #timelineView[hidden], #sections[hidden] { display: none; }
+    body.timeline-mode { overflow: hidden; }
+    #timelineView {
+        position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column;
+        padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+        background: #100e0b; color: #efe9dc;
+    }
+    .timeline-topbar {
+        position: relative; z-index: 80; flex: 0 0 auto; min-height: 62px;
+        display: flex; align-items: center; gap: 12px; padding: 8px 14px;
+        background: rgba(20,17,13,0.97); border-bottom: 1px solid rgba(201,162,39,0.26);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .timeline-exit {
+        flex: 0 0 auto; min-height: 42px; padding: 8px 13px; border: 1px solid rgba(201,162,39,0.4);
+        border-radius: 22px; background: rgba(255,255,255,0.05); color: #f5e7bd; font: inherit; cursor: pointer;
+    }
+    .timeline-heading { min-width: 150px; margin-right: auto; }
+    .timeline-heading h2 { font-family: var(--kai); color: #f5e8bd; letter-spacing: 2px; font-size: 1.15em; line-height: 1.15; }
+    .timeline-summary { color: rgba(239,233,220,0.58); font-size: 0.72em; margin-top: 3px; }
+    .region-controls { flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
+    .region-controls::-webkit-scrollbar { display: none; }
+    .region-controls .control-btn { flex: 0 0 auto; white-space: nowrap; }
+    .timeline-zoom {
+        flex: 0 0 auto; display: grid; grid-template-columns: 38px 54px 38px; align-items: center;
+        border: 1px solid rgba(201,162,39,0.35); border-radius: 22px; overflow: hidden;
+        background: rgba(255,255,255,0.035);
+    }
+    .timeline-zoom button {
+        width: 38px; height: 40px; border: 0; background: transparent; color: #f4e3ad;
+        font-size: 1.35em; cursor: pointer;
+    }
+    .timeline-zoom button:disabled { opacity: 0.28; cursor: default; }
+    .timeline-zoom span { text-align: center; font-size: 0.7em; color: rgba(239,233,220,0.7); }
+    .timeline-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+    .timeline-viewport {
+        position: absolute; inset: 0; overflow: auto; background:
+            radial-gradient(circle at 50% 0, rgba(201,162,39,0.09), transparent 36%), #12100d;
+        cursor: grab; overscroll-behavior: none; scrollbar-color: rgba(201,162,39,0.45) rgba(255,255,255,0.03);
+        touch-action: none;
+    }
+    .timeline-viewport.dragging { cursor: grabbing; user-select: none; }
+    .timeline-canvas {
+        position: relative; min-width: 100%; min-height: 100%; padding-bottom: 90px;
+        --card-w: 106px; --card-h: 112px; --img-h: 72px;
+    }
+    .timeline-column-heads {
+        position: sticky; top: 0; z-index: 45; height: 54px; min-width: 100%;
+        background: linear-gradient(180deg, rgba(18,16,13,0.99) 0%, rgba(18,16,13,0.95) 82%, transparent 100%);
+        border-bottom: 1px solid rgba(255,255,255,0.08); pointer-events: none;
+    }
+    .time-corner {
+        position: sticky; left: 0; z-index: 47; display: flex; align-items: center; height: 48px;
+        width: var(--time-gutter); padding-left: 11px; background: rgba(18,16,13,0.97);
+        color: rgba(239,233,220,0.48); font-family: var(--en); font-size: 0.65em; letter-spacing: 1px;
+    }
+    .region-heading {
+        position: absolute; top: 0; height: 48px; display: flex; align-items: center; justify-content: center; gap: 5px;
+        border-left: 1px solid rgba(255,255,255,0.08); font-family: var(--kai); font-size: 0.78em; color: #f2e4bd;
+    }
+    .region-heading small { color: rgba(239,233,220,0.46); font-family: var(--en); font-size: 0.72em; }
+    .timeline-band {
+        position: relative; border-top: 1px solid rgba(255,255,255,0.07); overflow: visible;
+        background: linear-gradient(90deg, rgba(255,255,255,0.012), transparent 50%, rgba(255,255,255,0.012));
+    }
+    .timeline-band:nth-of-type(odd) { background-color: rgba(255,255,255,0.012); }
+    .region-zone { position: absolute; top: 0; border-left: 1px solid rgba(255,255,255,0.065); border-radius: 0 0 10px 10px; }
+    .region-zone.china { background: rgba(142,72,46,0.035); }
+    .region-zone.korea { background: rgba(79,92,155,0.04); }
+    .region-zone.japan { background: rgba(48,94,106,0.035); }
+    .region-zone.europe { background: rgba(77,72,137,0.035); }
+    .region-zone.america { background: rgba(47,108,76,0.035); }
+    .region-zone.africa { background: rgba(176,111,45,0.04); }
+    .region-zone.west-asia { background: rgba(151,102,52,0.04); }
+    .region-zone.south-asia { background: rgba(164,65,105,0.04); }
+    .region-zone.southeast-asia { background: rgba(39,119,116,0.04); }
+    .time-float {
+        position: sticky; top: 61px; left: 7px; z-index: 30; width: calc(var(--time-gutter) - 13px);
+        display: block; padding: 7px 7px 8px; border-radius: 10px;
+        background: rgba(14,12,9,0.9); border: 1px solid rgba(201,162,39,0.24);
+        box-shadow: 0 4px 18px rgba(0,0,0,0.28); pointer-events: none;
+    }
+    .time-float strong { display: block; color: #f0d77f; font-family: var(--en); font-size: 0.75em; white-space: nowrap; }
+    .time-era { display: block; margin-top: 4px; color: rgba(239,233,220,0.62); font-family: var(--kai); font-size: 0.61em; line-height: 1.35; }
+    .timeline-gap {
+        position: relative; height: 34px; border-top: 1px dashed rgba(201,162,39,0.2); border-bottom: 1px dashed rgba(201,162,39,0.12);
+        background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.012), rgba(255,255,255,0.012) 5px, transparent 5px, transparent 10px);
+    }
+    .timeline-gap span {
+        position: sticky; left: 10px; display: inline-block; margin: 7px 0 0; padding: 2px 7px;
+        border-radius: 8px; background: #12100d; color: rgba(239,233,220,0.42); font-size: 0.61em;
+    }
+    .timeline-card {
+        position: absolute; width: var(--card-w); height: var(--card-h); overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 0;
+        color: white; background: #0b0a08; cursor: pointer; text-align: left;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.34); transition: transform 0.16s, border-color 0.16s;
+    }
+    .timeline-card:hover { transform: translateY(-2px); border-color: rgba(241,212,110,0.85); z-index: 25; }
+    .timeline-card img { display: block; width: 100%; height: var(--img-h); object-fit: cover; pointer-events: none; }
+    .timeline-card-copy { display: block; padding: 5px 6px; pointer-events: none; }
+    .timeline-card-title, .timeline-card-meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .timeline-card-title { font-family: var(--kai); font-size: 0.7em; font-weight: 700; color: #fff8e4; }
+    .timeline-card-meta { margin-top: 2px; font-size: 0.56em; color: rgba(255,255,255,0.63); }
+    .card-year {
+        position: absolute; top: 4px; left: 4px; padding: 2px 5px; border-radius: 7px;
+        background: rgba(7,6,4,0.72); color: #f5d97a; font-family: var(--en); font-size: 0.55em;
+        -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); pointer-events: none;
+    }
+    .movement-chip {
+        position: absolute; top: calc(var(--img-h) - 18px); right: 4px; max-width: calc(100% - 8px);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 5px; border-radius: 7px;
+        background: rgba(72,55,119,0.82); color: rgba(255,255,255,0.88); font-size: 0.5em; pointer-events: none;
+    }
+    .timeline-canvas.zoom-overview .timeline-card-copy { display: none; }
+    .timeline-canvas.zoom-overview .movement-chip { width: 8px; height: 8px; padding: 0; border-radius: 50%; top: auto; right: 4px; bottom: 4px; font-size: 0; }
+    .timeline-canvas.zoom-context .timeline-card-meta { display: none; }
+    .timeline-empty { padding: 90px 20px; text-align: center; color: rgba(239,233,220,0.62); }
+    .timeline-overview {
+        position: absolute; z-index: 65; top: 64px; right: 7px; bottom: 14px; width: 42px;
+        border: 1px solid rgba(201,162,39,0.3); border-radius: 13px; background: rgba(12,10,8,0.84);
+        box-shadow: 0 5px 22px rgba(0,0,0,0.42); overflow: hidden; touch-action: none; cursor: pointer;
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .overview-track { position: absolute; inset: 7px; }
+    .overview-dot { position: absolute; width: 3px; height: 3px; border-radius: 50%; opacity: 0.8; }
+    .overview-dot.china { background: #d77c5d; }
+    .overview-dot.korea { background: #8797dc; }
+    .overview-dot.japan { background: #69b6c3; }
+    .overview-dot.europe { background: #9c90e2; }
+    .overview-dot.america { background: #67bd83; }
+    .overview-dot.africa { background: #e0a14e; }
+    .overview-dot.west-asia { background: #c68b55; }
+    .overview-dot.south-asia { background: #d36a9b; }
+    .overview-dot.southeast-asia { background: #4db8ad; }
+    .overview-window {
+        position: absolute; left: 3px; right: 3px; min-height: 18px; border: 1.5px solid #f0cf62;
+        border-radius: 7px; background: rgba(240,207,98,0.12); pointer-events: none;
+    }
+    .timeline-gesture-hint {
+        position: absolute; z-index: 64; left: 50%; bottom: 12px; transform: translateX(-50%);
+        padding: 6px 12px; border-radius: 14px; background: rgba(11,9,7,0.75);
+        color: rgba(239,233,220,0.55); font-size: 0.66em; white-space: nowrap; pointer-events: none;
+        transition: opacity 0.25s;
+    }
+    .timeline-stage.interacted .timeline-gesture-hint { opacity: 0; }
+
+    @media (max-width: 760px) {
+        .explorer-controls { justify-content: flex-start; gap: 8px; padding: 9px 10px; overflow-x: auto; flex-wrap: nowrap; }
+        .control-group { flex: 0 0 auto; }
+        .control-label { display: none; }
+        .control-btn { min-height: 42px; border-radius: 22px; padding: 7px 11px; }
+        .timeline-topbar { min-height: 108px; flex-wrap: wrap; gap: 6px 9px; padding: 7px 8px; }
+        .timeline-exit { min-height: 40px; padding: 7px 10px; }
+        .timeline-heading { min-width: 115px; flex: 1 1 auto; }
+        .timeline-heading h2 { font-size: 1em; }
+        .timeline-zoom { order: 4; margin-left: 0; grid-template-columns: 36px 48px 36px; }
+        .timeline-zoom button { width: 36px; height: 38px; }
+        .timeline-search { min-height: 38px; padding: 6px 10px; font-size: 0.82em; }
+        .region-controls { order: 3; flex: 1 1 calc(100% - 138px); min-width: 0; }
+        .region-controls .control-btn { min-height: 36px; padding: 5px 10px; font-size: 0.77em; }
+        .timeline-overview { top: 55px; right: 4px; bottom: 8px; width: 36px; border-radius: 11px; }
+        .timeline-gesture-hint { bottom: 8px; font-size: 0.6em; }
+        .time-float { top: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .control-btn, .timeline-card, .card .thumb { transition: none; }
+    }
+
+    footer {
+        text-align: center; margin-top: 54px; padding: 0 20px;
+        font-size: 0.82em; color: rgba(239,233,220,0.4); line-height: 1.9;
+    }
+    footer a { color: rgba(232,207,127,0.7); text-decoration: none; }
+
+    /* ── 全屏画作 Modal ── */
+    #overlay {
+        display: none; position: fixed; inset: 0;
+        background: #060605; z-index: 900;
+    }
+    #overlay.open { display: block; }
+
+    .modal-img-wrap {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .modal-img-wrap img {
+        width: 100%; height: 100%;
+        object-fit: contain; display: block;
+    }
+    .modal-img-wrap.native {
+        display: block; overflow: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-x pan-y;
+        cursor: grab;
+        -webkit-overflow-scrolling: touch;
+    }
+    .modal-img-wrap.native.dragging { cursor: grabbing; }
+    .modal-img-wrap.native img {
+        width: auto; height: auto;
+        max-width: none; max-height: none;
+        object-fit: none;
+    }
+    #overlay.native-view .overlay-info,
+    #overlay.native-view .nav-arrow,
+    #overlay.native-view .counter { opacity: 0; pointer-events: none; }
+
+    .overlay-info {
+        position: absolute;
+        top: max(56px, calc(env(safe-area-inset-top, 0px) + 52px));
+        left: max(26px, env(safe-area-inset-left, 0px));
+        max-width: min(46%, 480px);
+        z-index: 6;
+        color: #fff;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+        background: linear-gradient(135deg, rgba(0,0,0,0.62), rgba(0,0,0,0.28));
+        -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+        padding: 18px 24px 20px; border-radius: 16px;
+        transition: opacity 0.25s;
+    }
+    #overlay.info-hidden .overlay-info { opacity: 0; pointer-events: none; }
+    .ov-name {
+        font-family: var(--kai); font-weight: 700; line-height: 1.15;
+        font-size: clamp(1.9em, 4.4vw, 3.2em);
+    }
+    .ov-name .en {
+        display: block; font-family: var(--en); font-weight: 600;
+        font-size: 0.42em; opacity: 0.85; letter-spacing: 0.5px;
+        margin-bottom: 0.25em;
+    }
+    .ov-artist {
+        font-family: var(--kai); font-size: clamp(1.05em, 1.9vw, 1.4em);
+        margin-top: 8px; opacity: 0.95;
+    }
+    .ov-tag {
+        display: inline-block; margin: 10px 8px 12px 0;
+        padding: 3px 14px; border-radius: 20px;
+        font-size: 0.82em; color: #fff;
+        background: rgba(201,162,39,0.75);
+        text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+    .ov-tag.subject { background: rgba(41,110,90,0.85); }
+    .ov-desc {
+        font-family: var(--kai);
+        font-size: clamp(1.12em, 2vw, 1.55em);
+        line-height: 1.75;
+    }
+    .ov-fact {
+        font-family: var(--kai);
+        font-size: clamp(0.98em, 1.6vw, 1.25em);
+        line-height: 1.65; margin-top: 12px; opacity: 0.92;
+    }
+    .ov-src { font-size: 0.74em; opacity: 0.55; margin-top: 14px; font-family: var(--en); }
+    .ov-src a { color: inherit; text-underline-offset: 2px; }
+    @media (max-width: 640px) {
+        .overlay-info {
+            max-width: calc(100% - 32px);
+            left: 16px; right: 16px;
+            top: auto; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+            padding: 14px 18px 16px;
+        }
+        .ov-desc { font-size: 1em; }
+        .ov-fact { font-size: 0.9em; }
+    }
+
+    .btn-close {
+        position: absolute;
+        top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
+        left: 14px;
+        background: rgba(255,255,255,0.14); color: white;
+        border: none; border-radius: 50%;
+        width: 36px; height: 36px; font-size: 1.05em; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        z-index: 12; transition: background 0.2s;
+    }
+    .btn-close:hover { background: rgba(255,255,255,0.3); }
+
+    .btn-info {
+        position: absolute;
+        top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
+        right: 14px;
+        background: rgba(255,255,255,0.14); color: white;
+        border: none; border-radius: 20px;
+        padding: 7px 16px; font-size: 0.9em; cursor: pointer;
+        z-index: 12; transition: background 0.2s;
+    }
+    .btn-info:hover { background: rgba(255,255,255,0.3); }
+
+    .btn-resolution {
+        position: absolute;
+        top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
+        right: 88px;
+        background: rgba(16,16,14,0.72); color: white;
+        border: 1px solid rgba(255,255,255,0.22); border-radius: 20px;
+        padding: 7px 13px; font-size: 0.82em; cursor: pointer;
+        z-index: 12; transition: background 0.2s, opacity 0.2s;
+        white-space: nowrap;
+    }
+    .btn-resolution:hover { background: rgba(255,255,255,0.25); }
+    .btn-resolution[hidden] { display: none; }
+    .btn-resolution:disabled { cursor: wait; opacity: 0.65; }
+    @media (max-width: 640px) {
+        .btn-resolution { right: 82px; padding: 7px 11px; font-size: 0.76em; }
+        .btn-resolution .resolution-size { display: none; }
+    }
+
+    .nav-arrow {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+        border: none; border-radius: 50%;
+        width: 46px; height: 46px; font-size: 1.35em; cursor: pointer;
+        z-index: 10; transition: background 0.2s;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .nav-arrow:hover { background: rgba(255,255,255,0.28); }
+    #prevBtn { left: max(12px, env(safe-area-inset-left, 0px)); }
+    #nextBtn { right: max(12px, env(safe-area-inset-right, 0px)); }
+    @media (max-width: 640px) { .nav-arrow { display: none; } }
+
+    .counter {
+        position: absolute;
+        bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+        right: 18px;
+        font-family: var(--en); font-size: 0.85em;
+        color: rgba(255,255,255,0.55); z-index: 8;
+    }
+    @media (max-width: 640px) { .counter { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+    
+    <div class="site">Art Explorer</div>
+    <h1>🎨 名画博物馆</h1>
+    <p class="sub">从七万多年前的第一道红线,到中国古画、欧洲印象派和现代抽象——跟着图像穿越整部艺术史。<br>点开每一幅,看人类怎样一步步学会画线、讲故事和表达自己!</p>
+    <span class="theme-chip" id="statChip">🖼️ 名画博物馆导览</span>
+</header>
+
+<nav class="explorer-controls" aria-label="名画馆浏览方式">
+    <div class="control-group" aria-label="视图">
+        <span class="control-label">浏览方式</span>
+        <button class="control-btn view-btn" type="button" data-view="gallery" aria-pressed="true">▦ 展厅</button>
+        <button class="control-btn view-btn" type="button" data-view="timeline" aria-pressed="false">↕ 时间轴</button>
+    </div>
+    <div class="discovery-controls" aria-label="馆藏发现">
+        <button class="control-btn discovery-btn search-open" type="button" aria-haspopup="dialog">查找名画</button>
+        <button class="control-btn discovery-btn random-work" type="button">随机看一幅</button>
+    </div>
+</nav>
+
+<section class="collection-search" id="searchPanel" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden>
+    <div class="search-shell">
+        <div class="search-head">
+            <h2 id="searchTitle">查找馆藏</h2>
+            <p>按 / 随时打开</p>
+            <button class="search-close" id="searchClose" type="button" aria-label="关闭馆藏查找">关闭</button>
+        </div>
+        <div class="search-tools">
+            <label class="search-field">
+                <span class="search-shortcut">/</span>
+                <input class="search-input" id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="作品、画家、年代、地域或流派" aria-label="搜索馆藏">
+            </label>
+            <button class="search-random random-work" type="button">随机一幅</button>
+        </div>
+        <div class="search-filters" id="searchFilters" role="group" aria-label="按展厅筛选"></div>
+        <div class="search-status" id="searchStatus" aria-live="polite"></div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</section>
+
+<div id="sections"></div>
+
+<section id="timelineView" aria-labelledby="timelineTitle" hidden>
+    <div class="timeline-topbar">
+        <button class="timeline-exit" id="timelineExit" type="button" aria-label="返回展厅">← 展厅</button>
+        <div class="timeline-heading">
+            <h2 id="timelineTitle">艺术时间瀑布</h2>
+            <div class="timeline-summary" id="timelineSummary" aria-live="polite"></div>
+        </div>
+        <button class="timeline-search search-open" type="button" aria-haspopup="dialog">查找</button>
+        <div class="control-group region-controls" id="regionControls" aria-label="地域筛选"></div>
+        <div class="timeline-zoom" aria-label="时间轴缩放">
+            <button type="button" id="zoomOut" aria-label="缩小时间轴">−</button>
+            <span id="zoomLabel">标准</span>
+            <button type="button" id="zoomIn" aria-label="放大时间轴">＋</button>
+        </div>
+    </div>
+    <div class="timeline-stage">
+        <div class="timeline-viewport" id="timelineViewport" tabindex="0" aria-label="纵向艺术时间轴，可上下左右拖动和双指缩放">
+            <div class="timeline-canvas" id="timelineCanvas"></div>
+        </div>
+        <div class="timeline-overview" id="timelineOverview" aria-label="时间轴鸟瞰导航">
+            <div class="overview-track" id="overviewTrack"></div>
+            <div class="overview-window" id="overviewWindow"></div>
+        </div>
+        <div class="timeline-gesture-hint">上下穿越年代 · 左右看地域 · 双指缩放</div>
+    </div>
+</section>
+
+<footer>
+    <p>画作分别来自 <a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">大都会艺术博物馆 The Met</a>(公共领域 CC0)、
+    <a href="https://digitalarchive.npm.gov.tw" target="_blank" rel="noopener">国立故宫博物院数字典藏</a>(CC0/CC BY 4.0)、
+    <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>(公共领域/知识共享,部分需署名)与
+    <a href="https://www.nature.com" target="_blank" rel="noopener">Nature</a>(开放论文图片按 CC BY 4.0 署名)与
+    <a href="https://www.wikiart.org" target="_blank" rel="noopener">WikiArt</a>(少量现代作品仍在版权期内,仅供本项目非商业自用参考、不对外二次分发)· 中文导览为原创通俗介绍</p>
+    <p>art-explorer · 给孩子看的名画博物馆 · 更多主题馆正在布展中…</p>
+</footer>
+
+<!-- 全屏画作 -->
+<div id="overlay" role="dialog" aria-modal="true" aria-label="作品全屏详情">
+    <div class="modal-img-wrap" id="imgWrap">
+        <img id="bigImg" src="" alt="">
+    </div>
+    <div class="overlay-info" id="ovInfo"></div>
+    <button class="btn-close" id="closeBtn" type="button" aria-label="关闭作品详情" title="关闭 (Esc)">✕</button>
+    <button class="btn-resolution" id="resolutionBtn" type="button" aria-pressed="false" hidden>查看原图</button>
+    <button class="btn-info" id="infoBtn" type="button" aria-pressed="true" title="显示/隐藏介绍">介绍</button>
+    <button class="nav-arrow" id="prevBtn" title="上一幅 (←)">←</button>
+    <button class="nav-arrow" id="nextBtn" title="下一幅 (→)">→</button>
+    <div class="counter" id="counter"></div>
+</div>
+
+<script src="assets/data/arts-expansion-01.js"></script>
+<script>
+const WORKS = [
+  // ── 史前·最初的图像 ──
+  {
+    key: 'blombos_ochre_drawing', section: '史前·最初的图像',
+    cname: '布隆博斯赭石线纹', en: 'Blombos Ochre Drawing',
+    artist: '史前创作者', period: '南非 · 约7.3万年前', tag: '✏️ 第一笔', src: 'Nature · Craig Foster（教育展示）',
+    sourceUrl: 'https://www.nature.com/articles/d41586-018-06657-x',
+    desc: '一块只有几厘米大的石片上,有人用红色赭石“蜡笔”画下几道交叉的线。它不像动物也不像人,却是我们目前发现的最早期绘画痕迹之一。',
+    fact: '这些红线一直延伸到石片断掉的边缘,说明原来的图案可能更大。七万多年前的人已经会挑选颜色、削尖赭石,再有意画出重复的图案。'
+  },
+  {
+    key: 'liang_metanduno_hand_stencils', section: '史前·最初的图像',
+    cname: '梁梅坦杜诺洞穴手印', en: 'Liang Metanduno Hand Stencils',
+    artist: '史前创作者', period: '印度尼西亚 · 至少6.78万年前', tag: '✋ 手印', src: 'Nature 2026 · CC BY 4.0（图2）',
+    sourceUrl: 'https://www.nature.com/articles/s41586-025-09968-y/figures/2',
+    desc: '有人把手贴在洞壁上,再把红色颜料吹到手的四周。手拿开以后,属于那个人的轮廓就留在岩石上,像一句穿越六万多年的“我来过”。',
+    fact: '研究者测的是覆盖在颜料上方的方解石,所以6.78万年只是最低年龄——手印本身可能还要更早。图中左边是洞壁照片,右边是帮助辨认手印的描图。'
+  },
+  {
+    key: 'leang_karampuang_narrative', section: '史前·最初的图像',
+    cname: '人与野猪的故事', en: 'Leang Karampuang Narrative Scene',
+    artist: '史前创作者', period: '印度尼西亚 · 至少5.12万年前', tag: '🐗 故事', src: 'Nature 2024 · CC BY 4.0（图3）',
+    sourceUrl: 'https://www.nature.com/articles/s41586-024-07541-7/figures/3',
+    desc: '一头巨大的苏拉威西野猪旁边,围着几个很小、像人的身影。画面已经褪色,研究者用色彩增强和描线,才让这场五万多年前的相遇重新显现。',
+    fact: '它不是孤零零的一只动物,而是把几个角色放在同一个场面里,让人猜他们正在做什么。因此它被认为是目前已知最早的图像叙事之一。'
+  },
+  {
+    key: 'apollo11_plaque_replica', section: '史前·最初的图像',
+    cname: '阿波罗11号动物石板（复原件）', en: 'Apollo 11 Plaque (Replica)',
+    artist: '史前创作者', period: '纳米比亚 · 距今约6万–4万年', tag: '🪨 石板', src: 'Wikimedia Commons · Thilo Parg · CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Apollo_11_Cave_painting_1.jpg',
+    desc: '两块薄石板拼在一起,红褐色的动物轮廓慢慢出现:它有四条腿,头上像长着角,后腿又有一点像人的腿。你觉得它是什么动物?',
+    fact: '原石板发现于纳米比亚的阿波罗11号岩棚。这里展示的是博物馆复原件的高清照片;原件被带进洞穴保存,说明图像已经可以跟着人移动。'
+  },
+  {
+    key: 'chauvet_lion_panel', section: '史前·最初的图像',
+    cname: '肖维洞窟狮群', en: 'Panel of Lions, Chauvet Cave',
+    artist: '史前创作者', period: '法国 · 距今约3.2万–3万年', tag: '🦁 狮群', src: 'Wikimedia Commons · Claude Valette · CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:15_PanneauDesLion(PartieGauche).jpg',
+    desc: '一群洞狮挤在岩壁上,鼻尖都朝着同一个方向。画家用深浅不同的炭线叠出眼睛、耳朵和肩膀,好像整支狮群正悄悄向猎物靠近。',
+    fact: '史前画家会利用岩壁的凹凸当作动物身体,还用重叠的轮廓表现前后和动作。洞穴被落石封住两万年,这些线条才保存得这么完整。'
+  },
+  {
+    key: 'altamira_bison', section: '史前·最初的图像',
+    cname: '阿尔塔米拉野牛（复原图）', en: 'Altamira Bison (Reconstruction)',
+    artist: '史前创作者', period: '西班牙 · 约公元前1.5万–1.2万年', tag: '🐂 野牛', src: 'Wikimedia Commons · Public domain（现代复原图）',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Altamira,_bison.jpg',
+    desc: '一头野牛把腿蜷在圆滚滚的身体下面,红色、黑色和岩石本身的颜色一起组成厚重的毛皮。弯曲的洞顶让它看起来更鼓、更有力量。',
+    fact: '阿尔塔米拉让十九世纪的人第一次认真相信:旧石器时代的人也能创造成熟的艺术。原洞穴非常脆弱,这里采用的是清楚标明身份的现代复原图。'
+  },
+  {
+    key: 'cueva_manos_hands', section: '史前·最初的图像',
+    cname: '手洞的手印墙', en: 'Cueva de las Manos',
+    artist: '巴塔哥尼亚史前创作者', period: '阿根廷 · 距今约1.3万–9500年', tag: '🖐️ 手墙', src: 'Wikimedia Commons · Pablo A. Gimenez · CC BY-SA 2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cueva_de_las_Manos_(6811931046).jpg',
+    desc: '红色、黄色、黑色的手印密密麻麻铺满岩壁,像许多人隔着时间一起挥手。仔细看,大多数都是左手——因为右手可能正拿着吹颜料的小管。',
+    fact: '这里不只有手印,还有原驼和狩猎场面。它把美洲早期猎人的生活与名字都不知道的个人印记,一起留在了巴塔哥尼亚的峡谷里。'
+  },
+
+  // ── 古代文明 ──
+  {
+    key: 'raemkai_east_wall', section: '古代文明',
+    cname: '拉姆凯墓室东墙', en: 'Tomb Chapel of Raemkai: East Wall',
+    artist: '古埃及工匠', period: '埃及 · 约公元前2446–2389年', tag: '🌾 丰收', src: 'The Met · Open Access (CC0)',
+    sourceUrl: 'https://www.metmuseum.org/art/collection/search/577371',
+    desc: '长长的墙面像一册石头漫画:有人收割谷物,有人牵来动物,一排排人物把墓主人希望永远拥有的丰收送进来。',
+    fact: '古埃及图像常把一件事拆成连续的小场面,要从右向左阅读。人物画得多大也不是透视造成的——越重要的人,往往就画得越大。'
+  },
+  {
+    key: 'mawangdui_t_banner', section: '古代文明',
+    cname: '马王堆一号墓T形帛画', en: 'T-shaped Silk Painting from Mawangdui',
+    artist: '西汉画工', period: '中国 · 约公元前168年', tag: '☁️ 宇宙', src: 'Wikimedia Commons · Google Art Project · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:T-shaped_Painting_on_Silk_-_Google_Art_Project.jpg',
+    desc: '一张像大写字母T的丝绸画,从上到下画着天上、人间和地下。太阳里有鸟,月亮里有蟾蜍,墓主人辛追夫人正慢慢走向另一个世界。',
+    fact: '它覆盖在辛追夫人的棺木上,可能像一面引导灵魂的旗帜。两千多年前的画工已经能在薄薄的丝上画出几十个人物、神兽和云气。'
+  },
+  {
+    key: 'boscoreale_room_h', section: '古代文明',
+    cname: '博斯科雷阿莱别墅H室壁画', en: 'Wall Painting from Room H, Boscoreale',
+    artist: '古罗马画工', period: '意大利 · 约公元前50–40年', tag: '🏛️ 幻境', src: 'The Met · Open Access (CC0)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wall_painting_from_Room_H_of_the_Villa_of_P._Fannius_Synistor_at_Boscoreale_MET_DP105944.jpg',
+    desc: '明明只是一面平墙,画家却用柱子、台阶和阴影“打开”了另一座宫殿。站在房间里,会觉得墙壁真的向远处延伸。',
+    fact: '古罗马人把这种湿灰泥壁画画在卧室和客厅里。公元79年维苏威火山掩埋了附近城镇,也意外保存了许多原本很容易损坏的墙画。'
+  },
+
+  // ── 古代壁画·丝路 ──
+  {
+    key: 'ajanta_padmapani', section: '古代壁画·丝路',
+    cname: '持莲花菩萨', en: 'Bodhisattva Padmapani, Ajanta',
+    artist: '阿旃陀石窟画师', period: '印度 · 公元5世纪', tag: '🪷 莲花', src: 'Wikimedia Commons · Abhideo21 · CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Padmapani_Bodhisattva-Ajanta_Caves-Aurangabad-Maharashtra.jpg',
+    desc: '菩萨微微低头,手里捏着一朵蓝莲花。柔软的肩膀、半闭的眼睛和安静的表情,让坚硬洞壁上的人物像正在呼吸。',
+    fact: '阿旃陀石窟既是寺院也是故事画廊。这里的构图、人物和佛教故事沿着丝绸之路传播,影响到中亚、中国、东南亚和日本。'
+  },
+  {
+    key: 'mogao_cave254', section: '古代壁画·丝路',
+    cname: '莫高窟第254窟佛像与壁画', en: 'Mogao Cave 254',
+    artist: '北魏敦煌画工', period: '中国 · 北魏 · 公元386–534年', tag: '🏜️ 敦煌', src: 'Wikimedia Commons · CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sculpture_and_mural_from_cave_254._Pillar_and_north_wall._Northern_Wei._Mogao.jpg',
+    desc: '佛像、菩萨、飞天和一个个故事场面从墙壁一直铺到屋顶,整座洞窟像一本可以走进去的彩色故事书。',
+    fact: '莫高窟位在丝绸之路交会处,画里能同时找到印度、中亚和中国的样子。第254窟属于北魏,比现有馆藏里的唐代作品还早两三百年。'
+  },
+  {
+    key: 'takamatsuzuka_women', section: '古代壁画·丝路',
+    cname: '高松塚古坟女子群像', en: 'Women of Takamatsuzuka Tomb',
+    artist: '飞鸟时代画工', period: '日本 · 7世纪末–8世纪初', tag: '👘 女子', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Takamat1.jpg',
+    desc: '四位女子穿着红、绿、黄色的长裙,手里拿着团扇和礼仪用品。虽然墙面已经斑驳,她们的发型、衣带和安静站姿仍然清清楚楚。',
+    fact: '这座古坟还画有青龙、白虎、日月和星空。人物服装能看出东亚文化交流的痕迹,正好把敦煌壁画与后来的日本绘画连接起来。'
+  },
+
+  // ── 中国古画 ──
+  {
+    key: 'admonitions_scroll_scene', section: '中国古画',
+    cname: '女史箴图（冯婕妤挡熊局部）', en: 'Admonitions Scroll, Lady Feng and the Bear',
+    artist: '传顾恺之', period: '中国 · 现存卷约公元400–700年', tag: '🐻 挡熊', src: 'Wikimedia Commons · British Museum image · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Admonitions_Scroll_Scene_4.jpg',
+    desc: '黑熊突然冲向皇帝,冯婕妤张开双臂挡在前面。画家没有塞满背景,只用细细的线条、人物的动作和彼此距离,就把最紧张的一秒留了下来。',
+    fact: '《女史箴图》传统上与顾恺之联系在一起。大英博物馆把现存卷年代定在公元400至700年之间,所以页面没有把它简单说成顾恺之亲笔真迹。'
+  },
+  {
+    key: 'nymph_luo_river_detail', section: '中国古画',
+    cname: '洛神赋图（宋摹本局部）', en: 'Nymph of the Luo River',
+    artist: '传顾恺之原作', period: '中国 · 南宋摹本 · 12–13世纪', tag: '🌊 洛神', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gu_Kaizhi_river_Lo.jpg',
+    desc: '曹植站在洛水边,远远望见衣带飘动的洛神。人物会在长卷不同位置再次出现,像翻开一幅没有格线的连环画,一步步读完相遇与离别。',
+    fact: '顾恺之的原作已经失传,今天看到的是后世摹本。画里的细线像春蚕吐丝一样连绵,成为早期中国人物画最有名的视觉语言之一。'
+  },
+  {
+    key: 'spring_excursion', section: '中国古画',
+    cname: '游春图', en: 'Spring Excursion',
+    artist: '传展子虔', period: '中国 · 隋代 · 约600年', tag: '🌸 游春', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Stroll_About_InSpring.jpg',
+    desc: '青山、河流和开花的树铺成一片明亮春色,骑马和乘船的人却小得像豆子。画家第一次让山水不只是人物背后的装饰,而成为真正的主角。',
+    fact: '它常被称为现存最早的独立山水画之一,但作者归属仍有讨论。“人大山小”的旧画法正慢慢转向人在大自然里显得很小的新画法。'
+  },
+  {
+    key: 'emperor_taizong_envoy', section: '中国古画',
+    cname: '步辇图', en: 'Emperor Taizong Receiving the Tibetan Envoy',
+    artist: '传阎立本', period: '中国 · 唐代题材 · 约641年', tag: '🤝 会见', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Receiving_the_Tibetan_Envoy(Bunian_Tu).jpg',
+    desc: '唐太宗坐在宫女抬着的步辇上,左边的使者弯腰行礼。人物大小并不一样:皇帝被画得最大,使者的服装、胡须和姿势则帮助我们分清每个人。',
+    fact: '画面讲的是吐蕃使者到长安迎娶文成公主前的一次会见。现存卷的年代和作者仍有争议,因此这里用“传阎立本”而不是把署名当作确定事实。'
+  },
+  {
+    key: 'five_oxen_detail', section: '中国古画',
+    cname: '五牛图（局部）', en: 'Five Oxen',
+    artist: '韩滉', period: '中国 · 唐代 · 8世纪', tag: '🐂 五牛', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Five_Oxen.jpg',
+    desc: '五头牛没有排成复制粘贴的一队:有的低头吃草,有的回头张望,有的正面盯着你。粗细不同的墨线画出骨头、肌肉和慢吞吞的脾气。',
+    fact: '《五牛图》是极少数流传至今的唐代纸本绘画之一。这里选取能看清牛身笔线的高清局部,完整长卷还带有后世收藏家留下的大量题跋和印章。'
+  },
+  {
+    key: 'court_ladies_silk', section: '中国古画',
+    cname: '捣练图（宋摹本）', en: 'Court Ladies Preparing Newly Woven Silk',
+    artist: '传张萱原作 · 宋代摹本', period: '中国 · 12世纪', tag: '🧵 制衣', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Court_Ladies_Preparing_Newly_Woven_Silk_(%E6%8D%A3%E7%BB%83%E5%9B%BE)_by_Emperor_Huizong_(1082%E2%80%931135).jpg',
+    desc: '宫女们分工捣练、缝纫和熨平丝绸,有人拉紧白绢,还有小女孩好奇地从布下面钻过去。庄重的宫廷画里,藏着许多真实又好玩的劳动细节。',
+    fact: '原作传统上归于唐代张萱,现存波士顿卷被认为是宋代摹本。它让我们看见古代丝绸变成衣服前,需要多少人一起配合。'
+  },
+  {
+    key: 'night_revels_detail', section: '中国古画',
+    cname: '韩熙载夜宴图（听乐局部）', en: 'The Night Revels of Han Xizai',
+    artist: '传顾闳中原作 · 宋代摹本', period: '中国 · 原作五代 · 现存宋摹本', tag: '🎵 夜宴', src: 'Wikimedia Commons · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_edit_(cropped2).jpg',
+    desc: '宾客围坐听琵琶,有人正襟危坐,有人转过头去,每张脸都像在悄悄透露心事。屏风把一场长长的宴会分成几个连续章节。',
+    fact: '传说画家奉命偷偷观察韩熙载的夜生活,回去凭记忆画成长卷。故事未必能完全证实,但画里乐器、家具和动作确实留下了五代生活的丰富线索。'
+  },
+  {
+    key: 'travelers_mountains_streams', section: '中国古画',
+    cname: '溪山行旅图', en: 'Travelers among Mountains and Streams',
+    artist: '范宽', period: '中国 · 北宋 · 约1000年', tag: '⛰️ 巨峰', src: 'Wikimedia Commons · 国立故宫博物院图像 · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E8%B0%BF%E5%B1%B1%E8%A1%8C%E6%97%85%E5%9B%BE%E8%BD%B4.%E6%BA%AA%E5%B1%B1%E8%A1%8C%E6%97%85%E5%9B%BE.%E5%AE%8B.%E8%8C%83%E5%AE%BD.%E7%BB%A2%E6%9C%AC%E6%B5%85%E8%AE%BE%E8%89%B2.%E5%8F%B0%E5%8C%97%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2%E8%97%8F.jpg',
+    desc: '一座巨峰几乎顶到画外,瀑布从高处落下。再往山脚仔细找,才看见小小的旅人和驴队——人只占一点点,山却像整个世界。',
+    fact: '范宽把北方山石画得又厚又重,还把自己的名字藏在树丛里。它与《早春图》并列为北宋“巨碑式山水”的代表。'
+  },
+  {
+    key: 'early_spring_guo_xi', section: '中国古画',
+    cname: '早春图', en: 'Early Spring',
+    artist: '郭熙', period: '中国 · 北宋 · 1072年', tag: '🌫️ 早春', src: 'Wikimedia Commons · 国立故宫博物院图像 · Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E9%83%AD%E7%86%99%E6%97%A9%E6%98%A5%E5%9C%96_%E8%BB%B8.png',
+    desc: '冬天刚刚松开手,山谷里的水和雾开始流动。近处树枝清楚,远处山峰藏进云气,一条弯弯曲曲的路把眼睛带进画面深处。',
+    fact: '郭熙提出看山可以有“高远、深远、平远”不同方向。《早春图》让一个平面同时装下仰望高峰、穿进山谷和望向远方的感觉。'
+  },
+  {
+    key: 'qingming_river_detail', section: '中国古画',
+    cname: '清明上河图（虹桥局部）', en: 'Along the River During the Qingming Festival',
+    artist: '张择端', period: '中国 · 北宋 · 约1110年', tag: '🌉 汴京', src: 'Wikimedia Commons · Public domain（原卷局部）',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%98%8E%E4%B8%8A%E6%B2%B3%E5%9B%BE.jpg',
+    desc: '一艘大船快要撞上虹桥,船工放下桅杆、岸上人挥手大喊,桥顶却还有人忙着看热闹和做买卖。安静的画卷突然像电影最紧张的一幕。',
+    fact: '原卷长约5.3米,画了八百多个各色人物。这里选虹桥附近的高清局部,它把船只、商铺、交通和北宋汴京的日常生活压进同一个繁忙现场。'
+  },
+  {
+    key: 'thousand_li_section', section: '中国古画',
+    cname: '千里江山图（局部）', en: 'A Thousand Li of Rivers and Mountains',
+    artist: '王希孟', period: '中国 · 北宋 · 1113年', tag: '💙 青绿', src: 'Wikimedia Commons · Public domain（故宫藏卷局部）',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_Thousand_Li_of_Rivers_and_Mountains_Section_1.jpg',
+    desc: '石青和石绿把山峰染成宝石一样的蓝绿色,山脚下却藏着桥、房屋、渔船和弯弯的小路。远看气势很大,靠近又能发现一个个小故事。',
+    fact: '王希孟完成这卷画时大约十八岁,整卷接近十二米长。矿物颜料过了九百多年仍然明亮,却不是把所有山涂成同一种颜色,而是层层叠出光和距离。'
+  },
+  {
+    key: 'qiao_hua_autumn_detail', section: '中国古画',
+    cname: '鹊华秋色图（局部）', en: 'Autumn Colors on the Qiao and Hua Mountains',
+    artist: '赵孟頫', period: '中国 · 元代 · 1295年', tag: '🍂 记忆', src: 'Wikimedia Commons · Public domain（国立故宫博物院藏卷局部）',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chao_Meng-fu_Couleurs_d%27automne_sur_les_monts_Qiao_et_Hua.jpg',
+    desc: '两座形状不同的山隔着平原遥遥相望,小树和房屋散落其间。它不像从高处拍下的真实风景,更像画家把朋友故乡的样子重新整理成一段清楚的记忆。',
+    fact: '赵孟頫画给从未回过济南故乡的朋友周密。画中一圆一尖的鹊山、华不注山,开启了元代文人借古老画法表达个人心意的新方向。'
+  },
+  {
+    key: 'fuchun_mountains_detail', section: '中国古画',
+    cname: '富春山居图（无用师卷局部）', en: 'Dwelling in the Fuchun Mountains',
+    artist: '黄公望', period: '中国 · 元代 · 1347–1350年', tag: '🏞️ 富春江', src: '国立故宫博物院 · CC BY 4.0（IIIF局部）',
+    sourceUrl: 'https://digitalarchive.npm.gov.tw/Collection/Detail/1194?dep=P',
+    desc: '墨色忽浓忽淡,山丘沿着富春江慢慢展开。没有耀眼的青绿,却能从干湿不同的笔触里看见树木、沙洲、村舍和空气的变化。',
+    fact: '这卷画后来遭火烧并断成两段,今天分别收藏在浙江省博物馆和台北故宫。页面展示的是较长“无用师卷”的高清局部。'
+  },
+  {
+    key: 'lofty_mount_lu', section: '中国古画',
+    cname: '庐山高图', en: 'Lofty Mount Lu',
+    artist: '沈周', period: '中国 · 明代 · 1467年', tag: '🎂 贺寿', src: 'Wikimedia Commons · 国立故宫博物院 · CC BY 4.0',
+    sourceUrl: 'https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=3593',
+    desc: '高山、瀑布和层层树林挤满整幅画,山脚只有一位抬头仰望的文人。密密的墨点让山像在潮湿空气里不断生长。',
+    fact: '沈周画它为老师陈宽祝寿,借老师祖籍附近的庐山比喻崇高品格。这既是一幅山水画,也是一张巨大而郑重的生日贺卡。'
+  },
+  {
+    key: 'han_palace_spring', section: '中国古画',
+    cname: '汉宫春晓图（局部）', en: 'Spring Morning in the Han Palace',
+    artist: '仇英', period: '中国 · 明代 · 16世纪', tag: '🏯 宫苑', src: 'Wikimedia Commons · Public domain（国立故宫博物院藏卷局部）',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Spring_Morning_in_the_Han_Palace_(%E6%B1%89%E5%AE%AB%E6%98%A5%E6%99%93%E5%9B%BE).jpg',
+    desc: '春天的宫苑里,人们下棋、奏乐、画画、照看花草,屋檐和回廊把许多小场景连接起来。每走几步,都像打开一间新的故事房。',
+    fact: '画名说“汉宫”,人物和建筑却带着明代想象。仇英用工整细密的线条和鲜艳设色,把一百多位人物组织进长卷而不显得混乱。'
+  },
+  {
+    key: 'hangan_night_shining_white', section: '中国古画',
+    cname: '照夜白', en: 'Night-Shining White',
+    artist: '韩干', period: '唐代 · 约750年', tag: '🐴 马', src: 'The Met · Open Access (CC0)',
+    desc: '这匹马叫"照夜白",是一千二百多年前唐朝皇帝最心爱的宝马。你看它瞪大眼睛、鬃毛都竖起来了,正拴在柱子上使劲挣扎,好像下一秒就要挣脱飞跑!',
+    fact: '画马大师韩干天天泡在马厩里看马,所以他画的马像活的一样。传说这匹马跑起来快得像一道白光,连黑夜都能照亮,所以叫"照夜白"。'
+  },
+  {
+    key: 'zhaomengfu_grooms_horses', section: '中国古画',
+    cname: '人马图', en: 'Grooms and Horses',
+    artist: '赵孟頫', period: '元代 · 1296年', tag: '🐴 马', src: 'The Met · Open Access (CC0)',
+    desc: '马夫牵着骏马,慢悠悠地走着。马的肚子圆圆的、毛色亮亮的,一看就被照顾得很好。',
+    fact: '这幅画是"祖孙三代接力画"——赵孟頫画完一段,他的儿子、孙子后来又各画了一段,一家三代人的马都在同一卷画里!'
+  },
+  {
+    key: 'castiglione_hundred_horses', section: '中国古画',
+    cname: '百骏图(摹本)', en: 'One Hundred Horses',
+    artist: '佚名 · 摹郎世宁', period: '清代 · 约1723年', tag: '🐴 马', src: 'The Met · Open Access (CC0)',
+    desc: '数数看,这里真的有一百匹马!有的在河里游泳,有的躺着打滚,有的追来追去,还有小马紧紧跟着妈妈。',
+    fact: '原版是意大利画家郎世宁画的——他坐船漂洋过海来到中国,在皇宫里当画师,把西方画法和中国画法合到了一起。这一卷是当时的画师照着原版临摹的。'
+  },
+  {
+    key: 'huizong_finches_bamboo', section: '中国古画',
+    cname: '竹禽图', en: 'Finches and Bamboo',
+    artist: '宋徽宗', period: '北宋 · 12世纪初', tag: '🐦 鸟', src: 'The Met · Open Access (CC0)',
+    desc: '两只小鸟站在竹枝上,你看我、我看你,好像在说悄悄话。',
+    fact: '画它的人可不一般——他是皇帝!宋徽宗治理国家不太行,画画却是顶尖高手。他看东西特别仔细,连小鸟的眼睛都用亮亮的漆点出来,凑近看会闪光!'
+  },
+  {
+    key: 'badashanren_fish_rocks', section: '中国古画',
+    cname: '鱼石图', en: 'Fish and Rocks',
+    artist: '八大山人', period: '清代 · 1699年', tag: '🐟 鱼', src: 'The Met · Open Access (CC0)',
+    desc: '快看,这条鱼在翻白眼!八大山人画的鱼和鸟,眼睛总是往上翻,好像在跟谁生闷气。',
+    fact: '他本来是明朝的王爷,后来国家没了,心里难过,就把心情藏进画里。他画画特别"省笔"——随便几笔就是一条鱼,可越看越有味道。'
+  },
+  {
+    key: 'anon_tiger_drinking', section: '中国古画',
+    cname: '虎饮水图', en: 'Tiger Drinking from a Stream',
+    artist: '佚名', period: '清代', tag: '🐯 虎', src: 'The Met · Open Access (CC0)',
+    desc: '大老虎低下头,正在小溪边咕嘟咕嘟喝水。它身上的条纹一圈一圈,画得可真仔细!',
+    fact: '老虎是森林之王,可喝水的时候也跟家里的小猫咪一模一样,轻手轻脚、小心翼翼。'
+  },
+
+  // ── 日本绘画 ──
+  {
+    key: 'jakuchu_hen_rooster', section: '日本绘画',
+    cname: '葡萄双鸡图', en: 'Hen and Rooster with Grapevine',
+    artist: '伊藤若冲', period: '日本 · 1792年', tag: '🐔 鸡', src: 'The Met · Open Access (CC0)',
+    desc: '大公鸡尾巴翘得高高的,带着母鸡在葡萄藤下散步,神气极了!',
+    fact: '画家伊藤若冲在自家院子里养了一大群鸡,天天蹲着看它们,把每一根羽毛都记在心里,所以他画的鸡特别精神。'
+  },
+  {
+    key: 'sosen_monkeys_play', section: '日本绘画',
+    cname: '群猴嬉戏', en: 'Monkeys at Play',
+    artist: '森狙仙', period: '日本 · 18世纪末', tag: '🐵 猴', src: 'The Met · Open Access (CC0)',
+    desc: '一群猴子在树上玩耍打闹:有的倒挂着,有的抱成一团,还有的在挠痒痒,热闹极了!',
+    fact: '森狙仙一辈子最爱画猴子。传说他跑进深山里,跟野猴子住在一起慢慢观察,所以他画的猴子毛茸茸的,好像伸手就能摸到。'
+  },
+  {
+    key: 'toko_cat_spider', section: '日本绘画',
+    cname: '猫与蜘蛛', en: 'Cat Watching a Spider',
+    artist: '大出东皋', period: '日本 · 约1890年', tag: '🐱 猫', src: 'The Met · Open Access (CC0)',
+    desc: '猫咪压低身子、眼睛死死盯着小蜘蛛,马上就要扑上去啦!养过猫的小朋友,一定见过这个熟悉的动作。',
+    fact: '画家只用了黑、白、灰三种颜色,就把猫咪的机灵劲儿全画出来了——这就是水墨画的本事。'
+  },
+
+  // ── 欧洲绘画 ──
+  {
+    key: 'goya_manuel_osorio', section: '新古典与浪漫',
+    cname: '红衣小男孩', en: 'Manuel Osorio Manrique de Zuñiga',
+    artist: '戈雅', period: '西班牙 · 约1788年', tag: '🐦 鸟和猫', src: 'The Met · Open Access (CC0)',
+    desc: '穿红衣服的小男孩用绳子牵着一只喜鹊。快看左边,三只猫正躲在暗处盯着鸟,眼睛瞪得溜圆……好紧张呀!',
+    fact: '这个小男孩当时才四岁左右,是西班牙一位伯爵的儿子。画家戈雅还偷偷开了个玩笑:喜鹊嘴里叼着的小卡片,正是他自己的名片!'
+  },
+  {
+    key: 'bonheur_horse_fair', section: '写实与自然',
+    cname: '马市', en: 'The Horse Fair',
+    artist: '罗莎·博纳尔', period: '法国 · 1852-1855年', tag: '🐴 马', src: 'The Met · Open Access (CC0)',
+    desc: '巴黎卖马的大集市上,一群强壮的骏马又踢又跳,马夫们拉都拉不住,隔着画都能听到马蹄声!',
+    fact: '画家罗莎·博纳尔是一位女画家。她为了近距离观察马,常常换上男装混进马市,前前后后画了三年才完成。真画超级大——五米多宽,比你的房间还宽!'
+  },
+  {
+    key: 'degas_race_horses', section: '印象派',
+    cname: '赛马', en: 'Race Horses',
+    artist: '埃德加·德加', period: '法国 · 约1886年', tag: '🐴 马', src: 'The Met · Open Access (CC0)',
+    desc: '骑手们骑着马,正在赛场上准备比赛。有匹马已经抬起了腿,好像下一秒就要冲出去!',
+    fact: '德加最喜欢画"正在动的东西"——跳舞的人、奔跑的马。这幅画是用彩色粉笔画的,颜色像糖果一样柔柔的。'
+  },
+  {
+    key: 'rousseau_repast_lion', section: '后印象派',
+    cname: '狮子的盛宴', en: 'The Repast of the Lion',
+    artist: '亨利·卢梭', period: '法国 · 约1907年', tag: '🦁 狮', src: 'The Met · Open Access (CC0)',
+    desc: '茂密的大森林里开满了花,仔细找一找——一只狮子正藏在草丛里吃晚餐呢!',
+    fact: '卢梭画了好多热带森林,可他其实从来没去过!他只是常去巴黎的植物园看花草,回家全靠想象画出来。他白天上班、周末画画,大家叫他"星期天画家"。'
+  },
+  {
+    key: 'rousseau_sleeping_gypsy', section: '后印象派',
+    cname: '睡着的吉普赛女人', en: 'The Sleeping Gypsy',
+    artist: '亨利·卢梭', period: '法国 · 1897年', tag: '🦁 狮', src: 'Wikimedia Commons (Public domain)',
+    desc: '沙漠里,一位流浪艺人抱着曼陀罗琴睡得正香,身边放着水罐和手杖。一只狮子悄悄走近,却没有伤害她——月光把整个沙漠照得静悄悄的。',
+    fact: '卢梭最有名的一幅画!他自己说这幅画讲的是"狮子被这个熟睡的人身上的神秘气息迷住了,并没有把她吃掉"。现在收藏在纽约现代艺术博物馆(MoMA)。'
+  },
+  {
+    key: 'mauve_changing_pasture', section: '写实与自然',
+    cname: '换牧场', en: 'Changing Pasture',
+    artist: '安东·莫夫', period: '荷兰 · 约1880年', tag: '🐮 牛', src: 'The Met · Open Access (CC0)',
+    desc: '牧人赶着牛群,慢悠悠地走在乡间小路上。天灰灰的,牛儿们不急不忙——这就是荷兰乡下安安静静的一天。',
+    fact: '悄悄告诉你:大画家梵高是莫夫的亲戚,还跟着他学过画画呢!'
+  },
+
+  // ── 中国古画补充:吴道子·郑板桥 ──
+  {
+    key: 'wudaozi_guanyin', section: '中国古画',
+    cname: '观音像', en: 'Guanyin',
+    artist: '吴道子(传)', period: '唐代风格 · 传世摹本', tag: '🙏 人物', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位观音菩萨衣袂飘飘地站着,线条又细又飘逸,好像风一吹衣服就要飘起来。',
+    fact: '吴道子被称为"画圣",是中国画史上最会画人物的画家之一。他画画速度极快,据说能一天画满一面墙的壁画!可惜他的真迹大多没能留到今天,这幅是后人根据他的风格临摹的。'
+  },
+  {
+    key: 'zhengbanqiao_bamboo', section: '中国古画',
+    cname: '墨竹图', en: 'Bamboo',
+    artist: '郑板桥(郑燮)', period: '清代', tag: '🎋 竹', src: 'Wikimedia Commons (CC0)',
+    desc: '几根竹子挺拔地立着,叶子像一把把小剪刀,简简单单几笔墨,竹子的精神气儿全出来了。',
+    fact: '郑板桥画了一辈子竹子,他说自己画竹子之前要先在心里"胸有成竹"。他还是个大清官,当官时也像竹子一样正直,不怕权贵。'
+  },
+
+  // ── 中国现代 ──
+  {
+    key: 'qibaishi_shrimp', section: '中国现代',
+    cname: '墨虾图', en: 'Shrimp',
+    artist: '齐白石', period: '中国 · 20世纪', tag: '🦐 虾', src: 'Wikimedia Commons (Public domain)',
+    desc: '几只小虾在水里游来游去,虽然只用了墨,却让人觉得虾壳是透明的,好像真的在水里游动!',
+    fact: '齐白石为了画好虾,专门在家里养了一缸虾,天天蹲着观察它们怎么游泳、怎么甩尾巴。他画的虾被公认是几百年来画得最像、最有生气的。'
+  },
+  {
+    key: 'zhangdaqian_lotus', section: '中国现代',
+    cname: '荷花图', en: 'Lotus',
+    artist: '张大千', period: '中国 · 20世纪', tag: '🪷 荷花', src: 'Wikimedia Commons (CC0)',
+    desc: '大片荷叶铺满水面,粉红色的荷花亭亭玉立地开着,墨色和颜色泼洒得像下了一场花瓣雨。',
+    fact: '张大千是个特别爱旅行的画家,走遍了中国的名山大川,还去敦煌临摹壁画三年。晚年他发明了"泼彩"画法——直接把颜料泼到纸上,再顺着形状画,像变魔术一样。'
+  },
+  {
+    key: 'xubeihong_three_horses', section: '中国现代',
+    cname: '三骏图', en: 'Three Galloping Horses',
+    artist: '徐悲鸿', period: '中国 · 1941年', tag: '🐴 马', src: 'Wikimedia Commons (Public domain)',
+    desc: '三匹骏马撒开腿飞奔,鬃毛和尾巴被风吹得高高扬起,几笔墨色就画出了马儿飞奔的速度感。',
+    fact: '徐悲鸿画马前,专门研究了马的骨骼和肌肉结构,把西方绘画的写实功夫和中国水墨结合在一起,所以他画的马既有劲头又有灵气,是他最有名的招牌题材。'
+  },
+  {
+    key: 'xubeihong_horse_1943', section: '中国现代',
+    cname: '立马图', en: 'Standing Horse',
+    artist: '徐悲鸿', period: '中国 · 1943年', tag: '🐴 马', src: 'Wikimedia Commons (Public domain)',
+    desc: '一匹马昂首站立,眼神炯炯有神,寥寥数笔就画出了它挺拔的身姿。',
+    fact: '这幅画完成于抗日战争最艰难的年代,徐悲鸿常常画奔腾的骏马送给前线的将士,希望像马一样勇往直前、永不气馁。'
+  },
+
+  // ── 欧洲古典 ──
+  {
+    key: 'davinci_mona_lisa', section: '文艺复兴',
+    cname: '蒙娜丽莎', en: 'Mona Lisa',
+    artist: '列奥纳多·达·芬奇', period: '意大利 · 约1503-1519年', tag: '🖼️ 人物', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位女士静静地坐着,嘴角带着若有若无的微笑——不管你从哪个角度看她,都感觉她在看着你、对你微笑!',
+    fact: '这幅画达芬奇画了整整十几年,一直到去世前都带在身边反复修改。它现在挂在法国卢浮宫,是全世界参观人数最多的一幅画,每年有几百万人排队就为了看她一眼。'
+  },
+  {
+    key: 'davinci_bear', section: '文艺复兴',
+    cname: '行走的熊', en: 'A Bear Walking',
+    artist: '列奥纳多·达·芬奇', period: '意大利 · 约1482-85年', tag: '🐻 熊', src: 'The Met · Open Access (CC0)',
+    desc: '一只小熊迈着步子慢慢走着,虽然只是几笔银尖笔素描,熊掌踩地的感觉却画得很真实。',
+    fact: '达芬奇不只是画家,还是科学家、发明家。他随身带着素描本,看到什么有趣的动物就画下来研究——这只熊很可能就是他在动物园或马戏团里观察后画的。'
+  },
+  {
+    key: 'michelangelo_sistine', section: '文艺复兴',
+    cname: '西斯廷天顶画', en: 'Sistine Chapel Ceiling',
+    artist: '米开朗基罗', period: '意大利 · 1508-1512年', tag: '⛪ 壁画', src: 'Wikimedia Commons (CC BY 3.0)',
+    desc: '抬头看,整个教堂天花板上画满了顶天立地的人物和故事,颜色鲜艳,场面壮观极了!',
+    fact: '米开朗基罗花了整整四年,天天仰着头站在高高的脚手架上作画,累得脖子都直不起来。这么大一片天花板,他几乎是一个人完成的。'
+  },
+  {
+    key: 'michelangelo_david', section: '文艺复兴',
+    cname: '大卫像', en: 'David',
+    artist: '米开朗基罗', period: '意大利 · 1501-1504年', tag: '🗿 雕像', src: 'Wikimedia Commons (CC BY-SA 4.0)',
+    desc: '一位年轻人站得笔直,眼神坚定地望向远方,浑身的肌肉线条都被雕刻得清清楚楚,好像随时会动起来。',
+    fact: '这尊雕像有5米多高,是用一整块别人挑剩下的大理石雕成的。米开朗基罗说:"雕像本来就藏在石头里,我只是把多余的部分去掉。"'
+  },
+  {
+    key: 'vermeer_pearl_earring', section: '巴洛克',
+    cname: '戴珍珠耳环的少女', en: 'Girl with a Pearl Earring',
+    artist: '约翰内斯·维米尔', period: '荷兰 · 约1665年', tag: '🖼️ 人物', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位少女转过头来看着你,头上包着蓝黄相间的头巾,耳朵上一颗珍珠在发光,眼神清澈又带着一点点惊讶。',
+    fact: '这幅画被称为"北方的蒙娜丽莎"。没人知道画中的女孩是谁,也不知道那颗"珍珠"是不是真的珍珠——这些谜团让这幅画更加迷人。'
+  },
+  {
+    key: 'vermeer_maid_asleep', section: '巴洛克',
+    cname: '沉睡的女仆', en: 'A Maid Asleep',
+    artist: '约翰内斯·维米尔', period: '荷兰 · 约1656-57年', tag: '😴 人物', src: 'The Met · Open Access (CC0)',
+    desc: '一位女仆趴在桌子边睡着了,阳光透过窗户静静地洒在屋子里,整个画面安安静静的,好像能听到她的呼吸声。',
+    fact: '维米尔特别擅长画"光"——他画的阳光好像真的能照进屋子里。他一辈子画得很慢很少,流传下来的作品只有三十几幅,每一幅都被当作宝贝。'
+  },
+
+  // ── 印象派 ──
+  {
+    key: 'monet_water_lily_pond', section: '印象派',
+    cname: '睡莲池', en: 'Water Lily Pond',
+    artist: '克劳德·莫奈', period: '法国 · 约1900年', tag: '🌸 睡莲', src: 'Wikimedia Commons (Public domain)',
+    desc: '一座小小的日式拱桥架在池塘上,池水里开满了粉色的睡莲,绿树的倒影晃啊晃,像做了一个彩色的梦。',
+    fact: '莫奈在自己家的花园里挖了这个池塘,种满了睡莲,然后天天坐在池边画画,一画就是二十多年,一共画了250多幅睡莲!'
+  },
+  {
+    key: 'monet_impression_sunrise', section: '印象派',
+    cname: '印象·日出', en: 'Impression, Sunrise',
+    artist: '克劳德·莫奈', period: '法国 · 1872年', tag: '🌅 日出', src: 'Wikimedia Commons (Public domain)',
+    desc: '橘红色的太阳刚从雾蒙蒙的海面上升起,几条小船的影子在水面上轻轻晃动,颜色朦朦胧胧的,像还没睡醒。',
+    fact: '这幅画的名字后来给一整个画派起了名字——"印象派"!当年有评论家笑话这幅画"只是个印象,还没画完",没想到"印象派"反而成了美术史上最有名的名字之一。'
+  },
+  {
+    key: 'vangogh_starry_night', section: '后印象派',
+    cname: '星月夜', en: 'The Starry Night',
+    artist: '文森特·梵高', period: '荷兰 · 1889年', tag: '✨ 星空', src: 'Wikimedia Commons (Public domain)',
+    desc: '夜空中的星星和月亮像漩涡一样卷动着,连空气都好像在流动,小镇静静地躺在山脚下,只有一棵大树伸向天空。',
+    fact: '梵高画这幅画的时候,正住在法国一家精神病院里养病。他从病房的窗户望向夜空,把心里翻腾的感觉全都画进了这片旋转的星空里。'
+  },
+  {
+    key: 'vangogh_sunflowers', section: '后印象派',
+    cname: '向日葵', en: 'Sunflowers',
+    artist: '文森特·梵高', period: '荷兰 · 1888年', tag: '🌻 向日葵', src: 'Wikimedia Commons (Public domain)',
+    desc: '一大束向日葵插在花瓶里,有的还很新鲜,有的已经低垂下头,金灿灿的黄色几乎要把画布填满。',
+    fact: '梵高特别喜欢黄色,他说黄色代表太阳和友谊。他画了好几幅向日葵,想用它们装饰房间,迎接他的好朋友画家高更来家里做客。'
+  },
+  {
+    key: 'renoir_boating_party', section: '印象派',
+    cname: '船上的午餐', en: 'Luncheon of the Boating Party',
+    artist: '皮埃尔-奥古斯特·雷诺阿', period: '法国 · 1880-81年', tag: '🛥️ 聚会', src: 'Wikimedia Commons (Public domain)',
+    desc: '一群朋友在河边的阳台上吃饭聊天,阳光透过遮阳篷洒下来,每个人脸上都带着笑,热闹极了。',
+    fact: '画里的十几个人都是雷诺阿真实的朋友——有他后来的妻子(逗小狗的女孩)、船老板、诗人、演员。他花了好几个月的周末才把这场"聚会"画完整。'
+  },
+  {
+    key: 'renoir_two_sisters', section: '印象派',
+    cname: '双姝', en: 'Two Sisters (On the Terrace)',
+    artist: '皮埃尔-奥古斯特·雷诺阿', period: '法国 · 1881年', tag: '🌼 人物', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位姐姐抱着一小篮毛线球坐着,旁边的小妹妹好奇地望向别处,背景是蓝绿色的河景,像夏天一样清新。',
+    fact: '雷诺阿最喜欢画人们开心的样子——聚会、跳舞、聊天。他曾经说:"人生已经够多烦恼了,画画为什么还要添堵?我要画让人开心的画。"'
+  },
+
+  // ── 现代艺术(部分为版权作品,仅供本项目非商业自用参考)──
+  {
+    key: 'picasso_paulo_pierrot', section: '立体主义与抽象',
+    cname: '扮成皮埃罗的保罗', en: 'Portrait of Paulo as Pierrot',
+    artist: '巴勃罗·毕加索', period: '西班牙 · 1929年', tag: '🤡 人物', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '一个小男孩穿着白色的小丑服坐着,神情有点严肃又有点可爱,衣服上的荷叶边一圈一圈的。',
+    fact: '画里的小男孩是毕加索自己的儿子保罗。虽然毕加索最出名的是那些"奇怪"的立体派画作,但画自己孩子的时候,他画得又温柔又写实。'
+  },
+  {
+    key: 'picasso_don_quixote', section: '立体主义与抽象',
+    cname: '堂吉诃德', en: 'Don Quixote',
+    artist: '巴勃罗·毕加索', period: '西班牙 · 1955年', tag: '✏️ 素描', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '一个瘦瘦的骑士骑着更瘦的马,举着长矛冲向远处的风车,旁边跟着骑驴的胖仆人——几根简单的线条就讲了一整个冒险故事。',
+    fact: '这幅画毕加索只用黑色墨水,寥寥几笔就画成,却成了全世界最有名的"极简线条画"之一,常常被印在书本封面和海报上。'
+  },
+  {
+    key: 'picasso_demoiselles_avignon', section: '立体主义与抽象',
+    cname: '阿维尼翁的少女', en: 'Les Demoiselles d\'Avignon',
+    artist: '巴勃罗·毕加索', period: '西班牙 · 1907年', tag: '🔺 立体派', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '五位女子的身体被拆解成一块块尖尖的几何色块,脸也变得又平又怪,和以前"画得像"的画完全不一样。',
+    fact: '这幅画被认为是"立体主义"的开山之作!毕加索故意把人体拆开、从好几个角度同时画在一张脸上,当时连他的画家朋友们看了都吓一跳,觉得"太奇怪了"——可后来它却改变了整个现代艺术的走向。'
+  },
+  {
+    key: 'dali_persistence_of_memory', section: '超现实主义',
+    cname: '记忆的永恒', en: 'The Persistence of Memory',
+    artist: '萨尔瓦多·达利', period: '西班牙 · 1931年', tag: '🕰️ 超现实', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '几个钟表像融化的芝士一样软软地耷拉在树枝、桌角和怪兽身上,时间好像都被融化了,画面既奇怪又好玩。',
+    fact: '达利说这个点子是他看融化的奶酪时想到的!他喜欢把梦里才会出现的奇怪画面画出来,这种画法叫"超现实主义"。'
+  },
+  {
+    key: 'dali_swans_elephants', section: '超现实主义',
+    cname: '天鹅倒影大象', en: 'Swans Reflecting Elephants',
+    artist: '萨尔瓦多·达利', period: '西班牙 · 1937年', tag: '🦢 超现实', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '湖面上飘着几只天鹅,可低头看它们在水里的倒影,竟然变成了一头头大象!同一幅画里藏着两种动物,你能找到几只?',
+    fact: '达利很喜欢玩这种"一图两看"的把戏,天鹅的脖子倒过来正好是大象的鼻子。他说自己的画是"手绘的梦境照片"。'
+  },
+  {
+    key: 'magritte_son_of_man', section: '超现实主义',
+    cname: '人子', en: 'The Son of Man',
+    artist: '勒内·马格利特', period: '比利时 · 1964年', tag: '🍎 超现实', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '一位戴着黑色礼帽、穿着西装的男人站着,可他的脸被一个青苹果整个挡住了,只能隐约看到眼睛。',
+    fact: '马格利特说,我们眼睛能看到的东西背后,总藏着看不见的东西——就像这个苹果挡住了脸,让人忍不住好奇:苹果后面到底是什么样子?'
+  },
+  {
+    key: 'magritte_pipe', section: '超现实主义',
+    cname: '形象的叛逆(这不是一只烟斗)', en: 'The Treachery of Images',
+    artist: '勒内·马格利特', period: '比利时 · 1929年', tag: '🚬 超现实', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '画面上明明画了一只烟斗,下面却写着法语"这不是一只烟斗"——咦,这是什么意思?',
+    fact: '马格利特是在跟大家玩脑筋急转弯:画出来的烟斗只是"烟斗的图画",并不是真正能拿在手里抽的烟斗呀!这个点子让好多大人都要想一想才能明白。'
+  },
+
+  // ══════════ #126 第二批(v3):显著扩充各流派/地域画家覆盖 ══════════
+
+  // ── 中国古画补充:明四家(仇英/唐寅/文徵明/沈周) ──
+  {
+    key: 'qiuying_tang_palace', section: '中国古画',
+    cname: '唐宫图', en: 'A Tang Palace',
+    artist: '仇英', period: '明代 · 16世纪', tag: '🏯 宫廷生活', src: 'The Met · Open Access (CC0)',
+    desc: '画面里的宫殿雕梁画栋,美人们穿着华丽的衣裳在庭院里散步、赏花,好像走进了古代的皇宫大戏。',
+    fact: '仇英出身工匠,原来是个漆匠,靠自己刻苦临摹前人的画作,硬是练成了"明四家"之一,是四人中唯一不是文人出身、全凭苦练成才的画家。'
+  },
+  {
+    key: 'qiuying_bamboo_lady', section: '中国古画',
+    cname: '竹林仕女图', en: 'Lady in a Bamboo Grove',
+    artist: '仇英', period: '明代 · 16世纪', tag: '🎍 竹林人物', src: 'The Met · Open Access (CC0)',
+    desc: '一位古代姑娘安静地站在竹林边,衣裙的褶皱、竹叶的脉络,每一笔都画得又细又准。',
+    fact: '仇英画画极慢极细,据说画一幅手卷要花上好几个月,连头发丝一样细的线条都不马虎。'
+  },
+  {
+    key: 'tangyin_drunk_fisherman', section: '中国古画',
+    cname: '渔父图', en: 'Drunken Fisherman by a Reed Bank',
+    artist: '唐寅(唐伯虎)', period: '明代 · 16世纪初', tag: '🎣 渔翁', src: 'The Met · Open Access (CC0)',
+    desc: '一位渔翁喝得醉醺醺,东倒西歪地靠在芦苇丛边打盹,鱼竿都快拿不稳了,画面看着又好笑又悠闲。',
+    fact: '唐伯虎就是传说里"唐伯虎点秋香"的那位才子!他诗写得好、画也画得好,可惜科举考试运气不好,后来干脆专心画画、卖画为生。'
+  },
+  {
+    key: 'tangyin_gazing_waterfall', section: '中国古画',
+    cname: '观瀑图', en: 'Gazing at a Waterfall',
+    artist: '唐寅(唐伯虎)', period: '明代 · 16世纪初', tag: '🌊 瀑布', src: 'The Met · Open Access (CC0)',
+    desc: '一位文人站在山间小路上,抬头看着远处哗哗流下的瀑布,山石画得又高又陡,让人感觉山谷特别深。',
+    fact: '唐伯虎笔下的山常常又瘦又尖,像被拉长了一样——这是他自己独创的画山办法,一眼就能认出是他的作品。'
+  },
+  {
+    key: 'wenzhengming_garden', section: '中国古画',
+    cname: '拙政园图', en: 'Garden of the Inept Administrator',
+    artist: '文徵明', period: '明代 · 1551年', tag: '🏡 园林', src: 'The Met · Open Access (CC0)',
+    desc: '这是苏州最有名的园林"拙政园",亭台、池塘、竹子、树木错落有致,像一幅安静又精致的地图。',
+    fact: '拙政园现在还在苏州好好地开放着,是世界文化遗产!文徵明当年是园主的好朋友,专程为这座园子画了好多幅画。'
+  },
+  {
+    key: 'wenzhengming_laketai', section: '中国古画',
+    cname: '太湖图', en: 'View of Lake Tai',
+    artist: '文徵明', period: '明代 · 1543年', tag: '🏞️ 湖景', src: 'The Met · Open Access (CC0)',
+    desc: '烟雾笼罩着太湖,远山若隐若现,几只小船在湖面上悠悠地飘着。',
+    fact: '文徵明活到了89岁,是"明四家"里最长寿的一位。据说他直到去世前都笔耕不辍,天天练字画画。'
+  },
+  {
+    key: 'shenzhou_autumn_colors', section: '中国古画',
+    cname: '溪山秋色图', en: 'Autumn Colors among Streams and Mountains',
+    artist: '沈周', period: '明代 · 约1490-1500年', tag: '🍁 秋景', src: 'The Met · Open Access (CC0)',
+    desc: '层层叠叠的山峦被秋天染成了暖黄色和红棕色,小溪从山间蜿蜒流下,好像能听到哗啦啦的水声。',
+    fact: '沈周是"明四家"里的老大哥,文徵明还是他的学生呢!他一辈子没做官,专心在家画画教学生,活成了当时最受尊敬的画家。'
+  },
+  {
+    key: 'shenzhou_enjoying_pines', section: '中国古画',
+    cname: '乔松图', en: 'Enjoying the Pines',
+    artist: '沈周', period: '明代 · 15世纪', tag: '🌲 松树', src: 'The Met · Open Access (CC0)',
+    desc: '几棵苍劲的松树立在山间,树下有位高士悠闲地坐着,像是在享受清风和松涛声。',
+    fact: '松树在中国画里常常代表"不怕困难、坚强不屈"的品格,画家们特别喜欢用又老又苍劲的松树来表达自己的心意。'
+  },
+
+  // ── 中国现代补充:吴昌硕/黄宾虹/傅抱石 ──
+  {
+    key: 'wuchangshuo_chrysanthemums', section: '中国现代',
+    cname: '菊花图', en: 'Chrysanthemums',
+    artist: '吴昌硕', period: '中国 · 20世纪初', tag: '🌼 菊花', src: 'Wikimedia Commons (Public domain)',
+    desc: '几朵菊花开得热热闹闹,颜色浓浓的、笔触粗粗的,一点也不秀气,反而透着一股豪爽劲儿。',
+    fact: '吴昌硕本来是刻印章的篆刻大师,50多岁才认真开始画画,他把刻印章、写书法的力道全用进了画笔里,笔笔都很有劲。'
+  },
+  {
+    key: 'wuchangshuo_bokchoy', section: '中国现代',
+    cname: '白菜图', en: 'Bok Choy',
+    artist: '吴昌硕', period: '中国 · 20世纪初', tag: '🥬 白菜', src: 'Wikimedia Commons (CC0)',
+    desc: '一棵普普通通的大白菜,被画得水灵灵、胖乎乎的,叶子的墨色深浅不一,看着就像刚从地里拔出来一样新鲜。',
+    fact: '齐白石和吴昌硕都爱画寻常的瓜果蔬菜——他们觉得,画好一棵白菜和画好一座大山一样了不起。'
+  },
+  {
+    key: 'huangbinhong_landscape', section: '中国现代',
+    cname: '山水图轴', en: 'Landscape',
+    artist: '黄宾虹', period: '中国 · 20世纪', tag: '⛰️ 山水', src: 'Wikimedia Commons (Public domain)',
+    desc: '层层墨色叠加在一起,山峦显得又厚重又深邃,乍一看黑乎乎的,细看才发现里面藏着好多层次。',
+    fact: '黄宾虹晚年画画时,墨越用越黑、越用越浓,人称"黑宾虹"。他曾说:"我的画,要三十年后才有人真正看懂。"'
+  },
+  {
+    key: 'huangbinhong_waterfall', section: '中国现代',
+    cname: '层峦飞瀑图轴', en: 'Layered Peaks and a Flying Waterfall',
+    artist: '黄宾虹', period: '中国 · 20世纪', tag: '💦 瀑布', src: 'Wikimedia Commons (Public domain)',
+    desc: '一道瀑布从层层叠叠的山峰间飞泻而下,山石用浓浓淡淡的墨点堆出来,乍看杂乱,细看却很有秩序。',
+    fact: '黄宾虹用了一辈子研究"如何用墨"——他说墨有"干、湿、浓、淡、黑"五种变化,光是这一个技法他就琢磨了几十年。'
+  },
+  {
+    key: 'fubaoshi_waterfall', section: '中国现代',
+    cname: '观瀑图', en: 'Viewing a Waterfall from a Mountain Ridge',
+    artist: '傅抱石', period: '中国 · 20世纪', tag: '🏔️ 观瀑', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位文人站在陡峭的山脊上远眺瀑布,山石的笔触又快又乱,却把大山的气势画得特别足。',
+    fact: '傅抱石独创了一种画山石的技法,叫"抱石皴"——用又散又乱的笔锋扫出山石纹理,别人很难模仿。'
+  },
+
+  // ── 日本绘画补充:葛饰北斎/歌川广重 ──
+  {
+    key: 'hokusai_great_wave', section: '日本绘画',
+    cname: '神奈川冲浪里', en: 'Under the Wave off Kanagawa (The Great Wave)',
+    artist: '葛饰北斎', period: '日本 · 约1830-32年', tag: '🌊 巨浪', src: 'The Met · Open Access (CC0)',
+    desc: '一个巨大的浪头像爪子一样高高扬起,几艘小船在浪涛里拼命前行,远处安安静静地立着一座富士山。',
+    fact: '这可能是全世界最有名的一幅日本画!它其实是"版画"——先在木板上刻出图案,再一张张印出来,所以能印成千上万份,传到了世界各地。'
+  },
+  {
+    key: 'hokusai_cherry_blossoms', section: '日本绘画',
+    cname: '吉野赏樱', en: 'Cherry Blossoms at Yoshino',
+    artist: '葛饰北斎', period: '日本 · 约1833年', tag: '🌸 樱花', src: 'The Met · Open Access (CC0)',
+    desc: '满山满谷都是粉白色的樱花,人们三三两两地在花丛间赏花,一片热闹又浪漫的景象。',
+    fact: '葛饰北斎一辈子换了30多个名字、搬了90多次家!他直到89岁去世前都还在拼命画画,还说自己"再给我5年,我就能成为真正的画家"。'
+  },
+  {
+    key: 'hiroshige_snow_sumida', section: '日本绘画',
+    cname: '隅田川雪景', en: 'Snow on the Sumida River',
+    artist: '歌川广重', period: '日本 · 约1835年', tag: '❄️ 雪景', src: 'The Met · Open Access (CC0)',
+    desc: '大雪覆盖了隅田川两岸,树木和屋顶都白茫茫的一片,只有河水还静静地流淌着,安安静静又美丽。',
+    fact: '歌川广重特别擅长画"雨雪风景",他笔下的雪花常常是一点一点戳出来的,远看竟像真的在飘一样。'
+  },
+  {
+    key: 'hiroshige_bird_flower', section: '日本绘画',
+    cname: '芙蓉与松鸦', en: 'Hibiscus Mutabilis and Jay',
+    artist: '歌川广重', period: '日本 · 约1840年', tag: '🐦 花鸟', src: 'The Met · Open Access (CC0)',
+    desc: '一只蓝色的小鸟停在盛开的芙蓉花枝上,鸟儿的羽毛画得又细又亮,和粉嫩的花朵相映成趣。',
+    fact: '除了风景,歌川广重也画了好多"花鸟画"——把植物和小动物放在一起入画,这类画在日本被称为"花鸟画",跟中国画的传统很像。'
+  },
+
+  // ── 欧洲古典补充:拉斐尔/伦勃朗/鲁本斯/提香/卡拉瓦乔/委拉斯开兹/丢勒 ──
+  {
+    key: 'raphael_madonna_saints', section: '文艺复兴',
+    cname: '圣母子与圣徒', en: 'Madonna and Child Enthroned with Saints',
+    artist: '拉斐尔', period: '意大利 · 约1504年', tag: '👼 圣母子', src: 'The Met · Open Access (CC0)',
+    desc: '圣母抱着小耶稣坐在宝座上,两侧的圣徒安静地站立,画面对称又庄重,色彩温暖柔和。',
+    fact: '拉斐尔画圣母像特别有名,一辈子画了上百幅"圣母子",每一幅圣母的表情都温柔又慈祥,后人干脆把这类画统称为"拉斐尔式圣母"。'
+  },
+  {
+    key: 'raphael_christ_child_studies', section: '文艺复兴',
+    cname: '圣婴习作', en: 'Studies of the Christ Child',
+    artist: '拉斐尔', period: '意大利 · 约1513-14年', tag: '✏️ 素描', src: 'The Met · Open Access (CC0)',
+    desc: '这不是一幅完整的画,而是画家练习用的草图——纸上画了好几个小婴儿的姿势,有的爬着,有的伸着手。',
+    fact: '大画家在正式画一幅大画之前,常常要先用素描反复练习人物的动作,这张草图就是拉斐尔为了画好圣婴而做的功课。'
+  },
+  {
+    key: 'rembrandt_self_portrait', section: '巴洛克',
+    cname: '自画像', en: 'Self-Portrait',
+    artist: '伦勃朗', period: '荷兰 · 1660年', tag: '🖼️ 自画像', src: 'The Met · Open Access (CC0)',
+    desc: '画家看着镜子里的自己,把脸上的每一道皱纹、每一处光影都画了出来,神情严肃又真实。',
+    fact: '伦勃朗一辈子给自己画了将近100幅自画像,从年轻小伙子一直画到白发苍苍的老人,像一本用画笔写的日记。'
+  },
+  {
+    key: 'rembrandt_aristotle_homer', section: '巴洛克',
+    cname: '亚里士多德与荷马半身像', en: 'Aristotle with a Bust of Homer',
+    artist: '伦勃朗', period: '荷兰 · 1653年', tag: '📜 哲人', src: 'The Met · Open Access (CC0)',
+    desc: '古希腊哲学家亚里士多德穿着华丽的衣服,手轻轻搭在诗人荷马的雕像头上,像是在若有所思。',
+    fact: '这幅画是伦勃朗接的一份"大订单"——委托人专门花大价钱请他画,如今它是纽约大都会博物馆最珍贵的藏品之一。'
+  },
+  {
+    key: 'rembrandt_night_watch', section: '巴洛克',
+    cname: '夜巡', en: 'The Night Watch',
+    artist: '伦勃朗', period: '荷兰 · 1642年', tag: '🔦 火枪队', src: 'Wikimedia Commons (Public domain)',
+    desc: '一队民兵扛着长矛和火枪,正准备出发巡逻,队长一边走一边挥手下命令,画面热闹得像下一秒就要动起来。',
+    fact: '这幅画其实不是画"夜晚"——是几百年来蒙上的清漆变暗、大家才误以为它是夜景,后来清洗修复才发现画的其实是白天!画中人物大小、明暗都不一样,伦勃朗打破了当时"每个人都要同样清楚"的团体肖像老规矩。'
+  },
+  {
+    key: 'rubens_wolf_fox_hunt', section: '巴洛克',
+    cname: '猎狼猎狐图', en: 'Wolf and Fox Hunt',
+    artist: '鲁本斯', period: '佛兰德斯 · 约1616年', tag: '🐺 狩猎', src: 'The Met · Open Access (CC0)',
+    desc: '猎人和猎狗们围住了狼和狐狸,场面又紧张又激烈,人物和动物的动作都画得特别有力量感。',
+    fact: '鲁本斯画画的场面总是热热闹闹、人特别多,他的工作室里有好多助手帮忙,画布常常大到要好几个人才能抬得动。'
+  },
+  {
+    key: 'rubens_family_portrait', section: '巴洛克',
+    cname: '鲁本斯与妻儿', en: 'Rubens, Helena Fourment, and Their Son Frans',
+    artist: '鲁本斯', period: '佛兰德斯 · 约1635年', tag: '👨‍👩‍👦 全家福', src: 'The Met · Open Access (CC0)',
+    desc: '画家和年轻的妻子并肩坐着,他们的小儿子站在中间,一家人温馨地依偎在一起,像一张古代的"全家福"。',
+    fact: '鲁本斯这幅画完全是为自己家人画的,没有卖给别人——里面藏着满满的父爱和爱意,不是订单画,而是画给自己看的。'
+  },
+  {
+    key: 'titian_madonna_child', section: '文艺复兴',
+    cname: '圣母子', en: 'Madonna and Child',
+    artist: '提香', period: '意大利 · 约1508年', tag: '👼 圣母子', src: 'The Met · Open Access (CC0)',
+    desc: '圣母温柔地抱着小耶稣,母子俩的目光交汇在一起,色彩浓郁温暖,像被阳光照耀着。',
+    fact: '提香是威尼斯画派最重要的画家,他特别会用颜色——尤其是红色,画史上有一种深红色后来干脆被叫做"提香红"。'
+  },
+  {
+    key: 'titian_goat_landscape', section: '文艺复兴',
+    cname: '山羊风景', en: 'Landscape with a Goat',
+    artist: '提香', period: '意大利 · 约1500-11年', tag: '🐐 山羊', src: 'The Met · Open Access (CC0)',
+    desc: '这是一幅版画,画面里一只山羊安静地站在树林间的小路上,背景是层层叠叠的山峦。',
+    fact: '提香不只会画油画,他还设计了不少木刻版画的草图,交给专门的刻工雕刻、印刷,让更多人能看到他的作品。'
+  },
+  {
+    key: 'caravaggio_musicians', section: '巴洛克',
+    cname: '音乐家', en: 'The Musicians',
+    artist: '卡拉瓦乔', period: '意大利 · 1597年', tag: '🎻 音乐', src: 'The Met · Open Access (CC0)',
+    desc: '几位年轻乐手围坐在一起,有的在调琴弦,有的拿着乐谱,好像下一秒就要开始合奏了。',
+    fact: '卡拉瓦乔特别喜欢用强烈的明暗对比来画画——亮的地方特别亮,暗的地方特别暗,这种手法后来被称为"卡拉瓦乔式光影"。'
+  },
+  {
+    key: 'caravaggio_denial_peter', section: '巴洛克',
+    cname: '圣彼得不认主', en: 'The Denial of Saint Peter',
+    artist: '卡拉瓦乔', period: '意大利 · 1610年', tag: '🕯️ 烛光', src: 'The Met · Open Access (CC0)',
+    desc: '昏暗的灯光下,三个人的脸庞若隐若现,画面紧张又神秘,好像在诉说一个惊心动魄的故事。',
+    fact: '这是卡拉瓦乔生命最后一年画的作品之一。他的一生充满传奇——才华横溢却脾气火爆,常常惹上麻烦,只活了38岁。'
+  },
+  {
+    key: 'velazquez_juan_de_pareja', section: '巴洛克',
+    cname: '胡安·德·帕雷哈', en: 'Juan de Pareja',
+    artist: '委拉斯开兹', period: '西班牙 · 1650年', tag: '🖼️ 肖像', src: 'The Met · Open Access (CC0)',
+    desc: '一位神情自信、目光坚定的男子望向画外,衣领的蕾丝、皮肤的质感都画得栩栩如生。',
+    fact: '胡安·德·帕雷哈原本是委拉斯开兹的助手,画完这幅画后不久就获得了自由。后来他自己也成了一名出色的画家。'
+  },
+  {
+    key: 'velazquez_supper_emmaus', section: '巴洛克',
+    cname: '以马忤斯的晚餐', en: 'The Supper at Emmaus',
+    artist: '委拉斯开兹', period: '西班牙 · 1622-23年', tag: '🍞 晚餐', src: 'The Met · Open Access (CC0)',
+    desc: '厨房里,一位女仆正忙着手里的活计,背景中隐约能看到几位围坐晚餐的人影。',
+    fact: '委拉斯开兹年轻时特别喜欢画厨房和市集里的普通人,这类画被称为"bodegón"(西班牙语,意思是"厨房静物画")。'
+  },
+  {
+    key: 'velazquez_las_meninas', section: '巴洛克',
+    cname: '宫娥', en: 'Las Meninas',
+    artist: '委拉斯开兹', period: '西班牙 · 1656年', tag: '👑 宫廷', src: 'Wikimedia Commons (Public domain)',
+    desc: '小公主被几位宫女、侍从和小丑围在中间,画家自己也站在画布前望向画外——你会觉得自己好像正站在国王和王后的位置,被画里所有人看着。',
+    fact: '这幅画被称为"画中有画"的谜题:背景镜子里映出国王和王后的身影,好像他们才是画家真正在画的对象。几百年来,艺术史学家一直在争论画家到底在画谁、镜子里到底照的是谁。'
+  },
+  {
+    key: 'durer_melencolia', section: '文艺复兴',
+    cname: '忧郁 I', en: 'Melencolia I',
+    artist: '丢勒', period: '德国 · 1514年', tag: '👼 沉思', src: 'The Met · Open Access (CC0)',
+    desc: '一位长着翅膀的形象坐在一堆工具和几何图形中间,手托着腮,好像在苦苦思索一个解不开的难题。',
+    fact: '这幅版画里藏满了密码——魔方数字、多面体、沙漏……几百年来学者们一直在争论它到底想表达什么意思。'
+  },
+  {
+    key: 'durer_music_angels', section: '文艺复兴',
+    cname: '奏乐天使', en: 'Music-Making Angels',
+    artist: '丢勒', period: '德国 · 1521年', tag: '🎵 天使', src: 'The Met · Open Access (CC0)',
+    desc: '几位小天使聚在一起吹奏乐器、弹琴唱歌,姿态各异,画得又生动又可爱。',
+    fact: '丢勒是第一批把"版画"当成正经艺术来做的画家,他刻的线条又细又准,连头发丝都能一根根数清楚。'
+  },
+  {
+    key: 'arcimboldo_autumn', section: '文艺复兴',
+    cname: '秋', en: 'Autumn', artist: '朱塞佩·阿尔钦博托', period: '意大利 · 1573年',
+    tag: '🍇 蔬果脸', src: 'Wikimedia Commons (Public domain)',
+    desc: '仔细看!这张"脸"全是秋天的蔬菜水果拼出来的——梨子做鼻子,苹果做脸颊,石榴做下巴,头上还顶着一个大南瓜,葡萄藤当胡须。',
+    fact: '阿尔钦博托是欧洲有名的"鬼点子"画家,专门用蔬菜、水果、书本、花朵拼成人脸,一年四季各画一幅——这幅《秋》浑身都是秋收的果实,你能找出几种蔬果?'
+  },
+  {
+    key: 'david_napoleon_alps', section: '新古典与浪漫',
+    cname: '拿破仑穿越阿尔卑斯山', en: 'Napoleon Crossing the Alps',
+    artist: '雅克-路易·大卫', period: '法国 · 1801年', tag: '🐎 战马', src: 'Wikimedia Commons (Public domain)',
+    desc: '拿破仑骑着一匹前蹄高高扬起的骏马,披风被山风吹得往后飘,手指向远方,身后是崎岖陡峭的阿尔卑斯山。',
+    fact: '拿破仑其实是骑着一头温顺的骡子翻越阿尔卑斯山的,大卫却把他画成了骑着烈马、英姿飒爽的英雄——这幅画是"新古典主义"的代表作,专门用古希腊罗马式的庄重风格,把当时的人物画得像神话英雄一样。'
+  },
+
+  // ── 印象派补充:德加更多/修拉/塞尚/毕沙罗/马奈 ──
+  {
+    key: 'degas_dance_lesson', section: '印象派',
+    cname: '舞蹈课', en: 'The Dance Lesson',
+    artist: '埃德加·德加', period: '法国 · 约1879年', tag: '💃 芭蕾', src: 'The Met · Open Access (CC0)',
+    desc: '一群小舞者站在练功房里,有的在压腿,有的在整理裙摆,老师站在一旁认真地指导。',
+    fact: '德加一辈子画了上千幅芭蕾舞题材的作品,他常常躲在排练厅角落里观察,把舞者们最真实、不摆拍的样子记录下来。'
+  },
+  {
+    key: 'degas_dancers_barre', section: '印象派',
+    cname: '扶把练习的舞者', en: 'Dancers Practicing at the Barre',
+    artist: '埃德加·德加', period: '法国 · 1877年', tag: '💃 芭蕾', src: 'The Met · Open Access (CC0)',
+    desc: '两位小舞者扶着练功用的横杆压腿拉伸,身体弯出各种柔软的姿势,看着就知道芭蕾舞有多辛苦。',
+    fact: '德加特别喜欢画"练习中"而不是"演出中"的舞者——他觉得后台和练功房里那种真实的辛苦劲儿,比舞台上的光鲜更有意思。'
+  },
+  {
+    key: 'seurat_grande_jatte_study', section: '后印象派',
+    cname: '大碗岛的星期天下午(习作)', en: 'Study for "A Sunday on La Grande Jatte"',
+    artist: '乔治·修拉', period: '法国 · 1884年', tag: '🔵 点彩', src: 'The Met · Open Access (CC0)',
+    desc: '这是修拉为他最著名的巨作画的草图——人们在河边公园悠闲地散步、坐着,画面被小小的色点铺满。',
+    fact: '修拉发明了一种叫"点彩法"的画法——不用线条,而是用成千上万个彩色小圆点拼出整幅画,离远一点看,色点就会在你眼睛里"混合"成新的颜色!'
+  },
+  {
+    key: 'seurat_the_mower', section: '后印象派',
+    cname: '割草人', en: 'The Mower',
+    artist: '乔治·修拉', period: '法国 · 1881-82年', tag: '🌾 田野', src: 'The Met · Open Access (CC0)',
+    desc: '一位农夫弯着腰在田野里割草,阳光洒在草地上,整幅画由密密麻麻的小笔触和色点组成。',
+    fact: '修拉画一幅点彩画常常要花上好几个月甚至一整年,因为要一个点一个点地耐心点出来,是名副其实的"慢工出细活"。'
+  },
+  {
+    key: 'cezanne_card_players', section: '后印象派',
+    cname: '玩纸牌的人', en: 'The Card Players',
+    artist: '保罗·塞尚', period: '法国 · 1890-92年', tag: '🃏 纸牌', src: 'The Met · Open Access (CC0)',
+    desc: '几位农民围坐在桌旁专心打牌,画面安静又庄重,人物的姿态被简化成了几何般的形状。',
+    fact: '塞尚画了好几个版本的"玩纸牌的人",其中一幅后来被人以天价买下,成为当时全世界最贵的画作之一!'
+  },
+  {
+    key: 'cezanne_mont_sainte_victoire', section: '后印象派',
+    cname: '圣维克多山', en: 'Mont Sainte-Victoire and the Viaduct of the Arc River Valley',
+    artist: '保罗·塞尚', period: '法国 · 1882-85年', tag: '⛰️ 高山', src: 'The Met · Open Access (CC0)',
+    desc: '远处的圣维克多山被画成了简单的几何色块,近处的树木、田野和小桥错落有致,色彩明亮又结实。',
+    fact: '塞尚一辈子画了将近60幅圣维克多山,这座山几乎就在他家附近,他百看不厌,后人称他为"现代绘画之父"。'
+  },
+  {
+    key: 'pissarro_boulevard_montmartre', section: '印象派',
+    cname: '蒙马特大道的冬日清晨', en: 'The Boulevard Montmartre on a Winter Morning',
+    artist: '卡米耶·毕沙罗', period: '法国 · 1897年', tag: '🏙️ 街景', src: 'The Met · Open Access (CC0)',
+    desc: '巴黎的大街上,马车、行人来来往往,树木光秃秃的,天气看起来又冷又清爽。',
+    fact: '毕沙罗特别喜欢站在楼上的窗边往下画街景——这样既能画到热闹的人群,又不用亲自挤到寒冷的街上去。'
+  },
+  {
+    key: 'pissarro_jalais_hill', section: '印象派',
+    cname: '雅莱丘', en: 'Jalais Hill, Pontoise',
+    artist: '卡米耶·毕沙罗', period: '法国 · 1867年', tag: '🌳 田园', src: 'The Met · Open Access (CC0)',
+    desc: '绿色的山丘和田野在阳光下铺展开来,几间农舍点缀其中,一派宁静的乡村风光。',
+    fact: '毕沙罗是印象派画家里年纪最大的一位,大家都很尊敬他,亲切地叫他"摩西爷爷"——他还曾热心地指导过塞尚和梵高呢!'
+  },
+  {
+    key: 'manet_boating', section: '印象派',
+    cname: '划船', en: 'Boating',
+    artist: '爱德华·马奈', period: '法国 · 1874年', tag: '🚣 泛舟', src: 'The Met · Open Access (CC0)',
+    desc: '一对夫妇坐在小船上悠闲地泛舟,蓝色的水面明亮清爽,画面构图大胆,像被剪裁过的照片一样新颖。',
+    fact: '马奈这幅画的构图深受日本浮世绘的影响——大片留白和大胆的裁切方式,当时让很多人觉得"新奇又奇怪"。'
+  },
+  {
+    key: 'manet_monet_family_garden', section: '印象派',
+    cname: '阿让特伊花园里的莫奈一家', en: 'The Monet Family in Their Garden at Argenteuil',
+    artist: '爱德华·马奈', period: '法国 · 1874年', tag: '🌻 花园', src: 'The Met · Open Access (CC0)',
+    desc: '莫奈一家人在自家花园里悠闲地休息,妈妈坐在草地上,孩子和小狗在一旁玩耍,阳光洒满了整个画面。',
+    fact: '马奈和莫奈是好朋友(虽然名字很像,但完全是两个人!)。画这幅画的那天,莫奈家的邻居雷诺阿刚好也来串门,还顺手画了同一个场景。'
+  },
+
+  // ── 现代艺术补充:蒙克/康定斯基/马蒂斯(均已进入公共领域) ──
+  {
+    key: 'munch_the_scream', section: '表现主义与野兽派',
+    cname: '呐喊', en: 'The Scream',
+    artist: '爱德华·蒙克', period: '挪威 · 1893年', tag: '😱 呐喊', src: 'Wikimedia Commons (Public domain)',
+    desc: '一个人站在桥上,双手捂着脸庞,张大嘴巴仿佛在尖叫,天空被画成了翻滚的橙红色漩涡。',
+    fact: '这是世界上最容易被认出来的画作之一!蒙克说他画这幅画,是因为傍晚散步时突然感到一阵莫名的焦虑,好像听到"大自然发出了一声穿透云霄的尖叫"。'
+  },
+  {
+    key: 'munch_the_sun', section: '表现主义与野兽派',
+    cname: '太阳', en: 'The Sun',
+    artist: '爱德华·蒙克', period: '挪威 · 约1911年', tag: '☀️ 太阳', src: 'Wikimedia Commons (Public domain)',
+    desc: '一轮巨大灿烂的太阳从海平面上升起,金色的光芒像放射线一样照亮了整个天空和大海。',
+    fact: '这幅画原本是蒙克为奥斯陆大学礼堂画的巨型壁画之一,画面充满希望和能量,和他早年阴郁的作品风格很不一样。'
+  },
+  {
+    key: 'kandinsky_composition_vii', section: '立体主义与抽象',
+    cname: '构成第七号', en: 'Composition VII',
+    artist: '瓦西里·康定斯基', period: '俄国 · 1913年', tag: '🎨 抽象', src: 'Wikimedia Commons (Public domain)',
+    desc: '画面里没有具体的人物或风景,只有旋转的色块、曲线和线条互相碰撞,像一场热闹的视觉音乐会。',
+    fact: '康定斯基被公认为"抽象画之父"之一。他说自己听音乐的时候眼前会"看到"颜色和形状,于是决定画一种不画具体东西、只画感觉的画。'
+  },
+  {
+    key: 'kandinsky_autumn_ii', section: '立体主义与抽象',
+    cname: '秋天 II', en: 'Autumn II',
+    artist: '瓦西里·康定斯基', period: '俄国 · 1912年', tag: '🍂 秋色', src: 'Wikimedia Commons (Public domain)',
+    desc: '暖黄色、棕红色的色块和线条交织在一起,虽然看不出具体的树木和落叶,却能感受到浓浓的秋天气息。',
+    fact: '康定斯基有一种特殊的能力,叫"通感"——听到声音时脑海里会浮现颜色。他常常把音乐的节奏直接"翻译"成画面上的色彩。'
+  },
+  {
+    key: 'matisse_dinner_table', section: '表现主义与野兽派',
+    cname: '餐桌', en: 'Dinner Table',
+    artist: '亨利·马蒂斯', period: '法国 · 1897年', tag: '🍽️ 静物', src: 'Wikimedia Commons (Public domain)',
+    desc: '餐桌上摆满了水果、餐具和瓶瓶罐罐,颜色明亮丰富,一位女士正忙着摆放最后的几样东西。',
+    fact: '这是马蒂斯年轻时的作品,画风还比较写实。几年后他会画得越来越大胆,变成"野兽派"的开创者之一。'
+  },
+  {
+    key: 'matisse_goldfish', section: '表现主义与野兽派',
+    cname: '金鱼', en: 'Goldfish',
+    artist: '亨利·马蒂斯', period: '法国 · 1912年', tag: '🐠 金鱼', src: 'Wikimedia Commons (Public domain)',
+    desc: '几条橙红色的金鱼在圆玻璃缸里游来游去,四周环绕着大片鲜艳的绿色和粉色,色彩浓烈又欢快。',
+    fact: '马蒂斯特别喜欢画金鱼缸——他说看着金鱼在水里安静地游动,能让自己的心也跟着平静下来。他一辈子画了不少于10幅金鱼题材的作品!'
+  },
+  {
+    key: 'pollock_autumn_rhythm', section: '现当代·美国',
+    cname: '秋天的节奏', en: 'Autumn Rhythm (Number 30)',
+    artist: '杰克逊·波洛克', period: '美国 · 1950年', tag: '🌪️ 滴画', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    desc: '整幅画巨大无比,画布上全是黑色、棕色、白色的颜料线条,弯弯绕绕、飞溅交织在一起,乍一看像一团乱麻,找不到一个具体的人或东西。',
+    fact: '波洛克画画时不用画笔在画布上"画",而是把画布直接铺在地上,拿着装颜料的罐子和棍子,绕着画布走来走去、把颜料"甩"上去、"滴"下去——这种方法叫"滴画法",他也因此被称为"滴画大师"(Jack the Dripper)。这幅画有2.66米高、5.25米宽,比一整面墙还大,收藏在美国纽约大都会艺术博物馆。'
+  },
+  // ══════ kids#5 批1 新增(2026-07-05):16幅公共领域(PD)清白代表作,扩充4个偏薄展厅 ══════
+  // ── 新古典与浪漫 +6 ──
+  {
+    key: 'david_death_marat', section: '新古典与浪漫',
+    cname: '马拉之死', en: 'Death of Marat',
+    artist: '雅克-路易·大卫', period: '法国 · 1793年', tag: '⚔️ 革命', src: 'Wikimedia Commons (Public domain)',
+    desc: '一个人靠在浴缸里,一只手垂到地上,手里还握着一张纸和一支笔,身上有一道伤口。背景是一片深沉的黑暗,只有他的身体被柔和的光照亮,安静得让人心里一紧。',
+    fact: '画里的马拉是法国大革命时的一位名人,因为得了皮肤病,只能泡在浴缸里办公。他被人刺杀后,画家大卫把这幅画画得像一座庄严的纪念碑,用平静的姿势和明暗光影,让人们永远记住他——这正是"新古典主义"追求的那种庄重感。'
+  },
+  {
+    key: 'goya_third_of_may', section: '新古典与浪漫',
+    cname: '1808年5月3日', en: 'The Third of May 1808',
+    artist: '弗朗西斯科·戈雅', period: '西班牙 · 1814年', tag: '🕯️ 战争', src: 'Wikimedia Commons (Public domain)',
+    desc: '深夜里,一个穿白衣的人跪在地上,高高举起双手,面前是一排端着枪的士兵。地上一盏方形灯笼把他照得雪亮,周围倒着一些已经牺牲的人,气氛紧张又悲伤。',
+    fact: '戈雅画的是真实发生的战争惨剧:西班牙的老百姓被入侵的军队枪杀。在他之前,画家们总把战争画得很英勇很光荣,戈雅却第一个大声说"战争是可怕的"——所以这幅画在美术史上特别重要。'
+  },
+  {
+    key: 'delacroix_liberty', section: '新古典与浪漫',
+    cname: '自由引导人民', en: 'Liberty Leading the People',
+    artist: '欧仁·德拉克洛瓦', period: '法国 · 1830年', tag: '🚩 自由', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位女子高举着红白蓝三色旗,另一只手拿着长枪,勇敢地跨过障碍向前冲,身后跟着一大群拿着武器的人。天空烟雾弥漫,整个场面热血沸腾。',
+    fact: '画里举旗的女子并不是真人,她代表的是"自由"这个想法本身!德拉克洛瓦用激动人心的动作和浓烈的色彩,画出了"浪漫主义"最爱的那种热情。这幅画太有名了,曾经印在法国的钱和邮票上。'
+  },
+  {
+    key: 'friedrich_wanderer', section: '新古典与浪漫',
+    cname: '雾海上的旅人', en: 'Wanderer above the Sea of Fog',
+    artist: '卡斯帕·大卫·弗里德里希', period: '德国 · 1818年', tag: '🏔️ 山海', src: 'Wikimedia Commons (Public domain)',
+    desc: '一个穿深色大衣的男人站在陡峭的山顶上,背对着我们,望着脚下翻滚的云海和远处若隐若现的山峰。我们看不到他的脸,却好像能感受到他心里的惊叹。',
+    fact: '画家故意只画了背影,这样你看画的时候,就好像自己也站在了山顶上,一起眺望远方!这是"德国浪漫主义"的名作,讲的是人站在辽阔的大自然面前,那种既渺小又震撼的奇妙感觉。'
+  },
+  {
+    key: 'gericault_medusa', section: '新古典与浪漫',
+    cname: '梅杜萨之筏', en: 'The Raft of the Medusa',
+    artist: '泰奥多尔·热里科', period: '法国 · 1819年', tag: '🌊 海难', src: 'Wikimedia Commons (Public domain)',
+    desc: '一群人挤在一只破木筏上,在波涛汹涌的大海里漂流。有人已经精疲力尽躺倒,有人站在最高处拼命挥舞布条,想让远方海平线上那艘小小的船看见他们。',
+    fact: '这幅画取材于一场真实的海难:一艘叫"梅杜萨号"的大船沉没了,幸存者在木筏上漂了很多天。为了画得真实,热里科专门去采访幸存者、反复研究。画布有5米宽,站在它面前就像身临其境。'
+  },
+  {
+    key: 'ingres_grande_odalisque', section: '新古典与浪漫',
+    cname: '大宫女', en: 'La Grande Odalisque',
+    artist: '让-奥古斯特·安格尔', period: '法国 · 1814年', tag: '👤 人物', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位女子侧躺着,背对我们,却转过头来静静地看着你,手里拿着一把羽毛扇。她身边挂着华丽的蓝色帘子,皮肤画得像丝绸一样光滑。',
+    fact: '有人发现这位女子的背好像画得特别长——其实这是安格尔故意的!他觉得优美流畅的线条,比"画得完全准确"更重要。这种追求高雅线条的风格,就是"新古典主义"。'
+  },
+  // ── 写实与自然 +4 ──
+  {
+    key: 'millet_gleaners', section: '写实与自然',
+    cname: '拾穗者', en: 'The Gleaners',
+    artist: '让-弗朗索瓦·米勒', period: '法国 · 1857年', tag: '🌾 农民', src: 'Wikimedia Commons (Public domain)',
+    desc: '金黄的麦田里,三位农妇弯着腰,在收割后的地上一根一根捡起遗落的麦穗。远处是堆得高高的麦垛和忙碌的人群,夕阳把整片田地染成暖暖的颜色。',
+    fact: '米勒把最普通、最贫穷的农民,画得庄重又有尊严,就像画英雄一样。在那个年代这很新鲜——因为以前的大幅认真作品,几乎都只画国王和神。这种"画真实生活"的风格叫"写实主义"。'
+  },
+  {
+    key: 'millet_angelus', section: '写实与自然',
+    cname: '晚钟', en: 'The Angelus',
+    artist: '让-弗朗索瓦·米勒', period: '法国 · 1859年', tag: '🔔 祷告', src: 'Wikimedia Commons (Public domain)',
+    desc: '黄昏的田野上,一对农民夫妇低下头,静静地站着祷告。他们脚边放着装土豆的篮子和一把叉子,远远的地平线上有一座小教堂的尖塔。',
+    fact: '傍晚时,远处教堂的钟声响了,这对夫妇就停下手里的活儿,低头祷告。整幅画安静得好像能听见那悠远的钟声。它是米勒最有名的画之一,让人感到平静又温暖。'
+  },
+  {
+    key: 'courbet_studio', section: '写实与自然',
+    cname: '画家的工作室', en: 'The Painter’s Studio',
+    artist: '古斯塔夫·库尔贝', period: '法国 · 1855年', tag: '🎨 画室', src: 'Wikimedia Commons (Public domain)',
+    desc: '一个大画室里挤满了各种各样的人。正中间,画家本人坐在画架前专心画风景,一个小男孩和一位模特在旁边看着他。左右两边站着形形色色的人物,热闹极了。',
+    fact: '库尔贝把自己画在正中央,还说这幅画是用一张画讲述"我真实的生活"。它非常巨大,差不多有6米宽!库尔贝是"写实主义"的带头人,主张只画自己真实看到的东西。'
+  },
+  {
+    key: 'daumier_third_class', section: '写实与自然',
+    cname: '三等车厢', en: 'The Third-Class Carriage',
+    artist: '奥诺雷·杜米埃', period: '法国 · 约1864年', tag: '🚂 火车', src: 'Wikimedia Commons (Public domain)',
+    desc: '在火车最便宜的三等车厢里,普通人挤坐在硬木长椅上。前排有一位怀抱婴儿的妈妈、一位提着篮子的老奶奶,还有一个累得睡着的小男孩,大家看起来都有点疲惫。',
+    fact: '杜米埃没有去画穿着华服的富人,而是把目光对准坐廉价火车的普通劳动者,温柔地画出他们平凡生活里的疲惫。这正是"写实主义"最关心的:真实、平凡的日常。'
+  },
+  // ── 现当代·美国 +3 ──
+  {
+    key: 'whistler_mother', section: '现当代·美国',
+    cname: '母亲', en: 'Arrangement in Grey and Black No.1',
+    artist: '詹姆斯·惠斯勒', period: '美国 · 1871年', tag: '👵 母亲', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位穿黑裙、戴白帽的老奶奶端端正正地侧坐在椅子上,双手安静地放在腿上,神情平和。背景是一面朴素的灰墙和一幅小画,整体安静又庄重。',
+    fact: '画里的老奶奶,是画家惠斯勒自己的妈妈!有趣的是,他给画起的正式名字叫《灰与黑的协调》,因为他最在意的是画面里灰色和黑色搭配得好不好看。这幅画后来成了"母爱"的象征,非常有名。'
+  },
+  {
+    key: 'sargent_madame_x', section: '现当代·美国',
+    cname: 'X夫人', en: 'Madame X',
+    artist: '约翰·辛格·萨金特', period: '美国 · 1884年', tag: '👗 肖像', src: 'Wikimedia Commons (Public domain)',
+    desc: '一位优雅的女士穿着黑色的晚礼服,侧过苍白的脸,一只手轻轻扶着小桌子,身姿挺拔又高傲。她的皮肤白得发亮,和深黑的裙子形成强烈对比。',
+    fact: '这幅画刚在巴黎展出时,人们觉得它太大胆了,引起了一场轰动,连画中女士的家人都很生气!但如今,它成了美国纽约大都会博物馆最受喜爱的肖像画之一。'
+  },
+  {
+    key: 'homer_gulf_stream', section: '现当代·美国',
+    cname: '墨西哥湾流', en: 'The Gulf Stream',
+    artist: '温斯洛·霍默', period: '美国 · 1899年', tag: '🦈 大海', src: 'Wikimedia Commons (Public domain)',
+    desc: '汹涌的大海上,一个人躺在一艘折断了桅杆的小船上。船的四周有几条鲨鱼在游动,远处海面上卷起一股龙卷风,地平线上还有一艘小船。虽然危险重重,他却出奇地镇定。',
+    fact: '霍默特别喜欢画大海的力量。画面看起来很惊险,但你仔细看地平线——那里有一艘船,也许他会被救起来呢!霍默故意留下这个悬念,让每个看画的人自己去想结局。'
+  },
+  // ── 表现主义与野兽派 +3 ──
+  {
+    key: 'klimt_the_kiss', section: '表现主义与野兽派',
+    cname: '吻', en: 'The Kiss',
+    artist: '古斯塔夫·克里姆特', period: '奥地利 · 1908年', tag: '💛 爱', src: 'Wikimedia Commons (Public domain)',
+    desc: '一对恋人跪在开满小花的草地上,紧紧依偎在一起,身上裹着金光闪闪的长袍。男子低头亲吻女子的脸颊,女子闭着眼睛,一脸幸福和安宁。',
+    fact: '克里姆特用了真正的金箔来画,让整幅画像宝藏一样闪闪发光!仔细看:男子袍子上是黑白的方块,女子袍子上是五颜六色的圆圈,你能找出这个小秘密吗?这种华丽的风格来自奥地利的维也纳。'
+  },
+  {
+    key: 'marc_blue_horse', section: '表现主义与野兽派',
+    cname: '蓝马', en: 'Blue Horse I',
+    artist: '弗朗茨·马尔克', period: '德国 · 1911年', tag: '🐴 马', src: 'Wikimedia Commons (Public domain)',
+    desc: '一匹亮蓝色的小马低着头静静站着,身后是红色、黄色、绿色起伏的山丘。马的身体线条柔和圆润,颜色鲜艳得像童话世界。',
+    fact: '马当然不是蓝色的!但弗朗茨·马尔克相信每种颜色都有一种心情——蓝色代表温柔和平静。所以他用"心情的颜色"而不是真实的颜色来画动物。这种画心情的风格,叫"表现主义"。'
+  },
+  {
+    key: 'matisse_dance', section: '表现主义与野兽派',
+    cname: '舞蹈', en: 'Dance',
+    artist: '亨利·马蒂斯', period: '法国 · 1910年', tag: '💃 舞蹈', src: 'Wikimedia Commons (Public domain)',
+    desc: '五个橙红色的人手拉着手,在绿色的山坡上、深蓝的天空下围成一圈跳舞。整幅画只用了红、绿、蓝三种颜色,人物却好像转得飞快,充满了活力。',
+    fact: '马蒂斯只用了三种大块的纯色和简单的形状,你却好像能感觉到舞者在飞快旋转!这种大胆使用浓烈纯色的风格叫"野兽派"——因为当时的人觉得这些颜色"野"得像猛兽一样。'
+  },
+  // ── 文艺复兴馆第二批:16 幅公共领域代表作 ──
+  {
+    key: 'botticelli_birth_venus', section: '文艺复兴',
+    cname: '维纳斯的诞生', en: 'The Birth of Venus',
+    artist: '桑德罗·波提切利', period: '意大利 · 约1485年', tag: '🐚 神话', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg',
+    desc: '海面上漂来一只巨大的贝壳,维纳斯站在贝壳中央。风神鼓起脸颊送她靠岸,右边的姑娘举起花衣裳迎接她,天空还飘着一朵朵玫瑰。',
+    fact: '波提切利用像波浪一样柔软的线条画头发、衣服和海面。画里的人物不完全像真人,却像诗和童话一样优美,这是文艺复兴画家重新讲述古希腊神话的名作。'
+  },
+  {
+    key: 'botticelli_primavera', section: '文艺复兴',
+    cname: '春', en: 'Primavera',
+    artist: '桑德罗·波提切利', period: '意大利 · 约1480年', tag: '🌼 春天', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg',
+    desc: '一群神话人物来到挂满橘子的花园里。中间的维纳斯安静站着,三位女神手拉手跳舞,花神的裙子上开满鲜花,脚边也像铺了一张花地毯。',
+    fact: '植物学家在画里认出了几百株植物,其中有许多会在春天开花。波提切利把不同时间发生的故事排在同一个花园里,好像一场从右向左展开的舞台剧。'
+  },
+  {
+    key: 'davinci_last_supper', section: '文艺复兴',
+    cname: '最后的晚餐', en: 'The Last Supper',
+    artist: '列奥纳多·达·芬奇', period: '意大利 · 约1495-1498年', tag: '🍞 晚餐', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg',
+    desc: '一张长桌旁坐着耶稣和十二位门徒。耶稣刚说出一个让大家吃惊的消息,有人摊开手,有人凑到一起讨论,安静的晚餐一下子充满了动作和表情。',
+    fact: '把墙面、天花板和桌边的线条向后延伸,它们都会聚到耶稣头部附近。达·芬奇用这种"透视法"让平平的墙壁看起来像真的向远处伸进去。'
+  },
+  {
+    key: 'davinci_ermine', section: '文艺复兴',
+    cname: '抱银鼠的女子', en: 'Lady with an Ermine',
+    artist: '列奥纳多·达·芬奇', period: '意大利 · 约1489-1491年', tag: '🐾 肖像', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg',
+    desc: '年轻女子把一只白色银鼠轻轻抱在怀里。她和小动物同时转头看向画外,好像有人刚刚走进房间,下一秒它们还会继续动起来。',
+    fact: '达·芬奇不只画脸,还让手、肩膀和目光一起讲故事。银鼠弯弯的身体和女子转动的姿势互相呼应,所以这张安静的肖像也很有运动感。'
+  },
+  {
+    key: 'raphael_school_athens', section: '文艺复兴',
+    cname: '雅典学院', en: 'The School of Athens',
+    artist: '拉斐尔', period: '意大利 · 1509-1511年', tag: '📚 学者', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg',
+    desc: '一座宏伟的大厅里,古希腊的哲学家、数学家和科学家们聚在一起。有人边走边讨论,有人趴在地上画图,还有人安静读书,像一所热闹的超级学校。',
+    fact: '拉斐尔把许多生活在不同时代的人安排到同一个空间里,还偷偷借用了身边艺术家的脸。画面中央两位学者背后的拱门和地砖,把我们的目光稳稳引向中心。'
+  },
+  {
+    key: 'raphael_sistine_madonna', section: '文艺复兴',
+    cname: '西斯廷圣母', en: 'The Sistine Madonna',
+    artist: '拉斐尔', period: '意大利 · 约1512-1513年', tag: '☁️ 圣母', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Raphael_-_The_Sistine_Madonna_-_Google_Arts_%26_Culture.jpg',
+    desc: '圣母抱着孩子从云端走来,两边的人抬头迎接。最下方趴着两个托腮的小天使,一个望向天空,一个像在发呆,表情特别可爱。',
+    fact: '这两个小天使后来成了全世界最常见的艺术形象之一,经常单独出现在卡片和海报上。回到原画才会发现,他们其实正趴在画面下方看着上面的故事。'
+  },
+  {
+    key: 'vaneyck_arnolfini', section: '文艺复兴',
+    cname: '阿尔诺芬尼夫妇像', en: 'The Arnolfini Portrait',
+    artist: '扬·凡·艾克', period: '尼德兰 · 1434年', tag: '🪞 房间', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Eyck,_Jan_van_-_Arnolfini_Portrait_-_NG.jpg',
+    desc: '一对男女手牵着手站在房间里,脚边有一只毛茸茸的小狗。窗边摆着橘子,头顶挂着铜灯,后墙中央还有一面小小的圆镜子。',
+    fact: '凑近看圆镜子,里面不但照出了两个人的背影,还出现了门口的另外两个人!凡·艾克用细小的画笔和透明油彩,把金属、毛皮、木头都画得像真的一样。'
+  },
+  {
+    key: 'bruegel_hunters_snow', section: '文艺复兴',
+    cname: '雪中猎人', en: 'Hunters in the Snow',
+    artist: '老彼得·勃鲁盖尔', period: '尼德兰 · 1565年', tag: '❄️ 冬天', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg',
+    desc: '猎人带着狗从雪坡上回村,远处结冰的河面上挤满了滑冰和玩游戏的人。黑色树枝、白色雪地和蓝绿色天空,让寒冷的冬天显得又安静又热闹。',
+    fact: '这幅画原本属于一组描绘一年不同月份的作品。勃鲁盖尔把视线抬得很高,让我们像站在山坡上一样,可以从近处的脚印一路看到远方的雪山。'
+  },
+  {
+    key: 'bruegel_tower_babel', section: '文艺复兴',
+    cname: '巴别塔', en: 'The Tower of Babel',
+    artist: '老彼得·勃鲁盖尔', period: '尼德兰 · 约1563年', tag: '🏗️ 高塔', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg',
+    desc: '一座圆形巨塔盘旋着伸向云层,塔上密密麻麻全是拱门、脚手架和忙碌的小人。它看起来十分壮观,但许多楼层还没修好,有些地方已经歪歪斜斜。',
+    fact: '画家把古老故事里的高塔,画得像自己时代正在建设的大工程。仔细找能看到吊车、梯子、搬石头的工人和停靠的船,整幅画就像一张五百年前的建筑观察图。'
+  },
+  {
+    key: 'bosch_garden_delights', section: '文艺复兴',
+    cname: '人间乐园', en: 'The Garden of Earthly Delights',
+    artist: '希罗尼穆斯·博斯', period: '尼德兰 · 约1490-1510年', tag: '🦄 奇想', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg',
+    desc: '三块画板里挤满了奇妙景象:巨大的草莓、透明的圆球、从没见过的动物和像梦一样的建筑。每换一个角落,都能发现新的小故事。',
+    fact: '这是一幅可以合起来的三联画,外侧还画着另一个灰绿色的世界。博斯生活在五百多年前,却画出了像幻想电影一样的场面,直到今天人们还在猜每个细节的意思。'
+  },
+  {
+    key: 'titian_venus_urbino', section: '文艺复兴',
+    cname: '乌尔比诺的维纳斯', en: 'Venus of Urbino',
+    artist: '提香', period: '意大利 · 1538年', tag: '🐕 室内', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tizian_-_Venere_di_Urbino.jpg',
+    desc: '一位女子斜躺在铺着白布和红垫的床上,脚边蜷着一只睡着的小狗。后面的房间里,两个人正在大木箱旁整理衣物,安静的日常和前景连在一起。',
+    fact: '提香是威尼斯最会画色彩的大师之一。暖暖的皮肤、深红的垫子、绿色的帘子和白色床单互相衬托,让画面既丰富又平衡。'
+  },
+  {
+    key: 'durer_young_hare', section: '文艺复兴',
+    cname: '野兔', en: 'Young Hare',
+    artist: '阿尔布雷希特·丢勒', period: '德国 · 1502年', tag: '🐇 动物', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Duerer_a_young_hare.jpg',
+    desc: '一只野兔缩着身体蹲在地上,耳朵竖得高高的,像是听到了轻轻的响声。它身上的毛有长有短、有深有浅,鼻尖和眼睛还亮晶晶的。',
+    fact: '这幅画主要用水彩和不透明颜料画在纸上。丢勒一根根观察兔毛的方向,甚至在兔子的眼睛里画出窗户的亮光,把小动物画得像随时会跳走。'
+  },
+  {
+    key: 'durer_praying_hands', section: '文艺复兴',
+    cname: '祈祷之手', en: 'Praying Hands',
+    artist: '阿尔布雷希特·丢勒', period: '德国 · 1508年', tag: '✋ 手', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands,_1508_-_Google_Art_Project.jpg',
+    desc: '两只手轻轻合拢,手指向上伸展,袖口露出柔软的褶皱。画面只用蓝色底纸、黑色线条和白色高光,却能看出皮肤、骨节和光线。',
+    fact: '它原本是丢勒为一幅大型祭坛画准备的习作,就像画家做的认真草稿。那幅大画后来毁坏了,这张小小的手部练习却被保存下来,成了他最有名的作品之一。'
+  },
+  {
+    key: 'michelangelo_last_judgment', section: '文艺复兴',
+    cname: '最后的审判', en: 'The Last Judgment',
+    artist: '米开朗基罗', period: '意大利 · 1536-1541年', tag: '⛪ 壁画', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Last_Judgement_(Michelangelo).jpg',
+    desc: '巨大的墙面上,许多人物像旋风一样围绕中央转动:有人向上升起,有人互相拉扶,每个身体的动作和表情都不一样,画面充满紧张的力量。',
+    fact: '这幅壁画就在西斯廷礼拜堂正面的整面墙上,差不多有五层楼高。米开朗基罗画了四百多个人物,用了大约五年才完成,站在下面得仰起头才能看全。'
+  },
+  {
+    key: 'raphael_transfiguration', section: '文艺复兴',
+    cname: '基督显圣容', en: 'The Transfiguration',
+    artist: '拉斐尔', period: '意大利 · 1516-1520年', tag: '✨ 光', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg',
+    desc: '画面像上下两幕戏:上方的人物漂浮在明亮云光中,下方的人群伸手、转身、互相呼喊。光明与阴影把两个场景分开,动作又把它们连起来。',
+    fact: '这是拉斐尔生命最后几年创作的大画,他去世时作品刚刚完成。画家用上方安静的三角形和下方激动的人群形成对比,让眼睛在整幅画里上下旅行。'
+  },
+  {
+    key: 'holbein_ambassadors', section: '文艺复兴',
+    cname: '大使们', en: 'The Ambassadors',
+    artist: '小汉斯·霍尔拜因', period: '英格兰 · 1533年', tag: '🌍 肖像', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Holbein_Ambassadors.jpg',
+    desc: '两位穿着华丽的男子站在架子两边,中间摆满地球仪、书本、乐器和测量工具。地板上却横着一个奇怪的扁长形状,看起来像是谁不小心画歪了。',
+    fact: '从画的右侧斜着看,那个扁长形状会突然变成一个骷髅头!这叫"变形透视",是画家设计的视觉谜题。架子上的每件物品也都在告诉我们两位大使的知识和身份。'
+  },
+  // ── 现代艺术家补全:夏加尔/高更/克利/莫迪利亚尼/洛朗桑/米罗 ──
+  {
+    key: 'chagall_over_town', section: '超现实主义',
+    cname: '在城市上空', en: 'Over the Town',
+    artist: '马克·夏加尔', period: '俄国 · 1918年', tag: '💞 飞翔', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    sourceUrl: 'https://www.wikiart.org/en/marc-chagall/over-the-town-1918',
+    desc: '一对恋人轻轻飘到小城上空,像两片被风托起来的云。男子抱住女子,女子伸出一只手,长长的裙摆在身后飞舞,脚下的房屋变得像玩具一样小。',
+    fact: '画里飞翔的是夏加尔和妻子贝拉,脚下则是他成长的小城维捷布斯克。夏加尔常让恋人、动物和乐器违反重力飞起来,因为在他的画里,快乐和思念真的能把人托上天空。'
+  },
+  {
+    key: 'gauguin_arearea', section: '后印象派',
+    cname: '欢乐', en: 'Arearea',
+    artist: '保罗·高更', period: '法国 · 1892年', tag: '🐕 塔希提', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Arearea_-_Google_Art_Project.jpg',
+    desc: '两位赤脚女子坐在树下休息,一只红棕色小狗低头嗅着地面。远处的人在树木和雕像旁活动,整片土地被涂成绿色、橙色和红色的大色块。',
+    fact: '“Arearea”在塔希提语里有“欢乐”的意思。高更没有照着眼前的真实颜色来画,而是把人物、植物和土地变成平平的大色块,让画面像一首带着节奏的彩色歌曲。'
+  },
+  {
+    key: 'klee_senecio', section: '立体主义与抽象',
+    cname: '塞内西奥', en: 'Senecio',
+    artist: '保罗·克利', period: '瑞士 · 1922年', tag: '🎭 面孔', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Paul_Klee,_1922,_Senecio,_oil_on_gauze,_40.3_%C3%97_37.4_cm,_Kunstmuseum_Basel.jpg',
+    desc: '一个圆圆的脑袋被直线切成许多不同颜色的小块,两只红眼睛一高一低,细细的眉毛弯成弧线。它像一张脸,又像一只面具,还像拼起来的机器人。',
+    fact: '克利只用圆形、三角形、方块和几条线,就让我们忍不住在画里寻找表情。画名“Senecio”常被解释成“老人”,但这位主角究竟在笑、发呆还是演戏,要由每个看画的人自己决定。'
+  },
+  {
+    key: 'modigliani_jeanne_hat', section: '表现主义与野兽派',
+    cname: '戴帽子和项链的让娜', en: 'Jeanne Hébuterne with Hat and Necklace',
+    artist: '阿梅代奥·莫迪利亚尼', period: '意大利 · 1917年', tag: '👒 肖像', src: 'Wikimedia Commons (CC0)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Amedeo-modigliani-jeanne-hebuterne-with-hat-and-necklace.jpg',
+    desc: '一位戴黑帽子的女子微微歪着头,蓝色眼睛安静地望向我们。她的脸和脖子被画得细细长长,弯弯的眉毛、鼻子和项链像几条流畅的线。',
+    fact: '画中人叫让娜·埃比泰讷,也是一位画家。莫迪利亚尼喜欢把人物的脸和脖子拉长,有点像他研究过的古代雕像;虽然比例不完全真实,每个人的神情却都不一样。'
+  },
+  {
+    key: 'laurencin_apollinaire_friends', section: '表现主义与野兽派',
+    cname: '阿波利奈尔和他的朋友们', en: 'Apollinaire and His Friends',
+    artist: '玛丽·洛朗桑', period: '法国 · 1909年', tag: '👥 朋友', src: 'WikiArt.org（Public domain US；部分地区版权期内）',
+    sourceUrl: 'https://www.wikiart.org/en/marie-laurencin/apollinaire-and-his-friends-1909',
+    desc: '一群朋友坐在一起,有人靠得很近说悄悄话,有人端端正正望向前方。灰绿、粉红和棕色轻轻铺开,人物的脸像纸偶一样简洁又温柔。',
+    fact: '这是一张艺术朋友圈合照:里面有诗人阿波利奈尔、画家毕加索、作家格特鲁德·斯泰因,还有洛朗桑自己。她没有把每个人画得像照片,而是用姿势、颜色和距离表现他们不同的心情。'
+  },
+  {
+    key: 'miro_harlequin_carnival', section: '超现实主义',
+    cname: '丑角的狂欢节', en: 'The Harlequin’s Carnival',
+    artist: '胡安·米罗', period: '西班牙 · 1924-1925年', tag: '🎪 狂欢', src: 'WikiArt.org（版权作品，非商业自用参考）',
+    sourceUrl: 'https://www.wikiart.org/en/joan-miro/harlequin-s-carnival-1925',
+    desc: '小房间里开起了一场奇怪的狂欢节:长着眼睛的线条在跳舞,梯子伸向天空,昆虫、音符和像外星人的小生物挤得到处都是。你能找到红蓝脸的丑角吗?',
+    fact: '米罗把猫、吉他、梯子和窗户这些普通东西,拆成圆点、弧线和奇妙符号,再让它们像梦一样飘起来。画里的每个“米罗星人”都像有自己的声音和动作,越找越热闹。'
+  },
+  {
+    key: 'mondrian_composition_ii', section: '立体主义与抽象',
+    cname: '红、蓝、黄的构成', en: 'Composition II in Red, Blue, and Yellow',
+    artist: '皮特·蒙德里安', period: '荷兰 · 1930年', tag: '🟥 方格', src: 'Wikimedia Commons (Public domain)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg',
+    desc: '粗粗的黑线把画面分成大小不同的方格。最大的格子涂成鲜红色,左下角藏着一块蓝色,右下角还有一点黄色,其余地方留下安静的白色。',
+    fact: '蒙德里安只留下横线、竖线和红黄蓝三原色,却没有把方格排得整整齐齐、左右对称。大红块、小色块和大片白色互相拉扯,就像几个轻重不同的人一起玩跷跷板,最后刚好保持平衡。'
+  }
+];
+
+// 扩展批次是普通脚本而不是 fetch：直接打开 file:// 页面时也能离线读取。
+for (const batch of (window.ARTS_EXPANSION_BATCHES || [])) WORKS.push(...batch);
+
+// 时间轴使用的规范化数据。原有 period 保留作儿童向展示，排序和筛选不再猜它的含义。
+const DATE_OVERRIDES = {
+    admonitions_scroll_scene: { yearStart: 400, yearEnd: 700, datePrecision: 'range', timelineDate: '现存卷约公元400–700年' },
+    nymph_luo_river_detail: { yearStart: 1150, yearEnd: 1250, datePrecision: 'range', timelineDate: '南宋摹本 · 约12–13世纪' },
+    spring_excursion: { yearStart: 580, yearEnd: 610, datePrecision: 'attributed', timelineDate: '传隋代 · 约公元600年' },
+    emperor_taizong_envoy: { yearStart: 641, yearEnd: 641, datePrecision: 'attributed', timelineDate: '唐代题材 · 约公元641年' },
+    five_oxen_detail: { yearStart: 750, yearEnd: 787, datePrecision: 'range', timelineDate: '唐代 · 公元8世纪' },
+    court_ladies_silk: { yearStart: 1101, yearEnd: 1125, datePrecision: 'attributed', timelineDate: '宋代摹本 · 公元12世纪初' },
+    night_revels_detail: { yearStart: 1100, yearEnd: 1199, datePrecision: 'attributed', timelineDate: '现存宋代摹本' },
+    travelers_mountains_streams: { yearStart: 1000, yearEnd: 1000, datePrecision: 'circa' },
+    early_spring_guo_xi: { yearStart: 1072, yearEnd: 1072, datePrecision: 'exact' },
+    qingming_river_detail: { yearStart: 1110, yearEnd: 1110, datePrecision: 'circa' },
+    thousand_li_section: { yearStart: 1113, yearEnd: 1113, datePrecision: 'exact' },
+    qiao_hua_autumn_detail: { yearStart: 1295, yearEnd: 1295, datePrecision: 'exact' },
+    fuchun_mountains_detail: { yearStart: 1347, yearEnd: 1350, datePrecision: 'range' },
+    lofty_mount_lu: { yearStart: 1467, yearEnd: 1467, datePrecision: 'exact' },
+    han_palace_spring: { yearStart: 1500, yearEnd: 1552, datePrecision: 'range', timelineDate: '明代 · 公元16世纪' },
+    blombos_ochre_drawing: { yearStart: -71000, yearEnd: -71000, datePrecision: 'circa', timelineDate: '约73,000年前' },
+    liang_metanduno_hand_stencils: { yearStart: -65850, yearEnd: -65850, datePrecision: 'minimum', timelineDate: '至少67,800年前' },
+    leang_karampuang_narrative: { yearStart: -49250, yearEnd: -49250, datePrecision: 'minimum', timelineDate: '至少51,200年前' },
+    apollo11_plaque_replica: { yearStart: -58050, yearEnd: -38050, datePrecision: 'range', timelineDate: '距今约60,000–40,000年' },
+    chauvet_lion_panel: { yearStart: -30050, yearEnd: -28050, datePrecision: 'range', timelineDate: '距今约32,000–30,000年' },
+    altamira_bison: { yearStart: -15000, yearEnd: -12000, datePrecision: 'range', timelineDate: '约公元前15,000–12,000年' },
+    cueva_manos_hands: { yearStart: -11050, yearEnd: -7550, datePrecision: 'range', timelineDate: '距今约13,000–9,500年' },
+    raemkai_east_wall: { yearStart: -2446, yearEnd: -2389, datePrecision: 'range' },
+    mawangdui_t_banner: { yearStart: -168, yearEnd: -168, datePrecision: 'circa' },
+    boscoreale_room_h: { yearStart: -50, yearEnd: -40, datePrecision: 'circa' },
+    ajanta_padmapani: { yearStart: 450, yearEnd: 499, datePrecision: 'century' },
+    mogao_cave254: { yearStart: 386, yearEnd: 534, datePrecision: 'range' },
+    takamatsuzuka_women: { yearStart: 680, yearEnd: 710, datePrecision: 'range' },
+    anon_tiger_drinking: { yearStart: 1750, yearEnd: 1799, datePrecision: 'century' },
+    wudaozi_guanyin: { yearStart: 750, yearEnd: 750, datePrecision: 'circa' },
+    zhengbanqiao_bamboo: { yearStart: 1750, yearEnd: 1750, datePrecision: 'circa' },
+};
+// 高清文件只在用户主动进入“原图 1:1”时加载，卡片和普通全屏仍使用轻量预览图。
+const HIRES_OVERRIDES = {
+    early_spring_guo_xi: { fullSrc: 'assets/img/full/early_spring_guo_xi.jpg', fullWidth: 2051, fullHeight: 2933 },
+    five_oxen_detail: { fullSrc: 'assets/img/full/five_oxen_detail.jpg', fullWidth: 4180, fullHeight: 621 },
+    han_palace_spring: { fullSrc: 'assets/img/full/han_palace_spring.jpg', fullWidth: 3080, fullHeight: 1923 },
+    lofty_mount_lu: { fullSrc: 'assets/img/full/lofty_mount_lu.jpg', fullWidth: 1920, fullHeight: 3679 },
+    night_revels_detail: { fullSrc: 'assets/img/full/night_revels_detail.jpg', fullWidth: 3840, fullHeight: 976 },
+    qingming_river_detail: { fullSrc: 'assets/img/full/qingming_river_detail.jpg', fullWidth: 3840, fullHeight: 1582 },
+    thousand_li_section: { fullSrc: 'assets/img/full/thousand_li_section.jpg', fullWidth: 5354, fullHeight: 1600 },
+    travelers_mountains_streams: { fullSrc: 'assets/img/full/travelers_mountains_streams.jpg', fullWidth: 3840, fullHeight: 8360 },
+};
+const REGION_BY_COUNTRY = {
+    '南非': '非洲', '纳米比亚': '非洲', '埃及': '西亚与北非',
+    '伊朗': '西亚与北非', '印度尼西亚': '东南亚', '缅甸': '东南亚', '印度': '南亚', '阿根廷': '美洲',
+    '中国': '中国', '韩国': '韩国', '日本': '日本', '美国': '美洲',
+    '意大利': '欧洲', '荷兰': '欧洲', '法国': '欧洲', '西班牙': '欧洲',
+    '比利时': '欧洲', '佛兰德斯': '欧洲', '德国': '欧洲', '奥地利': '欧洲',
+    '挪威': '欧洲', '俄国': '欧洲', '瑞士': '欧洲', '尼德兰': '欧洲', '英格兰': '欧洲',
+};
+const CHINA_ERAS = [
+    { name: '史前', start: -100000, end: -2070 }, { name: '夏商周·先秦', start: -2070, end: -221 },
+    { name: '秦汉', start: -221, end: 220 }, { name: '魏晋南北朝', start: 220, end: 589 },
+    { name: '隋', start: 581, end: 618 },
+    { name: '唐', start: 618, end: 907 }, { name: '五代十国', start: 907, end: 960 },
+    { name: '北宋', start: 960, end: 1127 }, { name: '南宋', start: 1127, end: 1279 },
+    { name: '元', start: 1271, end: 1368 }, { name: '明', start: 1368, end: 1644 },
+    { name: '清', start: 1644, end: 1912 }, { name: '民国', start: 1912, end: 1949 },
+    { name: '当代', start: 1949, end: 2026 },
+];
+const JAPAN_ERAS = [
+    { name: '旧石器·绳文', start: -40000, end: -300 }, { name: '弥生', start: -300, end: 250 },
+    { name: '古坟·飞鸟', start: 250, end: 710 },
+    { name: '奈良', start: 710, end: 794 }, { name: '平安', start: 794, end: 1185 },
+    { name: '镰仓', start: 1185, end: 1333 }, { name: '室町', start: 1336, end: 1573 },
+    { name: '安土桃山', start: 1568, end: 1603 }, { name: '江户', start: 1603, end: 1868 },
+    { name: '明治', start: 1868, end: 1912 }, { name: '大正', start: 1912, end: 1926 },
+    { name: '昭和', start: 1926, end: 1989 }, { name: '平成', start: 1989, end: 2019 },
+    { name: '令和', start: 2019, end: 2026 },
+];
+const KOREA_ERAS = [
+    { name: '三国·统一新罗', start: -57, end: 935 }, { name: '高丽', start: 935, end: 1392 },
+    { name: '朝鲜王朝', start: 1392, end: 1897 }, { name: '近现代', start: 1897, end: 2026 },
+];
+const EUROPE_ERAS = [
+    { name: '旧石器时代', start: -100000, end: -10000 }, { name: '新石器·青铜时代', start: -10000, end: -1000 },
+    { name: '古希腊·古罗马', start: -1000, end: 500 },
+    { name: '中世纪', start: 500, end: 1400 }, { name: '文艺复兴', start: 1400, end: 1600 },
+    { name: '巴洛克', start: 1600, end: 1750 }, { name: '新古典与浪漫', start: 1750, end: 1850 },
+    { name: '写实与印象派', start: 1850, end: 1900 }, { name: '现代主义', start: 1900, end: 1945 },
+    { name: '战后与当代', start: 1945, end: 2026 },
+];
+const AMERICA_ERAS = [
+    { name: '史前岩画', start: -20000, end: -3000 }, { name: '前哥伦布时期', start: -3000, end: 1492 },
+    { name: '殖民时期', start: 1492, end: 1776 },
+    { name: '早期共和国', start: 1776, end: 1865 }, { name: '镀金时代', start: 1865, end: 1913 },
+    { name: '美国现代主义', start: 1913, end: 1945 }, { name: '战后与当代', start: 1945, end: 2026 },
+];
+const AFRICA_ERAS = [
+    { name: '中石器·旧石器艺术', start: -150000, end: -10000 },
+    { name: '新石器·早期王国', start: -10000, end: 500 }, { name: '非洲历史时期', start: 500, end: 2026 },
+];
+const WEST_ASIA_NORTH_AFRICA_ERAS = [
+    { name: '古埃及·两河文明', start: -4000, end: 500 }, { name: '晚期古代·伊斯兰世界', start: 500, end: 1500 },
+    { name: '近现代', start: 1500, end: 2026 },
+];
+const SOUTH_ASIA_ERAS = [
+    { name: '史前·印度河文明', start: -100000, end: -1500 }, { name: '吠陀·孔雀·贵霜', start: -1500, end: 320 },
+    { name: '笈多·古典时代', start: 320, end: 650 }, { name: '南亚历史时期', start: 650, end: 2026 },
+];
+const SOUTHEAST_ASIA_ERAS = [
+    { name: '旧石器时代', start: -150000, end: -10000 }, { name: '新石器·早期王国', start: -10000, end: 500 },
+    { name: '东南亚历史时期', start: 500, end: 2026 },
+];
+
+function expandShortYear(start, endText) {
+    const end = Number(endText);
+    if (endText.length === 4) return end;
+    return Math.floor(start / 100) * 100 + end;
+}
+
+function parsePeriodDate(period) {
+    const range = period.match(/(\d{4})-(\d{2,4})年/);
+    if (range) {
+        const start = Number(range[1]);
+        return {
+            yearStart: start,
+            yearEnd: expandShortYear(start, range[2]),
+            datePrecision: period.includes('约') ? 'circa' : 'range',
+        };
+    }
+    const exact = period.match(/(\d{3,4})年/);
+    if (exact) {
+        const year = Number(exact[1]);
+        return { yearStart: year, yearEnd: year, datePrecision: period.includes('约') ? 'circa' : 'exact' };
+    }
+    const century = period.match(/(\d{1,2})世纪(初|中|末)?/);
+    if (century) {
+        const start = (Number(century[1]) - 1) * 100 + 1;
+        const end = start + 99;
+        const third = century[2];
+        if (third === '初') return { yearStart: start, yearEnd: start + 32, datePrecision: 'century' };
+        if (third === '中') return { yearStart: start + 33, yearEnd: start + 65, datePrecision: 'century' };
+        if (third === '末') return { yearStart: start + 66, yearEnd: end, datePrecision: 'century' };
+        return { yearStart: start, yearEnd: end, datePrecision: 'century' };
+    }
+    return null;
+}
+
+function eraAt(year, eras) {
+    const match = eras.find(era => year >= era.start && year < era.end);
+    return match ? match.name : '';
+}
+
+function normalizeWork(w) {
+    const explicitDate = Number.isFinite(w.yearStart) && Number.isFinite(w.yearEnd)
+        ? { yearStart: w.yearStart, yearEnd: w.yearEnd, datePrecision: w.datePrecision, timelineDate: w.timelineDate }
+        : null;
+    const date = explicitDate || DATE_OVERRIDES[w.key] || parsePeriodDate(w.period);
+    const country = w.country || (w.section.startsWith('中国') ? '中国'
+        : w.section === '日本绘画' ? '日本'
+        : w.period.split(' · ')[0]);
+    const region = w.region || REGION_BY_COUNTRY[country] || '其他';
+    const midpoint = date ? (date.yearStart + date.yearEnd) / 2 : 0;
+    const era = region === '中国' ? eraAt(midpoint, CHINA_ERAS)
+        : region === '日本' ? eraAt(midpoint, JAPAN_ERAS)
+        : region === '韩国' ? eraAt(midpoint, KOREA_ERAS)
+        : region === '非洲' ? eraAt(midpoint, AFRICA_ERAS)
+        : region === '西亚与北非' ? eraAt(midpoint, WEST_ASIA_NORTH_AFRICA_ERAS)
+        : region === '南亚' ? eraAt(midpoint, SOUTH_ASIA_ERAS)
+        : region === '东南亚' ? eraAt(midpoint, SOUTHEAST_ASIA_ERAS)
+        : w.section;
+    return { ...date, country, region, era, movement: w.section };
+}
+
+WORKS.forEach(w => Object.assign(w, normalizeWork(w), HIRES_OVERRIDES[w.key] || {}));
+
+function validateWorks(works) {
+    const keys = new Set();
+    const allowedRegions = new Set(['非洲', '西亚与北非', '欧洲', '南亚', '中国', '韩国', '日本', '东南亚', '美洲', '其他']);
+    works.forEach(w => {
+        if (!w.key || keys.has(w.key)) throw new Error('名画数据存在空 key 或重复 key: ' + w.key);
+        keys.add(w.key);
+        if (!Number.isFinite(w.yearStart) || !Number.isFinite(w.yearEnd) || w.yearEnd < w.yearStart) {
+            throw new Error('名画日期无效: ' + w.key + ' / ' + w.period);
+        }
+        if (!allowedRegions.has(w.region) || !w.country || !w.movement) {
+            throw new Error('名画地域或流派无效: ' + w.key);
+        }
+    });
+}
+validateWorks(WORKS);
+
+const artistCount = new Set(WORKS.map(w => w.artist)).size;
+document.getElementById('statChip').textContent =
+    '🖼️ 共 ' + WORKS.length + ' 幅名画 · ' + artistCount + ' 位画家 · ' + new Set(WORKS.map(w => w.section)).size + ' 大展厅';
+
+const sectionsEl = document.getElementById('sections');
+// 展厅按真正的作品群生长；新馆不为地域配额而设，只收录达到策展门槛的作品。
+const SECTION_ORDER = ['史前·最初的图像', '古代文明', '古代壁画·丝路', '中国古画', '中国现代', '日本绘画', '亚洲绘画与手稿', '文艺复兴', '巴洛克', '新古典与浪漫', '写实与自然', '印象派', '后印象派', '表现主义与野兽派', '立体主义与抽象', '超现实主义', '现当代·美国'];
+const SECTION_EMOJI = {
+    '史前·最初的图像': '🔥', '古代文明': '🏛️', '古代壁画·丝路': '🧱',
+    '中国古画': '🀄', '中国现代': '🖌️', '日本绘画': '🗻', '亚洲绘画与手稿': '📜',
+    '文艺复兴': '🏛️', '巴洛克': '🕯️', '新古典与浪漫': '⚔️', '写实与自然': '🌾',
+    '印象派': '🌅', '后印象派': '🌻', '表现主义与野兽派': '😱',
+    '立体主义与抽象': '🔺', '超现实主义': '🕰️', '现当代·美国': '🎨',
+};
+// 每个展厅的儿童向简介：来源、时间、地域与容易观察的视觉线索，保持 7–8 岁口吻。
+const SECTION_INTRO = {
+    '史前·最初的图像':
+        '在文字、城市和博物馆还没有出现以前,人已经会用赭石、木炭和岩壁留下图像。他们画线、印下自己的手、观察动物,还把几个角色放进同一个场面里讲故事。这些作品来自非洲、东南亚、欧洲和美洲,提醒我们:艺术史从来不只有一个起点。',
+    '古代文明':
+        '人们建起城市和王国以后,图像被画在墓室、宫殿和珍贵丝绸上。古埃及人用一格格场面记录丰收,西汉画工画出天上人间,古罗马画家则在平墙上“变出”立体建筑。画面开始承担记忆、信仰和权力的任务。',
+    '古代壁画·丝路':
+        '公元前后,佛教故事、颜料和画法沿着商路穿过山脉和沙漠。印度阿旃陀、中国敦煌与日本古坟里的人物既不完全相同,又能看见彼此影响的痕迹。这座展厅就是一条用图像连起来的古代丝路。',
+    '中国古画':
+        '中国古画从一千六百多年前的人物长卷一直画到清朝。你会遇见把故事一段段展开的手卷、让人像小豆子一样走进巨峰的山水、记录整座汴京的风俗画,还有花鸟与动物。画家们用毛笔、墨和矿物颜色在绢或纸上作画,不只追求“像”,还要画出人物、山水和生命的气韵。',
+    '中国现代':
+        '这里的画家大多生活在一百年前的中国,他们从小就练传统毛笔画,长大后各自琢磨出了自己的绝活——齐白石专门画虾,徐悲鸿专门画马,黄宾虹发明了"层层叠墨"的画法,傅抱石独创了"抱石皴"。他们让古老的水墨画,在新时代里又长出了新花样。',
+    '日本绘画':
+        '这个展厅其实有两种不一样的画:一种是画家蹲在院子里、深山里仔细观察小动物,画出来的花鸟画(比如伊藤若冲画的鸡、森狙仙画的猴子);另一种叫"浮世绘",是先在木板上刻好图案、再一张张印出来的版画(比如葛饰北斎的《神奈川冲浪里》)——因为能印很多份,所以传遍了全世界。',
+    '亚洲绘画与手稿':
+        '这里不是把亚洲当成一种风格，而是把几条重要传统放在同一座比较展厅：波斯细密画在极小页面里铺开史诗，印度画家让人物与颜色推动故事，朝鲜画家用水墨捕捉风和神情，缅甸折本则把王室生活展开成连续长卷。看看它们怎样用完全不同的方法讲故事。',
+    '文艺复兴':
+        '五百多年前,欧洲画家重新迷上了古希腊、古罗马的艺术,还认真研究人体、光线和远近的道理,这个了不起的时代就叫"文艺复兴"。意大利的达·芬奇、米开朗基罗、拉斐尔、波提切利和提香是大明星;北方的凡·艾克、丢勒、勃鲁盖尔、博斯和霍尔拜因,则用细密油彩画出镜子、动物、风景和奇妙幻想。',
+    '巴洛克':
+        '文艺复兴之后,一群画家爱上了"强烈的明暗对比"——让一束光从黑漆漆的背景里突然照出来,人物就像站在聚光灯下,画面一下子变得很有戏剧感。卡拉瓦乔最先玩这一招,伦勃朗把自己画进光里,委拉斯开兹画国王和宫廷,维米尔则用柔和的光画安静的日常小事。这就是"巴洛克"。',
+    '新古典与浪漫':
+        '这里有两种脾气不一样的画。"新古典"像古代雕像一样端正庄重,大卫把拿破仑骑马、还有革命者马拉都画得像纪念碑;"浪漫主义"正好相反,喜欢激动人心、充满戏剧性的场面和情绪——德拉克洛瓦让"自由女神"举着旗帜带领人群冲锋,戈雅画下战争的可怕,弗里德里希则让一个人静静站在云海山巅眺望远方。一个冷静,一个热烈,放在一起特别有意思。',
+    '写实与自然':
+        '这个展厅的画家不爱画神仙英雄,只想老老实实画身边真实的世界——弯腰捡麦穗的农妇、赶牛群的农夫、坐廉价火车的普通人。米勒把辛勤的农民画得庄重又有尊严,库尔贝主张"只画自己真正看见的东西",杜米埃则把目光对准拥挤车厢里疲惫的乘客,罗莎·博纳尔更为了把马画准、女扮男装混进热闹的马市观察。他们相信,平平常常的真实生活也很美,不需要美化。',
+    '印象派':
+        '一群法国画家觉得,躲在屋子里照规矩画画太无聊了,不如背着颜料跑到户外,画阳光洒在水面、树叶上那种一闪一闪的感觉——这就是"印象派"(名字还是被人嘲笑出来的呢)!莫奈画睡莲和日出,雷诺阿画开心的聚会,德加画正在跳舞的芭蕾女孩,他们最爱抓住光和"正在发生的那一瞬间"。',
+    '后印象派':
+        '有几位画家觉得只画"眼睛看到的光"还不够,想再往前走一步:梵高用旋转的笔触和大胆的颜色画出心里的感情,塞尚把风景和苹果拆成一块块结实的形状,修拉发明"点彩法"、用成千上万个小圆点拼出一幅画。高更把人物和土地变成浓烈的大色块,卢梭则从没出过国,全靠想象画出热带丛林和梦一样的画面。',
+    '表现主义与野兽派':
+        '这里的画家不在乎画得像不像,更想画出人物的感觉。蒙克用扭曲线条画《呐喊》,弗朗茨·马尔克把小马画成温柔的蓝色;马蒂斯用特别浓烈的颜色让五个人转圈跳舞。莫迪利亚尼把脸和脖子拉得长长的,洛朗桑则用灰绿和粉红画安静的朋友。旁边还有克里姆特用真金箔画的《吻》,每个人都找到了自己的“心情画法”。',
+    '立体主义与抽象':
+        '一百多年前,画家们开始做很大胆的形状实验。"立体主义"的毕加索把人和东西拆成几何图形,再重新拼起来,让你同时看到正面和侧面;康定斯基只用色块、线条和圆点,像用颜色演奏音乐;克利用几何形拼出奇妙的脸,蒙德里安更只留下横线、竖线和红黄蓝方格。这是整座博物馆里最"烧脑"的玩法。',
+    '超现实主义':
+        '你做过奇奇怪怪的梦吗?这个展厅的画家专门把不可能的事情画得像真的一样:达利让钟表融化,马格利特用大苹果挡住人的脸,夏加尔让恋人飞到城市上空,米罗则把整间屋子塞满会跳舞的符号和“外星人”。画面里的东西凑在一起怎么也说不通——就像走进了别人的梦里。',
+    '现当代·美国':
+        '这个展厅收的是美国画家的作品,从一百多年前一直画到二十世纪。早一些的惠斯勒把自己的妈妈画成安静庄重的《母亲》,萨金特画出高傲优雅的贵妇,霍默爱画惊险的大海;到了二十世纪,波洛克更大胆——他不用画笔,把整块画布铺在地上,拿着颜料桶一边走一边甩、一边滴,让颜料自己在画布上跳舞,这叫"滴画"。美国艺术就这样一步步变得越来越自由、越来越爱打破规矩。',
+};
+
+// #5 第三批(2026-07-04) bug 修复:左右切换(prev/next)此前直接用 WORKS 数组的物理索引,
+// 但 WORKS 数组本身并未按展厅连续分组(多批新画作陆续追加到数组末尾,导致同一展厅的画作
+// 在物理数组里被切成好几段、中间插着别的展厅)——于是"下一张"按物理索引跳转时,会跳出
+// 当前展厅、落到物理相邻但视觉上毫不相关的另一展厅画作(如反馈案例:牧场画的下一张变成
+// 了观音像)。修复:另建一份 VISUAL_ORDER,严格按首页网格实际渲染顺序(SECTION_ORDER 顺序
+// × 每展厅内 WORKS 过滤后的顺序)排列;所有导航(openModal/step/render)一律基于
+// VISUAL_ORDER 的下标,不再依赖 WORKS 数组物理顺序,故后续无论新画作插在数组哪个位置都
+// 不会再错位。
+const VISUAL_ORDER = [];
+SECTION_ORDER.forEach(sec => {
+    WORKS.filter(w => w.section === sec).forEach(w => VISUAL_ORDER.push(w));
+});
+
+// ── 全局馆藏查找：作品、画家、年代、地域、展厅与儿童向介绍都可检索 ──
+const searchPanel = document.getElementById('searchPanel');
+const searchInput = document.getElementById('searchInput');
+const searchFilters = document.getElementById('searchFilters');
+const searchStatus = document.getElementById('searchStatus');
+const searchResults = document.getElementById('searchResults');
+const SEARCH_RESULT_LIMIT = 36;
+const SEARCH_SECTIONS = ['全部', ...SECTION_ORDER];
+let activeSearchSection = '全部';
+let currentSearchMatches = VISUAL_ORDER;
+let searchReturnFocus = null;
+let lastRandomKey = '';
+
+function normalizeSearchText(value) {
+    return String(value || '').normalize('NFKC').toLocaleLowerCase('zh-CN').replace(/\s+/g, ' ').trim();
+}
+
+const SEARCH_TEXT = new Map(WORKS.map(w => [w, normalizeSearchText([
+    w.cname, w.en, w.artist, w.period, w.section, w.tag, w.region, w.country, w.era, w.movement,
+    w.yearStart, w.yearEnd, w.desc, w.fact,
+].join(' '))]));
+
+function matchingSearchWorks() {
+    const terms = normalizeSearchText(searchInput.value).split(' ').filter(Boolean);
+    return VISUAL_ORDER.filter(w =>
+        (activeSearchSection === '全部' || w.section === activeSearchSection) &&
+        terms.every(term => SEARCH_TEXT.get(w).includes(term))
+    );
+}
+
+function renderSearchFilters() {
+    const fragment = document.createDocumentFragment();
+    SEARCH_SECTIONS.forEach(section => {
+        const count = section === '全部' ? WORKS.length : WORKS.filter(w => w.section === section).length;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'search-chip';
+        button.textContent = section;
+        button.setAttribute('aria-label', section + '，' + count + '幅');
+        button.setAttribute('aria-pressed', String(section === activeSearchSection));
+        button.addEventListener('click', () => {
+            activeSearchSection = section;
+            searchFilters.querySelectorAll('.search-chip').forEach(chip =>
+                chip.setAttribute('aria-pressed', String(chip === button))
+            );
+            renderSearchResults();
+        });
+        fragment.appendChild(button);
+    });
+    searchFilters.replaceChildren(fragment);
+}
+
+function renderSearchResults() {
+    currentSearchMatches = matchingSearchWorks();
+    const shown = currentSearchMatches.slice(0, SEARCH_RESULT_LIMIT);
+    const query = searchInput.value.trim();
+    searchStatus.textContent = currentSearchMatches.length
+        ? (query || activeSearchSection !== '全部' ? '找到 ' : '馆藏共 ') + currentSearchMatches.length +
+            ' 幅' + (currentSearchMatches.length > shown.length ? '，先展示前 ' + shown.length + ' 幅' : '')
+        : '没有找到匹配作品';
+    if (!shown.length) {
+        searchResults.innerHTML = '<div class="search-empty">换一个画名、画家或时代试试。<br>例如“莫奈”“宋”“印象派”。</div>';
+        return;
+    }
+    const fragment = document.createDocumentFragment();
+    shown.forEach(w => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'search-result';
+        button.setAttribute('aria-label', '打开《' + w.cname + '》，' + w.artist + '，' + w.period);
+        button.innerHTML =
+            '<img loading="lazy" src="assets/img/' + w.key + '.jpg" alt="">' +
+            '<span class="search-result-copy">' +
+            '<span class="search-result-title">《' + w.cname + '》</span>' +
+            '<span class="search-result-artist">' + w.artist + ' · ' + w.period + '</span>' +
+            '<span class="search-result-meta">' + w.region + ' · ' + w.section + '</span>' +
+            '</span>';
+        button.addEventListener('click', () => {
+            const resultOrder = currentSearchMatches;
+            const returnFocus = searchReturnFocus;
+            closeSearchPanel(false);
+            openModalWork(w, resultOrder, returnFocus);
+        });
+        fragment.appendChild(button);
+    });
+    searchResults.replaceChildren(fragment);
+    searchResults.scrollTop = 0;
+}
+
+function openSearchPanel() {
+    if (overlay.classList.contains('open')) return;
+    searchReturnFocus = document.activeElement;
+    activeSearchSection = '全部';
+    searchInput.value = '';
+    renderSearchFilters();
+    renderSearchResults();
+    searchPanel.hidden = false;
+    document.body.classList.add('search-mode');
+    requestAnimationFrame(() => searchInput.focus());
+}
+
+function closeSearchPanel(restoreFocus = true) {
+    if (searchPanel.hidden) return;
+    searchPanel.hidden = true;
+    document.body.classList.remove('search-mode');
+    if (restoreFocus && searchReturnFocus && typeof searchReturnFocus.focus === 'function') searchReturnFocus.focus();
+    searchReturnFocus = null;
+}
+
+function openRandomWork(pool = VISUAL_ORDER) {
+    const choices = pool.length ? pool : VISUAL_ORDER;
+    let work = choices[Math.floor(Math.random() * choices.length)];
+    if (choices.length > 1 && work.key === lastRandomKey) {
+        work = choices[(choices.indexOf(work) + 1) % choices.length];
+    }
+    lastRandomKey = work.key;
+    const returnFocus = searchPanel.hidden ? document.activeElement : searchReturnFocus;
+    if (!searchPanel.hidden) closeSearchPanel(false);
+    openModalWork(work, choices, returnFocus);
+}
+
+document.querySelectorAll('.search-open').forEach(button => button.addEventListener('click', openSearchPanel));
+document.querySelectorAll('.random-work').forEach(button => button.addEventListener('click', () =>
+    openRandomWork(searchPanel.contains(button) ? currentSearchMatches : VISUAL_ORDER)
+));
+document.getElementById('searchClose').addEventListener('click', () => closeSearchPanel());
+searchInput.addEventListener('input', renderSearchResults);
+searchPanel.addEventListener('click', e => { if (e.target === searchPanel) closeSearchPanel(); });
+searchPanel.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); closeSearchPanel(); return; }
+    if (e.key !== 'Tab') return;
+    const focusable = [...searchPanel.querySelectorAll('button:not([disabled]), input:not([disabled])')].filter(el => !el.hidden);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || overlay.classList.contains('open') || !searchPanel.hidden) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    e.preventDefault();
+    openSearchPanel();
+});
+
+function renderGallery() {
+    const fragment = document.createDocumentFragment();
+    SECTION_ORDER.forEach(sec => {
+        const works = WORKS.filter(w => w.section === sec);
+        if (!works.length) return;
+        const banner = document.createElement('div');
+        banner.className = 'section-banner';
+        banner.innerHTML = '<span>' + SECTION_EMOJI[sec] + ' ' + sec + '</span>';
+        fragment.appendChild(banner);
+        if (SECTION_INTRO[sec]) {
+            const intro = document.createElement('p');
+            intro.className = 'section-intro';
+            intro.textContent = SECTION_INTRO[sec];
+            fragment.appendChild(intro);
+        }
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        works.forEach(w => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('role', 'button');
+            card.tabIndex = 0;
+            card.setAttribute('aria-label', '《' + w.cname + '》，' + w.artist + '，' + w.period);
+            card.innerHTML =
+                '<img class="thumb" loading="lazy" src="assets/img/' + w.key + '.jpg" alt="' + w.cname + '">' +
+                '<span class="badge">' + w.tag.split(' ')[0] + '</span>' +
+                '<div class="overlay">' +
+                '<div class="cname">《' + w.cname + '》</div>' +
+                '<div class="artist">' + w.artist + ' · ' + w.period + '</div>' +
+                '</div>';
+            card.addEventListener('click', () => openModalWork(w, VISUAL_ORDER));
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModalWork(w, VISUAL_ORDER);
+                }
+            });
+            grid.appendChild(card);
+        });
+        fragment.appendChild(grid);
+    });
+    sectionsEl.appendChild(fragment);
+}
+renderGallery();
+
+const REGION_OPTIONS = ['全部', '非洲', '西亚与北非', '欧洲', '南亚', '中国', '韩国', '日本', '东南亚', '美洲'];
+const REGION_ORDER = ['非洲', '西亚与北非', '欧洲', '南亚', '中国', '韩国', '日本', '东南亚', '美洲'];
+const REGION_META = {
+    '非洲': { icon: '非', className: 'africa' },
+    '西亚与北非': { icon: '西', className: 'west-asia' },
+    '南亚': { icon: '南', className: 'south-asia' },
+    '中国': { icon: '中', className: 'china' },
+    '韩国': { icon: '韩', className: 'korea' },
+    '日本': { icon: '日', className: 'japan' },
+    '欧洲': { icon: '欧', className: 'europe' },
+    '东南亚': { icon: '东', className: 'southeast-asia' },
+    '美洲': { icon: '美', className: 'america' },
+    '其他': { icon: '其', className: 'other' },
+};
+const ERA_BY_REGION = {
+    '非洲': AFRICA_ERAS, '西亚与北非': WEST_ASIA_NORTH_AFRICA_ERAS,
+    '欧洲': EUROPE_ERAS, '南亚': SOUTH_ASIA_ERAS, '中国': CHINA_ERAS,
+    '韩国': KOREA_ERAS, '日本': JAPAN_ERAS, '东南亚': SOUTHEAST_ASIA_ERAS, '美洲': AMERICA_ERAS,
+};
+const TIMELINE_ZOOMS = [
+    { label: '鸟瞰', className: 'zoom-overview', bucket: 100, cardW: 52, cardH: 60, imgH: 60, targetRows: 14, gap: 4, regionPad: 4, gutter: 78, timeSpan: 20, bandPad: 10 },
+    { label: '标准', className: 'zoom-context', bucket: 50, cardW: 96, cardH: 102, imgH: 66, targetRows: 18, gap: 6, regionPad: 7, gutter: 96, timeSpan: 48, bandPad: 16 },
+    { label: '细节', className: 'zoom-detail', bucket: 25, cardW: 140, cardH: 142, imgH: 94, targetRows: 22, gap: 9, regionPad: 10, gutter: 112, timeSpan: 90, bandPad: 22 },
+];
+const timelineView = document.getElementById('timelineView');
+const timelineViewport = document.getElementById('timelineViewport');
+const timelineCanvas = document.getElementById('timelineCanvas');
+const timelineSummary = document.getElementById('timelineSummary');
+const regionControls = document.getElementById('regionControls');
+const zoomLabel = document.getElementById('zoomLabel');
+const zoomOut = document.getElementById('zoomOut');
+const zoomIn = document.getElementById('zoomIn');
+const overviewTrack = document.getElementById('overviewTrack');
+const overviewWindow = document.getElementById('overviewWindow');
+const timelineOverview = document.getElementById('timelineOverview');
+const timelineStage = timelineView.querySelector('.timeline-stage');
+let activeRegion = '全部';
+let timelineZoom = 1;
+let timelineHasRendered = false;
+
+function workMidYear(w) {
+    return (w.yearStart + w.yearEnd) / 2;
+}
+
+function filteredTimelineWorks() {
+    return WORKS
+        .filter(w => activeRegion === '全部' || w.region === activeRegion)
+        .sort((a, b) => workMidYear(a) - workMidYear(b) || a.artist.localeCompare(b.artist, 'zh-CN') || a.key.localeCompare(b.key));
+}
+
+function visibleTimelineRegions(works) {
+    if (activeRegion !== '全部') return [activeRegion];
+    return REGION_ORDER.filter(region => works.some(w => w.region === region));
+}
+
+function regionEraSpan(region, start, end) {
+    const eras = ERA_BY_REGION[region];
+    if (!eras) return '';
+    const names = eras.filter(era => era.start <= end && era.end > start).map(era => era.name);
+    if (names.length <= 2) return names.join('→');
+    return names[0] + '→' + names[names.length - 1];
+}
+
+function displayWorkYear(w) {
+    if (w.timelineDate) return w.timelineDate;
+    if (w.yearEnd < 0) {
+        const start = Math.abs(w.yearStart);
+        const end = Math.abs(w.yearEnd);
+        return '公元前' + (start === end ? start : start + '–' + end) + '年';
+    }
+    if (w.yearStart < 0) return '公元前' + Math.abs(w.yearStart) + '年–公元' + w.yearEnd + '年';
+    return '公元' + (w.yearStart === w.yearEnd ? w.yearStart : w.yearStart + '–' + w.yearEnd) + '年';
+}
+
+function displayBandYears(start, end) {
+    if (end < 0) return '公元前 ' + Math.abs(start) + '–' + Math.abs(end) + '年';
+    if (start < 0) return '公元前 ' + Math.abs(start) + '年–公元 ' + end + '年';
+    return '公元 ' + start + '–' + end + '年';
+}
+
+function relativeBandLabel(start, end) {
+    const yearsAgo = Math.max(1, new Date().getFullYear() - (start + end) / 2);
+    let step = 1;
+    if (yearsAgo >= 1000) step = 100;
+    else if (yearsAgo >= 500) step = 50;
+    else if (yearsAgo >= 100) step = 25;
+    else if (yearsAgo >= 20) step = 10;
+    return '约' + Math.max(1, Math.round(yearsAgo / step) * step) + '年前';
+}
+
+function getBandAtContentY(contentY) {
+    const bands = [...timelineCanvas.querySelectorAll('.timeline-band')];
+    if (!bands.length) return null;
+    let nearest = bands[0];
+    let nearestDistance = Infinity;
+    for (const band of bands) {
+        const top = band.offsetTop;
+        const bottom = top + band.offsetHeight;
+        if (contentY >= top && contentY <= bottom) return band;
+        const distance = Math.min(Math.abs(contentY - top), Math.abs(contentY - bottom));
+        if (distance < nearestDistance) { nearest = band; nearestDistance = distance; }
+    }
+    return nearest;
+}
+
+function yearAtViewportY(clientY) {
+    const rect = timelineViewport.getBoundingClientRect();
+    const localY = clientY == null ? timelineViewport.clientHeight / 2 : clientY - rect.top;
+    const contentY = timelineViewport.scrollTop + localY;
+    const band = getBandAtContentY(contentY);
+    if (!band) return 1450;
+    const start = Number(band.dataset.start);
+    const end = Number(band.dataset.end);
+    const progress = Math.max(0, Math.min(1, (contentY - band.offsetTop) / Math.max(1, band.offsetHeight)));
+    return start + (end - start) * progress;
+}
+
+function scrollToTimelineYear(year, anchorY) {
+    const bands = [...timelineCanvas.querySelectorAll('.timeline-band')];
+    if (!bands.length) return;
+    let band = bands.find(el => year >= Number(el.dataset.start) && year <= Number(el.dataset.end));
+    if (!band) band = bands.reduce((best, el) => {
+        const center = (Number(el.dataset.start) + Number(el.dataset.end)) / 2;
+        const bestCenter = (Number(best.dataset.start) + Number(best.dataset.end)) / 2;
+        return Math.abs(center - year) < Math.abs(bestCenter - year) ? el : best;
+    }, bands[0]);
+    const start = Number(band.dataset.start);
+    const end = Number(band.dataset.end);
+    const progress = Math.max(0, Math.min(1, (year - start) / Math.max(1, end - start)));
+    const targetY = band.offsetTop + progress * band.offsetHeight;
+    timelineViewport.scrollTop = Math.max(0, targetY - (anchorY == null ? timelineViewport.clientHeight / 2 : anchorY));
+}
+
+function buildColumnHeads(canvasWidth, gutter, regionLayouts, regions, counts) {
+    const heads = document.createElement('div');
+    heads.className = 'timeline-column-heads';
+    heads.style.width = canvasWidth + 'px';
+    const corner = document.createElement('div');
+    corner.className = 'time-corner';
+    corner.textContent = 'TIME ↓';
+    heads.appendChild(corner);
+    regions.forEach((region, index) => {
+        const meta = REGION_META[region];
+        const layout = regionLayouts[region];
+        const heading = document.createElement('div');
+        heading.className = 'region-heading';
+        heading.style.left = layout.left + 'px';
+        heading.style.width = layout.width + 'px';
+        heading.innerHTML = '<span>' + meta.icon + ' · ' + region + '</span><small>' + (counts[region] || 0) + '</small>';
+        heads.appendChild(heading);
+    });
+    return heads;
+}
+
+function buildTimelineCard(w, visibleWorks, cfg, left, top) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'timeline-card';
+    card.dataset.year = String(workMidYear(w));
+    card.dataset.region = w.region;
+    card.style.left = left + 'px';
+    card.style.top = top + 'px';
+    card.title = '《' + w.cname + '》 · ' + w.artist + ' · ' + w.period + ' · ' + w.movement;
+    card.setAttribute('aria-label', '《' + w.cname + '》，' + w.artist + '，' + w.period + '，' + w.region + '，' + w.movement);
+    card.innerHTML =
+        '<img loading="lazy" src="assets/img/' + w.key + '.jpg" alt="">' +
+        '<span class="card-year">' + displayWorkYear(w) + '</span>' +
+        '<span class="movement-chip">' + w.movement + '</span>' +
+        '<span class="timeline-card-copy"><span class="timeline-card-title">《' + w.cname + '》</span>' +
+        '<span class="timeline-card-meta">' + w.artist + ' · ' + w.period + '</span></span>';
+    card.addEventListener('click', e => {
+        openModalWork(w, visibleWorks);
+    });
+    return card;
+}
+
+function renderOverview(regions) {
+    overviewTrack.innerHTML = '';
+    const cards = [...timelineCanvas.querySelectorAll('.timeline-card')];
+    const fragment = document.createDocumentFragment();
+    cards.forEach(card => {
+        const dot = document.createElement('span');
+        const region = card.dataset.region;
+        const meta = REGION_META[region] || REGION_META['其他'];
+        const regionIndex = Math.max(0, regions.indexOf(region));
+        const band = card.closest('.timeline-band');
+        const y = band.offsetTop + card.offsetTop + card.offsetHeight / 2;
+        dot.className = 'overview-dot ' + meta.className;
+        dot.style.top = Math.max(0, Math.min(99, y / timelineCanvas.scrollHeight * 100)) + '%';
+        dot.style.left = (regions.length === 1 ? 48 : 5 + regionIndex * 90 / Math.max(1, regions.length - 1)) + '%';
+        fragment.appendChild(dot);
+    });
+    overviewTrack.appendChild(fragment);
+    updateOverviewWindow();
+}
+
+function updateOverviewWindow() {
+    const total = Math.max(1, timelineViewport.scrollHeight);
+    const top = timelineViewport.scrollTop / total * 100;
+    const height = Math.max(3, timelineViewport.clientHeight / total * 100);
+    overviewWindow.style.top = Math.min(100 - height, top) + '%';
+    overviewWindow.style.height = height + '%';
+}
+
+function renderTimeline(preserveYear, anchorY) {
+    const cfg = TIMELINE_ZOOMS[timelineZoom];
+    const visibleWorks = filteredTimelineWorks();
+    const regions = visibleTimelineRegions(visibleWorks);
+    const counts = Object.fromEntries(regions.map(region => [region, visibleWorks.filter(w => w.region === region).length]));
+    const lanesByRegion = {};
+    regions.forEach(region => {
+        lanesByRegion[region] = regions.length === 1
+            ? Math.max(1, Math.min(8, Math.floor((timelineViewport.clientWidth - cfg.gutter - 64) / (cfg.cardW + cfg.gap))))
+            : Math.max(1, Math.ceil(counts[region] / cfg.targetRows));
+    });
+    const regionLayouts = {};
+    let nextRegionLeft = cfg.gutter;
+    regions.forEach(region => {
+        const lanes = lanesByRegion[region];
+        const width = cfg.regionPad * 2 + lanes * cfg.cardW + Math.max(0, lanes - 1) * cfg.gap;
+        regionLayouts[region] = { left: nextRegionLeft, width, lanes };
+        nextRegionLeft += width;
+    });
+    const canvasWidth = Math.max(timelineViewport.clientWidth, nextRegionLeft + 54);
+    const groups = new Map();
+    visibleWorks.forEach(w => {
+        const start = Math.floor(workMidYear(w) / cfg.bucket) * cfg.bucket;
+        if (!groups.has(start)) groups.set(start, []);
+        groups.get(start).push(w);
+    });
+    const starts = [...groups.keys()].sort((a, b) => a - b);
+
+    timelineCanvas.innerHTML = '';
+    timelineCanvas.className = 'timeline-canvas ' + cfg.className;
+    timelineCanvas.style.width = canvasWidth + 'px';
+    timelineCanvas.style.setProperty('--card-w', cfg.cardW + 'px');
+    timelineCanvas.style.setProperty('--card-h', cfg.cardH + 'px');
+    timelineCanvas.style.setProperty('--img-h', cfg.imgH + 'px');
+    timelineCanvas.style.setProperty('--time-gutter', cfg.gutter + 'px');
+    timelineCanvas.appendChild(buildColumnHeads(canvasWidth, cfg.gutter, regionLayouts, regions, counts));
+    timelineSummary.textContent = visibleWorks.length + ' 幅 · ' + new Set(visibleWorks.map(w => w.artist)).size + ' 位画家 · ' + cfg.label;
+    zoomLabel.textContent = cfg.label;
+    zoomOut.disabled = timelineZoom === 0;
+    zoomIn.disabled = timelineZoom === TIMELINE_ZOOMS.length - 1;
+
+    if (!visibleWorks.length) {
+        const empty = document.createElement('div');
+        empty.className = 'timeline-empty';
+        empty.textContent = '这个地域还没有藏品，换一个筛选看看吧。';
+        timelineCanvas.appendChild(empty);
+        timelineHasRendered = true;
+        renderOverview(regions);
+        return;
+    }
+
+    let previousEnd = null;
+    starts.forEach(start => {
+        if (previousEnd != null && start > previousEnd) {
+            const gapYears = start - previousEnd;
+            const gap = document.createElement('div');
+            gap.className = 'timeline-gap';
+            gap.style.width = canvasWidth + 'px';
+            gap.innerHTML = '<span>↓ 跳过 ' + gapYears + ' 年 · 暂无馆藏</span>';
+            timelineCanvas.appendChild(gap);
+        }
+        const end = start + cfg.bucket - 1;
+        const bandWorks = groups.get(start).sort((a, b) => workMidYear(a) - workMidYear(b) || a.key.localeCompare(b.key));
+        const placementsByRegion = {};
+        const regionBottoms = {};
+        let maxContentBottom = cfg.bandPad + cfg.timeSpan;
+        regions.forEach(region => {
+            const regionWorks = bandWorks.filter(w => w.region === region);
+            const laneBottoms = Array(lanesByRegion[region]).fill(cfg.bandPad);
+            placementsByRegion[region] = regionWorks.map(w => {
+                const desired = cfg.bandPad + Math.max(0, Math.min(1, (workMidYear(w) - start) / cfg.bucket)) * cfg.timeSpan;
+                let lane = 0;
+                for (let i = 1; i < laneBottoms.length; i++) if (laneBottoms[i] < laneBottoms[lane]) lane = i;
+                const top = Math.max(desired, laneBottoms[lane]);
+                laneBottoms[lane] = top + cfg.cardH + cfg.gap;
+                maxContentBottom = Math.max(maxContentBottom, laneBottoms[lane]);
+                return { w, lane, top };
+            });
+            regionBottoms[region] = Math.max(cfg.bandPad, ...laneBottoms);
+        });
+        const bandHeight = Math.ceil(maxContentBottom + cfg.bandPad);
+        const band = document.createElement('section');
+        band.className = 'timeline-band';
+        band.dataset.start = String(start);
+        band.dataset.end = String(end);
+        band.style.width = canvasWidth + 'px';
+        band.style.height = bandHeight + 'px';
+        const eraText = regions.map(region => regionEraSpan(region, start, end)).filter(Boolean).join(' · ');
+        const timeFloat = document.createElement('div');
+        timeFloat.className = 'time-float';
+        const exactTime = displayBandYears(start, end);
+        timeFloat.innerHTML = '<strong>' + relativeBandLabel(start, end) + '</strong><span class="time-era">' +
+            exactTime + (eraText ? ' · ' + eraText : '') + '</span>';
+        band.appendChild(timeFloat);
+        regions.forEach((region, regionIndex) => {
+            const layout = regionLayouts[region];
+            const zone = document.createElement('div');
+            zone.className = 'region-zone ' + REGION_META[region].className;
+            zone.style.left = layout.left + 'px';
+            zone.style.width = layout.width + 'px';
+            zone.style.height = Math.min(bandHeight, regionBottoms[region] + cfg.bandPad) + 'px';
+            band.appendChild(zone);
+            placementsByRegion[region].forEach(({ w, lane, top }) => {
+                const left = layout.left + cfg.regionPad + lane * (cfg.cardW + cfg.gap);
+                band.appendChild(buildTimelineCard(w, visibleWorks, cfg, left, top));
+            });
+        });
+        timelineCanvas.appendChild(band);
+        previousEnd = end + 1;
+    });
+    timelineHasRendered = true;
+    requestAnimationFrame(() => {
+        if (Number.isFinite(preserveYear)) scrollToTimelineYear(preserveYear, anchorY);
+        renderOverview(regions);
+    });
+}
+
+function setTimelineZoom(nextZoom, clientX, clientY) {
+    const next = Math.max(0, Math.min(TIMELINE_ZOOMS.length - 1, nextZoom));
+    if (next === timelineZoom) return;
+    const rect = timelineViewport.getBoundingClientRect();
+    const anchorY = clientY == null ? timelineViewport.clientHeight / 2 : clientY - rect.top;
+    const anchorX = clientX == null ? timelineViewport.clientWidth / 2 : clientX - rect.left;
+    const year = yearAtViewportY(clientY);
+    const xRatio = (timelineViewport.scrollLeft + anchorX) / Math.max(1, timelineViewport.scrollWidth);
+    timelineZoom = next;
+    renderTimeline(year, anchorY);
+    requestAnimationFrame(() => {
+        timelineViewport.scrollLeft = Math.max(0, xRatio * timelineViewport.scrollWidth - anchorX);
+    });
+}
+
+REGION_OPTIONS.forEach(region => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'control-btn region-btn';
+    button.textContent = region;
+    button.dataset.region = region;
+    button.setAttribute('aria-pressed', region === activeRegion ? 'true' : 'false');
+    button.addEventListener('click', () => {
+        const year = yearAtViewportY();
+        activeRegion = region;
+        regionControls.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', btn === button ? 'true' : 'false'));
+        renderTimeline(year);
+    });
+    regionControls.appendChild(button);
+});
+
+function selectTimelineView(isTimeline) {
+    document.querySelectorAll('.view-btn').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.view === 'timeline') === isTimeline)));
+    sectionsEl.hidden = isTimeline;
+    timelineView.hidden = !isTimeline;
+    document.body.classList.toggle('timeline-mode', isTimeline);
+    document.body.style.overflow = isTimeline ? 'hidden' : '';
+    if (isTimeline) {
+        if (!timelineHasRendered && timelineViewport.clientWidth <= 600) timelineZoom = 0;
+        const year = timelineHasRendered ? yearAtViewportY() : 1450;
+        renderTimeline(year);
+        requestAnimationFrame(() => timelineViewport.focus({ preventScroll: true }));
+    }
+}
+
+document.querySelectorAll('.view-btn').forEach(button => button.addEventListener('click', () => selectTimelineView(button.dataset.view === 'timeline')));
+document.getElementById('timelineExit').addEventListener('click', () => selectTimelineView(false));
+zoomOut.addEventListener('click', () => setTimelineZoom(timelineZoom - 1));
+zoomIn.addEventListener('click', () => setTimelineZoom(timelineZoom + 1));
+
+const timelinePointers = new Map();
+let timelineGesture = null;
+function pointerDistance(points) {
+    const [a, b] = points;
+    return Math.hypot(a.x - b.x, a.y - b.y);
+}
+timelineViewport.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    timelinePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const points = [...timelinePointers.values()];
+    if (points.length === 1) timelineGesture = { type: 'pan', x: e.clientX, y: e.clientY, moved: false };
+    else if (points.length === 2) {
+        timelineGesture = { type: 'pinch', distance: pointerDistance(points), zoom: timelineZoom };
+        // 双指已明确是画布手势，可以安全捕获；单指则等移动后再捕获，
+        // 避免 iOS Safari 把轻点作品卡片的 click 重定向到整个视口。
+        timelinePointers.forEach((_, pointerId) => timelineViewport.setPointerCapture(pointerId));
+    }
+    timelineViewport.classList.add('dragging');
+});
+timelineViewport.addEventListener('pointermove', e => {
+    if (!timelinePointers.has(e.pointerId)) return;
+    timelinePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const points = [...timelinePointers.values()];
+    if (points.length >= 2) {
+        const distance = pointerDistance(points);
+        if (!timelineGesture || timelineGesture.type !== 'pinch') timelineGesture = { type: 'pinch', distance, zoom: timelineZoom };
+        const ratio = distance / Math.max(1, timelineGesture.distance);
+        if (ratio > 1.2 || ratio < 0.82) {
+            const centerX = (points[0].x + points[1].x) / 2;
+            const centerY = (points[0].y + points[1].y) / 2;
+            setTimelineZoom(timelineGesture.zoom + (ratio > 1 ? 1 : -1), centerX, centerY);
+            timelineGesture = { type: 'pinch', distance, zoom: timelineZoom };
+            timelineStage.classList.add('interacted');
+        }
+        return;
+    }
+    if (!timelineGesture || timelineGesture.type !== 'pan') timelineGesture = { type: 'pan', x: e.clientX, y: e.clientY, moved: false };
+    const dx = e.clientX - timelineGesture.x;
+    const dy = e.clientY - timelineGesture.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) {
+        timelineGesture.moved = true;
+        if (!timelineViewport.hasPointerCapture(e.pointerId)) timelineViewport.setPointerCapture(e.pointerId);
+    }
+    timelineViewport.scrollLeft -= dx;
+    timelineViewport.scrollTop -= dy;
+    timelineGesture.x = e.clientX;
+    timelineGesture.y = e.clientY;
+    if (timelineGesture.moved) timelineStage.classList.add('interacted');
+});
+function endTimelinePointer(e) {
+    timelinePointers.delete(e.pointerId);
+    const points = [...timelinePointers.values()];
+    if (points.length === 1) timelineGesture = { type: 'pan', x: points[0].x, y: points[0].y, moved: true };
+    else if (!points.length) { timelineGesture = null; timelineViewport.classList.remove('dragging'); }
+}
+timelineViewport.addEventListener('pointerup', endTimelinePointer);
+timelineViewport.addEventListener('pointercancel', endTimelinePointer);
+timelineViewport.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    setTimelineZoom(timelineZoom + (e.deltaY < 0 ? 1 : -1), e.clientX, e.clientY);
+    timelineStage.classList.add('interacted');
+}, { passive: false });
+timelineViewport.addEventListener('scroll', updateOverviewWindow, { passive: true });
+timelineViewport.addEventListener('keydown', e => {
+    if (overlay.classList.contains('open')) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = reducedMotion ? 'auto' : 'smooth';
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault(); timelineViewport.scrollBy({ left: e.key === 'ArrowLeft' ? -180 : 180, behavior });
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault(); timelineViewport.scrollBy({ top: e.key === 'ArrowUp' ? -180 : 180, behavior });
+    } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+        e.preventDefault(); timelineViewport.scrollBy({ top: e.key === 'PageUp' ? -timelineViewport.clientHeight * 0.82 : timelineViewport.clientHeight * 0.82, behavior });
+    } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault(); timelineViewport.scrollTo({ top: e.key === 'Home' ? 0 : timelineViewport.scrollHeight, behavior });
+    } else if (e.key === 'Escape') selectTimelineView(false);
+});
+
+function scrollFromOverview(clientY) {
+    const rect = timelineOverview.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    timelineViewport.scrollTop = ratio * Math.max(0, timelineViewport.scrollHeight - timelineViewport.clientHeight);
+    timelineStage.classList.add('interacted');
+}
+timelineOverview.addEventListener('pointerdown', e => {
+    timelineOverview.setPointerCapture(e.pointerId);
+    scrollFromOverview(e.clientY);
+});
+timelineOverview.addEventListener('pointermove', e => {
+    if (timelineOverview.hasPointerCapture(e.pointerId)) scrollFromOverview(e.clientY);
+});
+let timelineResizeFrame = null;
+window.addEventListener('resize', () => {
+    if (timelineView.hidden) return;
+    const year = yearAtViewportY();
+    if (timelineResizeFrame) cancelAnimationFrame(timelineResizeFrame);
+    timelineResizeFrame = requestAnimationFrame(() => {
+        timelineResizeFrame = null;
+        renderTimeline(year);
+    });
+});
+
+// ── Modal 逻辑 ──
+const overlay = document.getElementById('overlay');
+const bigImg = document.getElementById('bigImg');
+const imgWrap = document.getElementById('imgWrap');
+const ovInfo = document.getElementById('ovInfo');
+const counter = document.getElementById('counter');
+const resolutionBtn = document.getElementById('resolutionBtn');
+let cur = 0;
+let ACTIVE_ORDER = VISUAL_ORDER;
+let nativeView = false;
+let hiresRequest = 0;
+let panState = null;
+let modalReturnFocus = null;
+
+function previewSrc(work) {
+    return 'assets/img/' + work.key + '.jpg';
+}
+
+function updateResolutionButton(work) {
+    resolutionBtn.hidden = !work.fullSrc;
+    resolutionBtn.disabled = false;
+    resolutionBtn.setAttribute('aria-pressed', nativeView ? 'true' : 'false');
+    resolutionBtn.title = work.fullSrc
+        ? (nativeView ? '返回适应屏幕视图' : '按图片原始像素查看，可上下左右拖动')
+        : '';
+    resolutionBtn.innerHTML = nativeView
+        ? '适应屏幕'
+        : '查看原图 <span class="resolution-size">' + (work.fullWidth && work.fullHeight
+            ? work.fullWidth + '×' + work.fullHeight
+            : '按需加载高清尺寸') + '</span>';
+}
+
+function leaveNativeView(work = ACTIVE_ORDER[cur]) {
+    hiresRequest += 1;
+    nativeView = false;
+    panState = null;
+    imgWrap.classList.remove('native', 'dragging');
+    overlay.classList.remove('native-view');
+    imgWrap.scrollLeft = 0;
+    imgWrap.scrollTop = 0;
+    bigImg.src = previewSrc(work);
+    updateResolutionButton(work);
+}
+
+function centerNativeImage() {
+    imgWrap.scrollLeft = Math.max(0, (bigImg.scrollWidth - imgWrap.clientWidth) / 2);
+    imgWrap.scrollTop = Math.max(0, (bigImg.scrollHeight - imgWrap.clientHeight) / 2);
+}
+
+function enterNativeView() {
+    const work = ACTIVE_ORDER[cur];
+    if (!work.fullSrc || nativeView) return;
+    const request = ++hiresRequest;
+    resolutionBtn.disabled = true;
+    resolutionBtn.textContent = '加载原图…';
+    const loader = new Image();
+    loader.onload = () => {
+        if (request !== hiresRequest || ACTIVE_ORDER[cur] !== work || !overlay.classList.contains('open')) return;
+        nativeView = true;
+        work.fullWidth = loader.naturalWidth;
+        work.fullHeight = loader.naturalHeight;
+        imgWrap.classList.add('native');
+        overlay.classList.add('native-view', 'info-hidden');
+        bigImg.src = work.fullSrc;
+        bigImg.alt = work.cname + '，原图 ' + loader.naturalWidth + '×' + loader.naturalHeight;
+        updateResolutionButton(work);
+        requestAnimationFrame(centerNativeImage);
+    };
+    loader.onerror = () => {
+        if (request !== hiresRequest) return;
+        resolutionBtn.disabled = false;
+        resolutionBtn.textContent = '原图加载失败';
+        window.setTimeout(() => updateResolutionButton(work), 1800);
+    };
+    loader.src = work.fullSrc;
+}
+
+function openModal(i) {
+    modalReturnFocus = document.activeElement;
+    ACTIVE_ORDER = VISUAL_ORDER;
+    cur = i;
+    render();
+    overlay.classList.add('open');
+    overlay.classList.remove('info-hidden');
+    document.getElementById('infoBtn').setAttribute('aria-pressed', 'true');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => document.getElementById('closeBtn').focus());
+}
+function closeModal() {
+    leaveNativeView();
+    overlay.classList.remove('open');
+    document.body.style.overflow = document.body.classList.contains('timeline-mode') ? 'hidden' : '';
+    if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+    modalReturnFocus = null;
+}
+function openModalWork(work, order, returnFocus = document.activeElement) {
+    modalReturnFocus = returnFocus;
+    ACTIVE_ORDER = order;
+    cur = Math.max(0, ACTIVE_ORDER.indexOf(work));
+    render();
+    overlay.classList.add('open');
+    overlay.classList.remove('info-hidden');
+    document.getElementById('infoBtn').setAttribute('aria-pressed', 'true');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => document.getElementById('closeBtn').focus());
+}
+function render() {
+    const w = ACTIVE_ORDER[cur];
+    if (nativeView) leaveNativeView(w);
+    else {
+        hiresRequest += 1;
+        bigImg.src = previewSrc(w);
+        updateResolutionButton(w);
+    }
+    bigImg.alt = w.cname;
+    ovInfo.innerHTML =
+        '<div class="ov-name"><span class="en">' + w.en + '</span>《' + w.cname + '》</div>' +
+        '<div class="ov-artist">' + w.artist + ' · ' + w.period + '</div>' +
+        '<div><span class="ov-tag">' + w.section + '</span><span class="ov-tag subject">' + w.tag + '</span></div>' +
+        '<div class="ov-desc">' + w.desc + '</div>' +
+        '<div class="ov-fact">💡 ' + w.fact + '</div>' +
+        '<div class="ov-src">' + (w.sourceUrl
+            ? '<a href="' + w.sourceUrl + '" target="_blank" rel="noopener">' + w.src + '</a>'
+            : w.src) + '</div>';
+    counter.textContent = (cur + 1) + ' / ' + ACTIVE_ORDER.length;
+}
+function step(d) {
+    cur = (cur + d + ACTIVE_ORDER.length) % ACTIVE_ORDER.length;
+    render();
+}
+
+document.getElementById('closeBtn').addEventListener('click', closeModal);
+document.getElementById('prevBtn').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+document.getElementById('nextBtn').addEventListener('click', e => { e.stopPropagation(); step(1); });
+document.getElementById('infoBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    overlay.classList.toggle('info-hidden');
+    e.currentTarget.setAttribute('aria-pressed', String(!overlay.classList.contains('info-hidden')));
+});
+resolutionBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (nativeView) leaveNativeView();
+    else enterNativeView();
+});
+imgWrap.addEventListener('click', () => {
+    if (nativeView) return;
+    overlay.classList.toggle('info-hidden');
+    document.getElementById('infoBtn').setAttribute('aria-pressed', String(!overlay.classList.contains('info-hidden')));
+});
+
+// 桌面端按住拖动原图；iPhone/iPad 使用浏览器原生的双向触摸滚动。
+imgWrap.addEventListener('pointerdown', e => {
+    if (!nativeView || e.pointerType === 'touch') return;
+    panState = { id: e.pointerId, x: e.clientX, y: e.clientY, left: imgWrap.scrollLeft, top: imgWrap.scrollTop };
+    imgWrap.classList.add('dragging');
+    imgWrap.setPointerCapture(e.pointerId);
+    e.preventDefault();
+});
+imgWrap.addEventListener('pointermove', e => {
+    if (!panState || panState.id !== e.pointerId) return;
+    imgWrap.scrollLeft = panState.left - (e.clientX - panState.x);
+    imgWrap.scrollTop = panState.top - (e.clientY - panState.y);
+});
+function endPan(e) {
+    if (!panState || panState.id !== e.pointerId) return;
+    panState = null;
+    imgWrap.classList.remove('dragging');
+}
+imgWrap.addEventListener('pointerup', endPan);
+imgWrap.addEventListener('pointercancel', endPan);
+
+document.addEventListener('keydown', e => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Tab') {
+        const controls = [...overlay.querySelectorAll('button:not([hidden]):not([disabled])')].filter(button => getComputedStyle(button).display !== 'none');
+        if (!controls.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        return;
+    }
+    if (e.key === 'Escape' && nativeView) leaveNativeView();
+    else if (e.key === 'Escape') closeModal();
+    else if (nativeView && e.key === 'ArrowLeft') imgWrap.scrollBy({ left: -320, behavior: 'smooth' });
+    else if (nativeView && e.key === 'ArrowRight') imgWrap.scrollBy({ left: 320, behavior: 'smooth' });
+    else if (nativeView && e.key === 'ArrowUp') imgWrap.scrollBy({ top: -320, behavior: 'smooth' });
+    else if (nativeView && e.key === 'ArrowDown') imgWrap.scrollBy({ top: 320, behavior: 'smooth' });
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+});
+
+// 触摸滑动翻画
+let touchX = null;
+overlay.addEventListener('touchstart', e => {
+    if (nativeView) return;
+    touchX = e.changedTouches[0].clientX;
+}, { passive: true });
+overlay.addEventListener('touchend', e => {
+    if (nativeView) { touchX = null; return; }
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 55) step(dx > 0 ? -1 : 1);
+    touchX = null;
+}, { passive: true });
+</script>
+</body>
+</html>
