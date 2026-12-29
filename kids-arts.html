@@ -163,6 +163,8 @@
         padding: 6px 14px; color: rgba(239,233,220,0.78); background: rgba(255,255,255,0.035);
         font: inherit; font-size: 0.84em; cursor: pointer; transition: 0.18s ease;
     }
+    .artist-library { display: inline-flex; align-items: center; text-decoration: none; color: #f4d474; font-weight: 650; white-space: nowrap; }
+    .artist-library:focus-visible { outline: 3px solid #ffe393; }
     .control-btn:hover { color: #fff4ca; border-color: rgba(201,162,39,0.7); }
     .control-btn[aria-pressed="true"] { color: #1b170d; background: #e1bd48; border-color: #e1bd48; font-weight: 700; }
     .discovery-controls { display: flex; align-items: center; gap: 7px; }
@@ -607,6 +609,7 @@
         <span class="control-label">浏览方式</span>
         <button class="control-btn view-btn" type="button" data-view="gallery" aria-pressed="true">▦ 展厅</button>
         <button class="control-btn view-btn" type="button" data-view="timeline" aria-pressed="false">↕ 时间轴</button>
+        <a class="control-btn artist-library" href="./artists/">艺术家图书馆</a>
     </div>
     <div class="discovery-controls" aria-label="馆藏发现">
         <button class="control-btn discovery-btn search-open" type="button" aria-haspopup="dialog">查找名画</button>
@@ -2211,11 +2214,30 @@ function renderSearchResults() {
         ? (query || activeSearchSection !== '全部' ? '找到 ' : '馆藏共 ') + currentSearchMatches.length +
             ' 幅' + (currentSearchMatches.length > shown.length ? '，先展示前 ' + shown.length + ' 幅' : '')
         : '没有找到匹配作品';
-    if (!shown.length) {
+    const artistQuery = normalizeSearchText(query).replace(/[·•.\s]/g, '');
+    const showHaring = activeSearchSection === '全部' && artistQuery.length > 1 &&
+        ['凯斯哈林','基斯哈林','keithharing','tuttomondo','整个世界','地铁粉笔画','crackiswack','艺术家图书馆']
+            .some(name => name.includes(artistQuery));
+    if (showHaring) {
+        if (!shown.length) searchStatus.textContent = '找到 1 位艺术家';
+        else searchStatus.textContent += '，另有 1 位艺术家';
+    }
+    if (!shown.length && !showHaring) {
         searchResults.innerHTML = '<div class="search-empty">换一个画名、画家或时代试试。<br>例如“莫奈”“宋”“印象派”。</div>';
         return;
     }
     const fragment = document.createDocumentFragment();
+    if (showHaring) {
+        const artist = document.createElement('button');
+        artist.className = 'search-result';
+        artist.type = 'button';
+        artist.innerHTML = '<img referrerpolicy="no-referrer" src="https://haring.com/wp-content/uploads/page/artist/1986-pop-shop-nyc-02-1024x692.jpg" alt="">' +
+            '<span class="search-result-copy"><span class="search-result-title">凯斯·哈林</span>' +
+            '<span class="search-result-artist">Keith Haring · 1958–1990</span>' +
+            '<span class="search-result-meta">艺术家图书馆 · 看展</span></span>';
+        artist.addEventListener('click', () => location.assign('./artists/keith-haring.html#works'));
+        fragment.appendChild(artist);
+    }
     shown.forEach(w => {
         const button = document.createElement('button');
         button.type = 'button';

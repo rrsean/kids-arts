@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffda29">
+  <link rel="icon" href="./book.svg">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="preconnect" href="https://haring.com">
+  <title>凯斯·哈林 · 艺术家图书馆</title>
+  <meta name="description" content="走进哈林的时代。看地铁粉笔画，读懂会说话的线条，在《整个世界》里找一找，再自己创作。">
+  <link rel="stylesheet" href="studio.css">
+  <script src="haring.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body class="exhibit">
+<header class="mast"><div class="wrap mastinner">
+  <a class="brand" href="./" aria-label="艺术家图书馆首页"><img alt="" src="book.svg" width="50" height="43"><span>艺术家图书馆<small>ARTIST LIBRARY</small></span></a>
+  <a class="museum" href="../"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 9L12 3 22 9Z M5 11V18M10 11V18M14 11V18M19 11V18M2 21H22"/></svg>名画博物馆</a>
+</div></header>
+<main>
+  <div class="route">
+    <div class="wrap routebar">
+      <h1>凯斯·哈林 <small lang="en">Keith Haring</small></h1>
+      <nav aria-label="展览目录">
+        <a href="#story">他的故事</a><a href="#works">看作品</a><a href="#hunt">找一找</a><a href="#style">试线条</a><a href="#studio">画室</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap book">
+    <section id="story" aria-label="哈林的相册">
+      <div id="years" class="tabs" role="group" aria-label="选择年代"></div>
+      <div class="spread" id="album"></div>
+    </section>
+    <section id="works" aria-label="作品展厅" hidden>
+      <div id="works-list" class="tabs" role="group" aria-label="选择作品"></div>
+      <div class="spread" id="show"></div>
+    </section>
+    <section id="hunt" aria-labelledby="hunt-title" hidden>
+      <div class="puzzle">
+        <div class="puz-text">
+          <div class="stamp">1989 · 意大利比萨</div>
+          <h2 id="hunt-title">《整个世界》</h2>
+          <p>在教堂旁的墙上，哈林把 30 个形象拼在一起。找找看，他们怎样互相帮忙？</p>
+        </div>
+        <div class="puz-board">
+          <div class="surface" id="puzzle">
+            <img src="https://artemagazine.it/wp-content/uploads/2024/06/tuttomondo-di-keith-haring.jpg" alt="色彩缤纷的比萨壁画，人物和动物交织在一起" width="1024" height="1016" draggable="false" loading="lazy">
+          </div>
+          <div class="cap">Tuttomondo · 图源 ArteMagazine <button class="zoom" data-zoom="tutto2">放大看</button></div>
+        </div>
+        <div class="puz-play">
+          <div class="tally"><b id="count"></b><div id="dots" aria-hidden="true"></div></div>
+          <h3 id="quest" aria-live="polite"></h3>
+          <p id="feedback" role="status"></p>
+          <div class="choices"><button class="dark" id="hint">给我提示</button><button id="reveal" class="line-link">看看答案</button><button class="primary" id="more" hidden>下一题</button></div>
+          <a href="#style" class="line-link" id="hunt-next" hidden>去做线条实验</a>
+        </div>
+      </div>
+    </section>
+    <section id="style" hidden>
+      <div class="spread">
+        <figure class="photo">
+          <img src="line-lab.svg#flat" width="660" height="440" id="demo" alt="蓝猫举起一只爪子，面前有颗红球。">
+          <figcaption>线条实验 · 本馆创作的示意图</figcaption>
+        </figure>
+        <div class="copy">
+          <div class="stamp">画法实验室</div>
+          <h2>同一颗球，<br>怎么让它弹起来？</h2>
+          <p>球的位置一直不变。试试下面几种画法，哪一种让你觉得它刚刚落过地？</p>
+          <div class="steps" role="group" aria-label="改变线条">
+            <button data-mode="flat" aria-pressed="true">不加线</button>
+            <button data-mode="bounce" aria-pressed="false">加弧线</button>
+            <button data-mode="ring" aria-pressed="false">加短线</button>
+            <button data-mode="mono" aria-pressed="false">去颜色</button>
+          </div>
+          <p id="lab-info" class="note" aria-live="polite">粗黑线把形状围起来。猫和球各涂一种颜色，没有明暗变化。这叫「平涂」。</p>
+          <a class="primary" href="#studio">我也来画</a>
+        </div>
+      </div>
+      <div class="observations">
+        <h3>哈林怎样把小图形变成一句话？</h3>
+        <p>他在采访里说，一个图形就像一个词，可以换着组合。想想看，一颗心、两个人，画成「两个人一起托住心」和「两个人背对着心」，你读到的故事一样吗？</p>
+        <a class="line-link" href="#works-2">回到画廊找红心</a>
+      </div>
+    </section>
+    <section id="studio" hidden>
+      <h2>两个人，一张画</h2>
+      <p class="lead">哈林带孩子们画画时，音乐一停，大家就换位置。这里用倒计时来换人。也可以自己画，先画一只小猫，再让它旁边的东西动起来。</p>
+      <div id="paint-lab"></div>
+    </section>
+    <section id="sources" hidden>
+      <h2>图像与资料来源</h2>
+      <p>这里展示的是历史照片和作品。线条实验里的小猫和球是本馆的教学示意图。点击资料名称可查看原文。</p>
+      <h3>画家、作品与照片</h3>
+      <ul>
+        <li><a href="https://haring.com/artist/">凯斯·哈林基金会 · 艺术家档案</a>。哈林作品 © Keith Haring Foundation。少年照 © Allen Haring。地铁、纽约展览、波普商店和反毒壁画照片由曾广智（Tseng Kwong Chi）拍摄，© Muna Tseng Dance Projects, Inc., New York。费城壁画的拍立得和公益海报来自基金会。</li>
+        <li><a href="https://artemagazine.it/tuttomondo-di-keith-haring-analisi-diagnostiche-sul-murale-di-pisa/">ArteMagazine · 比萨壁画照片</a>。</li>
+      </ul>
+      <h3>故事、时代和画法</h3>
+      <ul>
+        <li><a href="https://haringkids.com/keith/life-story">HaringKids · 童年与接力画</a>，<a href="https://www.citykids.com/relight-the-torch">CityKids · 1986 年的自由女神像布画和现场录像</a>。</li>
+        <li><a href="https://whitney.org/artists/2685">惠特尼美国艺术博物馆 · 纽约艺术圈</a>，<a href="https://www.nakamura-haring.com/en/exhibition/14452/">中村凯斯·哈林美术馆 · 动作的表现</a>。</li>
+        <li><a href="https://www.throwitoutpodcast.com/how-keith-haring-changed-art-hear-him-in-83/">1983 年哈林访谈 · 图形与语言</a>，<a href="https://haring.com/the-foundation/">哈林基金会的工作</a>。</li>
+        <li><a href="https://foundationblog.haring.com/news/crack-is-wack-mural-restored">基金会 · 纽约反毒壁画</a>，<a href="https://muralarts.org/artworks/we-the-youth/">费城壁画艺术机构 · We the Youth</a>。</li>
+        <li><a href="https://www.turismo.pisa.it/en/place/keith-haring-for-the-little-ones">比萨市 · 儿童看画指南</a>，<a href="https://www.visittuscany.com/en/attractions/tuttomondo-the-mural-by-keith-haring-in-pisa/">托斯卡纳大区 · Tuttomondo</a>。</li>
+      </ul>
+      <a class="primary" href="#story">回到哈林的故事</a>
+    </section>
+    <noscript>请打开浏览器的 JavaScript 功能，使用互动展厅。你也可以直接访问<a href="https://haring.com/artist/">哈林基金会的照片档案</a>。</noscript>
+  </div>
+</main>
+<dialog id="zoom" aria-label="放大看图">
+  <div class="dialogbar"><b id="photo-caption"></b><button id="enlarge">看细节</button><button id="close-zoom">关闭</button></div>
+  <div id="magnifier"><img alt="" id="bigpic"></div>
+</dialog>
+<footer class="foot"><div class="wrap"><a href="./">艺术家图书馆</a><span>名画博物馆</span><a href="./keith-haring.html#sources">图像与资料来源</a></div></footer>
+</body></html>

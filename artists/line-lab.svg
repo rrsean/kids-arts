@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440" stroke="#151512" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-labelledby="title">
+ <title id="title">线条实验图，一只蓝猫和一颗红球</title>
+ <style>
+  #flat:target~.move,#flat:target~.sound,#bounce:target~.sound,#ring:target~.move{display:none}
+  #flat:target~.colors,#mono:target~.colors path,#mono:target~.colors circle{fill:white}
+  #mono:target~.sound{display:none}
+ </style>
+ <g id="flat"/><g id="bounce"/><g id="ring"/><g id="mono"/>
+ <rect width="660" height="440" stroke="none" fill="#ffda29"/>
+ <g class="colors">
+ <path d="M-3 351Q316 347 664 351V446H-3" fill="#fffaf0"/>
+ <path fill="#366ee5" d="M188 348Q88 350 77 289Q70 246 121 215Q143 198 116 183Q94 165 113 150Q132 139 158 162Q203 208 147 249Q118 271 130 289Q143 301 172 299Q170 225 228 213L226 91Q226 77 238 86L290 130Q311 124 333 126L387 85Q399 78 397 94L387 202Q378 238 334 238L349 268L403 231Q426 214 437 233Q449 250 429 265L365 321Q352 339 313 302L322 317Q348 318 345 338Q343 351 322 349Z"/>
+ <circle cx="512" cy="170" r="67" fill="#ef402b"/>
+ </g>
+ <path stroke-width="8" d="M283 190l23-8M353 175l17-9M321 197l9 7 6-11ZM337 217l-8-11 M274 209l-44 18m48-2-30 21M370 196l45-4m-47 17 43 9M186 288q43-45 83-2t-6 64M476 351h89"/>
+ <g class="move"><path d="M468 264q-34-11-49-53M491 286q-23-3-38-13M514 306l-24 4M548 283q27-12 41-34M574 295l20-13M492 381l-22 12m52-12v20m24-20 20 12"/></g>
+ <g class="sound"><path d="M430 96l-21-23M471 74l-14-34M516 65l2-34M563 79l19-31M596 104l26-21M612 146l23-4"/></g>
+</svg>
