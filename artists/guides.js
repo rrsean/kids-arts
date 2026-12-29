@@ -996,10 +996,10 @@ window.guides = {
   "kusama": {
     "frames": {
       "portrait": [
-        "https://static-assets.artlogic.net/w_800,h_800,c_limit,f_auto,fl_lossy,q_auto/ws-otafinearts/usr/images/news/main_image/611/4_portrait_page-0001.jpg",
-        "草间弥生与她的作品",
-        "https://www.otafinearts.com/news/611-1929-2026-announcement-of-the-passing-of-avant-garde-artist-yayoi/",
-        "Ota Fine Arts · 摄影 Yusuke Miyazaki · © YAYOI KUSAMA"
+        "https://cdn.sanity.io/images/juzvn5an/release-adp/086a806cf58f09e2933f343b14c4cf850e15ef51-3000x2000.jpg?w=1200",
+        "草间弥生与她的作品，2021 年",
+        "https://www.davidzwirner.com/artists/yayoi-kusama",
+        "David Zwirner · 摄影 Yusuke Miyazaki · © YAYOI KUSAMA"
       ],
       "a": [
         "https://content.ngv.vic.gov.au/col-images/api/EXHI071113/1280",
@@ -1239,8 +1239,8 @@ window.guides = {
         "https://yayoikusamamuseum.jp/en/news/news20260827/"
       ],
       [
-        "Ota Fine Arts · 肖像与生平",
-        "https://www.otafinearts.com/news/611-1929-2026-announcement-of-the-passing-of-avant-garde-artist-yayoi/"
+        "David Zwirner · 画室肖像与生平",
+        "https://www.davidzwirner.com/artists/yayoi-kusama"
       ]
     ],
     "studio": "在纸中央画一个大南瓜，给它添几条弯弯的腿，只让三只脚碰地。用黑笔沿着每条腿的中间画一排大圆点，再在两边添几排小圆点。给南瓜涂上黄色，瓜蒂换成黑底黄点。最后在抬起的脚下画一小块影子，记得留一条缝。两个人画时，一个人画腿，另一个人用圆点接力。"
