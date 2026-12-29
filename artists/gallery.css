@@ -44,7 +44,7 @@ h2:focus{outline:0}
 .tabs a:hover{border-color:transparent;color:var(--blue)}
 .spread,.puzzle{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,42fr);column-gap:4%;align-items:start}
 .photo{min-width:0}
-.picture{display:block;position:relative;background:#161510;color:white;width:100%;cursor:zoom-in;border:var(--edge)}
+.picture{display:block;position:relative;overflow:hidden;background:#161510;color:white;width:100%;cursor:zoom-in;border:var(--edge)}
 .photo img{width:100%;max-height:clamp(390px,56vh,650px);object-fit:contain}
 .picture img{min-height:200px}
 .picture span{display:block;position:absolute;bottom:12px;right:12px;font-size:.94rem;font-weight:700;line-height:1.45;border:1.5px solid;border-radius:3px;padding:6px 12px;color:var(--ink);background:#fffaf0}
@@ -134,7 +134,7 @@ body:has(dialog[open]){overflow:hidden}
  #works-list a[aria-current]{background:var(--blue);color:white}
  #works-list a[aria-current]::after{display:none}
  .spread{gap:20px}
- .picture img{min-height:0;max-height:44vh}
+ .picture img{min-height:min(30vh,180px);max-height:44vh}
  .copy p,.puzzle p,.observations p,.book .lead,#sources p,#sources li{font-size:1.06rem;line-height:1.75;margin:10px 0}
  .copy .note,.quiz{font-size:1rem;padding:12px 14px}
  .turn{gap:12px}
