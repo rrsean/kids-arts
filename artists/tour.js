@@ -43,6 +43,11 @@ function renderAlbum(isStory,idx) {
     <span>${idx+1} / ${data.length}</span>
     <a class="primary" href="${last?isStory?'#works':'#hunt':loc(idx+1)}">${last?isStory?'走进作品展厅':'去找一找':isStory?'下一页':'下一幅'}</a></div>
     </div>`;
+  if(isStory && (item.friend)){
+    const link=document.createElement('a');
+    link.className='line-link';link.href='friends.html';link.textContent='双人展 · 去看哈林和巴斯奎特的合画 →';
+    area.querySelector('.turn').before(link);
+  }
   const voice=area.querySelector('.voice');
   if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
     voice.hidden=false;voice.onclick=()=>read(voice,[item.title,...item.body,item.note||item.q].join('。'));

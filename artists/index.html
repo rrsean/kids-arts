@@ -6,13 +6,13 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#fffaf0">
   <title>艺术家图书馆 · 艺术探索</title>
-  <meta name="description" content="像翻绘本一样，读六位艺术家的故事，放大看作品，自己动手做画法实验。">
+  <meta name="description" content="像翻绘本一样，读艺术家的故事，放大看作品，自己动手做画法实验。">
   <link rel="icon" href="./book.svg">
-  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./gallery.css?v=3">
   <link rel="stylesheet" href="./nav.css">
-  <link rel="stylesheet" href="./shelf.css">
-  <script src="./catalogue.js" defer></script>
-  <script src="./shelf.js" defer></script>
+  <link rel="stylesheet" href="./shelf.css?v=3">
+  <script src="./catalogue.js?v=3" defer></script>
+  <script src="./shelf.js?v=3" defer></script>
 </head>
 <body>
 <nav class="art-nav" aria-label="艺术探索">
@@ -25,11 +25,17 @@
 <main class="wrap shelf">
   <div class="intro">
     <div><h1>艺术家图书馆<svg aria-hidden="true" viewBox="0 0 55 54"><path d="M7 27L14 5M19 34L41 13M25 46L49 40" fill="none" stroke="#ef402b" stroke-width="7" stroke-linecap="round"/></svg></h1>
-      <p>选一位艺术家，翻翻相册，看画、找细节，再试试自己的画法。</p></div>
+      <p>选一位艺术家，读故事、找细节，再动手画一画。</p></div>
     <div class="selects"><button id="order" type="button" aria-pressed="false">按出生年排</button>
     <button id="lucky" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#fffaf0" stroke="currentColor" stroke-width="2.5"/><circle cx="7" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>帮我挑一本</button></div>
   </div>
-  <div id="shelf" aria-live="polite"></div>
+  <div class="shelf-find" role="search">
+    <label for="look"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><span class="sr">找艺术家或作品</span></label>
+    <input type="search" id="look" autocomplete="off" placeholder="找画家或作品，比如「王冠」「米罗」">
+    <button type="button" id="reset-shelf" hidden>清空</button>
+  </div>
+  <p role="status" id="matches" hidden></p>
+  <div id="shelf"></div>
   <noscript>需要开启 JavaScript 才能浏览互动图书馆。</noscript>
 </main>
 <footer class="foot"><div class="wrap"><a href="../">← 名画馆</a><span>每本图册末尾都有图像与资料来源。封面展示的是作品或照片的局部。</span></div></footer>

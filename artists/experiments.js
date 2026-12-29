@@ -61,7 +61,32 @@ window.showExperiment = function(id) {
     const cols=step===0?5:11,rows=step===0?3:8;
     return bg(yellow)+repeat(rows,r=>repeat(cols,c=>dot((c+.5)*600/cols,(r+.5)*430/rows,step===2?24-3.8*Math.abs(c-5):13,ink)));
   }
+  function basquiat(step){
+    // One original drawing. Vary only the lettering, the overpainting and the symbol.
+    const shoe=path('M93 173L165 154Q179 199 223 180L247 132L294 144Q310 201 403 241L484 252Q533 260 530 311L84 316Z','#148584',ink,7)+
+      path('M87 253Q171 218 174 308L83 312Z','#0e525a',ink,5)+
+      path('M89 214L166 203L201 231L317 193L340 213L194 274L158 237L89 242',paper,ink,4)+
+      path('M388 303Q411 242 450 249L494 258Q531 267 530 305Z',paper,ink,6)+
+      path('M79 304L534 294L530 330Q453 354 335 344Q232 335 84 351Z',paper,ink,7)+
+      path('M98 321L507 310M92 192L149 179M257 148L280 156M428 280L448 268M458 277L476 265','none',ink,4)+
+      repeat(8,i=>path('M'+(124+i*46)+' 335l8 -11','none',ink,3))+
+      repeat(4,i=>move(i*25,i*19,1,path('M250 185l41 -20','none',ink,11)+path('M250 185l41 -20','none',paper,5)))+
+      path('M265 171Q192 64 205 136Q212 162 265 171Q365 93 293 129L265 171L251 222','none',red,7);
+    const word=(x,y,size,angle,color)=>`<text x="${x}" y="${y}" transform="rotate(${angle} ${x} ${y})" font-family="sans-serif" font-size="${size}" fill="${color}" font-weight="900">快</text>`;
+    const writing=word(39,120,75,-12,ink)+word(384,149,68,8,blue)+word(478,153,107,-4,ink);
+    const marks=path('M365 115L472 125 376 133 468 111','none',red,9)+path('M368 123L467 131','none',ink,4);
+    const crown=path('M195 96L170 36L224 58 261 8 283 56 340 22 320 90Z',yellow,ink,8)+
+      path('M189 96L329 84M134 110L86 138M365 53L395 28M362 71L415 60','none',red,6);
+    return bg('#ffeac9')+path('M65 373L548 353 223 387 487 380','none',blue,11)+shoe+
+      (step?writing:'')+(step>1?marks:'')+(step===3?crown:'');
+  }
   const all={
+    basquiat:[basquiat,'划掉的字，反而更显眼？','每次只改变一点点。切换时，留意你的眼睛先跑向哪里。',[
+      ['画鞋子','先看鞋尖朝哪边。只用图形，你觉得鞋子在休息，还是马上要跑了？'],
+      ['写三次','三个“快”字，有的大，有的小。试试小字轻声读，大字大声读。哪个字跑得最快？'],
+      ['划掉一个','先看一眼，再闭上眼。你还记得被划掉的是哪个字吗？巴斯奎特发现，遮住一点，反而会让人想看清楚。'],
+      ['加王冠','给鞋子戴上王冠，就像给它颁了奖。它跑赢了一场比赛，还是陪你走过了最长的路？由你来讲。']]],
+
     escher:[escher,'怎么把方砖变成小鱼？','从左边剪下一块，平平地搬到右边。先猜一猜，相邻两块还能拼紧吗？',[
       ['剪一下','红色的三角形是要剪下来的部分。它的底边刚好和砖的左边一样长。'],
       ['挪过去','剪下的三角形没有转弯，直接粘在右边。一个缺口和一个尖角正好一样大。'],

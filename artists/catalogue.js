@@ -25,18 +25,22 @@ window.artistCatalog = [
   {id:'kusama',name:'草间弥生',en:'Yayoi Kusama',years:'1929–2026',color:'#d1bbff',
     cover:'https://content.ngv.vic.gov.au/col-images/api/EXHI071113/1280',art:'跳舞的南瓜',hook:'一间小屋，怎么装得下无数个你？',lab:'圆点',
     works:['跳舞的南瓜', '纳西索斯花园 银球花园', '沉迷圆点', '消融之屋', '无限镜屋 我的心满是闪烁的光'],
-    keywords:'草間彌生 草间弥生 波点 南瓜 镜子 装置艺术 圆点 无限镜屋'}
+    keywords:'草間彌生 草间弥生 波点 南瓜 镜子 装置艺术 圆点 无限镜屋'},
+  {id:'basquiat',name:'巴斯奎特',en:'Jean-Michel Basquiat',years:'1960–1988',color:'#80ddd7',
+    cover:'https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/art/basquiat_with_strings.jpg.webp?itok=Jha_ISpV',art:'弦乐伴奏之二',hook:'为什么他把字划掉，你却更想读了？',lab:'图文',
+    works:['弦乐伴奏之二 王冠 With Strings Two','牛肋骨与长角牛 Beef Ribs Longhorn','眼睛与鸡蛋 煎鸡蛋 Eyes and Eggs','号手 Horn Players','金色说书人 Gold Griot'],
+    keywords:'让米歇尔巴斯奎特 让米歇尔巴斯基亚 巴斯奇亚 巴斯奎亚特 巴斯凯特 巴斯基亚 达斯奎特 Basquiat 皇冠 SAMO 涂鸦 街头艺术 爵士乐 新表现主义 骨头'}
 ].map(a=>({...a, page:a.id==='haring'?'keith-haring.html':'visit.html?artist='+a.id}));
 
-window.findArtists = function(query) {
-  const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·•.\s，、《》]/g,'');
+window.findArtists = function(query, minLength=2) {
+  const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f·•.‐‑–—\-\s，、《》]/g,'');
   const q=fold(query);
-  if(q.length<2)return [];
+  if(q.length<minLength)return [];
   return window.artistCatalog.flatMap(a=>{
     const hit=a.works.findIndex(title=>fold(title).includes(q));
     const byName=[a.name,a.en,a.art,'艺术家图书馆',...a.keywords.split(' ')].some(s=>fold(s).includes(q));
     if(hit<0 && !byName)return [];
     const hash=hit>0?'#works-'+(hit+1):'#works';
-    return [{...a,hash}];
+    return [{...a,hash,match:hit}];
   });
 };

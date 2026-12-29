@@ -17,6 +17,7 @@
   el('#studio .lead').textContent=data.studio;
   const frames=data.frames;
   const [key,time,name,lead]=data.hunt;
+  if(artist.id==='basquiat')el('.puzzle').classList.add('vertical-art');
   el('.puz-text .stamp').textContent=time;
   el('#hunt-title').textContent=title(name);
   el('.puz-text p').textContent=lead;
@@ -31,7 +32,7 @@
   data.sources.forEach(([label,url])=>addCredit('#reading',label,url));
   Object.values(frames).forEach(([,label,url,info])=>addCredit('#credits',label,url,' · '+info));
   const column=i=>Object.fromEntries(Object.entries(frames).map(([key,arr])=>[key,arr[i]]));
-  const stories=data.stories.map(([tab,key,time,title,p1,p2,note])=>({tab,key,time,title,body:[p1,p2],note}));
+  const stories=data.stories.map(([tab,key,time,title,p1,p2,note])=>({tab,key,time,title,body:[p1,p2],note,friend:artist.id==='basquiat' && ['both','p70'].includes(key)}));
   const works=data.works.map(([tab,key,time,name,p1,p2,q,answers,right,why])=>({tab,key,time,title:title(name),body:[p1,p2],q,answers,right,why}));
   window.showExperiment(artist.id);
   window.startTour({stories,works,urls:column(0),captions:column(1),source:k=>frames[k][2],credit:k=>frames[k][3],tasks:data.tasks});

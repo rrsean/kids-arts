@@ -178,3 +178,14 @@ body:has(dialog[open]){overflow:hidden}
   .guide #years a:after{display:none}
   .guide .copy h2{line-height:1.4}
 }
+/* Keep the current question above a tall picture on a small screen. */
+.guide .vertical-art .puz-board{width:min(100%,max(355px,47vh));justify-self:center}
+@media(max-width:760px){
+  .puzzle{grid-template-areas:"intro" "question" "board" "progress" "feedback" "controls" "continue";grid-template-rows:repeat(7,auto)}
+  .puz-play{display:contents}
+  .puz-play h3{grid-area:question;margin:4px 0 10px;color:var(--blue)}
+  .puz-play .tally{grid-area:progress;border-top:2px solid;padding-top:9px}
+  .puz-play #feedback{grid-area:feedback}
+  .puz-play .choices{grid-area:controls}
+  .puz-play #hunt-next{grid-area:continue}
+}

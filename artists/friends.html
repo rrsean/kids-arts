@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fffaf0">
+  <title>哈林和巴斯奎特 · 双人展</title>
+  <link rel="icon" href="./book.svg">
+  <link rel="stylesheet" href="./gallery.css?v=3">
+  <link rel="stylesheet" href="./nav.css">
+  <style>
+.joint{padding:32px 0 50px}
+.kicker,.compare{display:flex;gap:20px;align-items:center}
+.kicker a{font-size:1rem;font-weight:750}
+.kicker span{background:#ffda29;font-weight:850;border:2px solid;padding:2px 12px;transform:rotate(-3deg)}
+.joint h1{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.26;margin:20px 0 26px;letter-spacing:-.04em}
+.joint h2{font-size:clamp(1.55rem,2.9vw,2.15rem);line-height:1.38;letter-spacing:-.025em;margin:8px 0 17px}
+.joint section+section,.joint details{margin-top:36px;padding-top:32px;border-top:2px solid}
+.joint .print{position:relative;border:var(--edge)}
+.joint .photo img{max-height:none}
+.joint .print img{aspect-ratio:1280/966}
+#ring{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:4px solid var(--blue);box-shadow:0 0 0 3px white,inset 0 0 0 2px white;border-radius:50%}
+.joint .pals{grid-template-columns:minmax(0,50fr) minmax(0,44fr);align-items:center}
+.joint .pals figure{order:1}
+.joint .pals img{border:var(--edge)}
+.compare{align-items:start;gap:4%}
+.compare>figure{flex:1}
+.joint .compare img{height:clamp(340px,45vw,545px);background:white;border:var(--edge);object-fit:contain}
+.joint p{font-size:1.15rem;line-height:1.8;margin:14px 0}
+.joint summary{font-weight:700;cursor:pointer}
+.joint details a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.joint details p{font-size:.94rem}
+.challenge{margin-top:24px;background:#80ddd7;border:var(--edge);padding:22px 28px}
+.joint .challenge h2{margin-top:0}
+@media(max-width:760px){.joint{padding:22px 0 30px}.joint .pals{grid-template-columns:1fr}.joint .pals figure{order:0}.joint .compare{display:grid;grid-template-columns:1fr;gap:18px}.joint .compare img{height:auto;max-height:60vh}.joint p{font-size:1.05rem}.joint .photo figcaption a{white-space:normal}.joint section+section,.joint details{margin-top:23px;padding-top:23px}.challenge{padding:14px}.challenge .choices{gap:10px}.joint .steps{gap:6px}.joint .steps button{padding:7px 9px}}
+</style>
+</head>
+<body>
+<nav class="art-nav" aria-label="艺术探索">
+  <div>
+    <div class="brand"><img src="./book.svg" width="44" height="40" alt=""><span>艺术探索<small>ART EXPLORER</small></span></div>
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></svg>名画馆</a>
+    <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4Q7 3 12 6 17 3 22 4V19Q17 18 12 21 7 18 2 19Z M12 6V21"/></svg>艺术家图书馆</a>
+  </div>
+</nav>
+<main class="wrap joint">
+  <div class="kicker"><a href="./">← 艺术家图书馆</a><span>双人展</span></div>
+  <h1>哈林和巴斯奎特</h1>
+  <section class="spread together">
+    <figure class="photo">
+      <div class="print">
+        <a class="art-full" href="https://content.ngv.vic.gov.au/col-images/api/EXHI056629/1280" target="_blank" rel="noopener noreferrer"><img src="https://content.ngv.vic.gov.au/col-images/api/EXHI056629/1280" alt="《无题》里，两边的台阶围住一座房子，周围是各种姿势的小人。点击打开原图。"></a>
+        <span id="ring" hidden></span>
+      </div>
+      <figcaption>1980 年 · 哈林和巴斯奎特合绘《无题》 · 纸上纤维笔 · 私人收藏。<a href="#credits">图源与署名</a></figcaption>
+    </figure>
+    <div class="copy">
+      <div class="stamp">第一站 · 两个人画在同一张纸上</div>
+      <h2>你认得谁的记号？</h2>
+      <p>一位朋友爱画有三个尖的王冠，另一位喜欢用几条线让小人跳舞。两个人一起画的时候，你能找到哪些熟悉的图案？</p>
+      <div class="steps" role="group" aria-label="在合画里圈出图形">
+        <button type="button">找王冠</button><button type="button">找倒立</button><button type="button">找红心</button>
+      </div>
+      <p id="observation" class="note" aria-live="polite">先用眼睛找，再点按钮看提示。再点一次，圈圈就会消失。</p>
+    </div>
+  </section>
+  <section class="spread pals">
+    <figure class="photo">
+      <img loading="lazy" src="https://content.ngv.vic.gov.au/col-images/api/PUBL018809/1280" alt="打领结的巴斯奎特搂着戴圆眼镜的哈林">
+      <figcaption>1987 年 · 纽约惠特尼美国艺术博物馆 · 摄影 © George Hirose</figcaption>
+    </figure>
+    <div class="copy">
+      <div class="stamp">第二站 · 纽约的朋友</div>
+      <h2>先认得字，再认得人</h2>
+      <p>在纽约街头，哈林读过一些签着 SAMO 的短句。写下这些话的是两个年轻人，巴斯奎特和他的同学阿尔·迪亚兹。1979 年秋天，哈林和巴斯奎特终于见了面。</p>
+      <p>1980 年，两人都参加了纽约的“时代广场展”。第二年，哈林自己办画展，也选了巴斯奎特的画。看照片，戴圆眼镜的是哈林。你能认出巴斯奎特吗？</p>
+      <a class="line-link" href="visit.html?artist=basquiat#story-2">翻到巴斯奎特的街头故事 →</a>
+    </div>
+  </section>
+  <section class="pair">
+    <div class="stamp">第三站 · 把两幅画放在一起</div>
+    <h2>一顶王冠，怎么变成了一整堆？</h2>
+    <div class="compare">
+      <figure class="photo"><a href="visit.html?artist=basquiat#works"><img loading="lazy" src="https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/art/basquiat_with_strings.jpg.webp?itok=Jha_ISpV" alt="巴斯奎特画的人物头顶有一顶金色的三尖王冠"></a>
+        <figcaption>巴斯奎特 ·《弦乐伴奏之二》 · 1983 年 · 布罗德美术馆</figcaption>
+        <p>这一顶王冠比脸还宽。巴斯奎特常用王冠向自己敬佩的人致意。你觉得这个人戴上它以后，神气在哪里？</p>
+      </figure>
+      <figure class="photo"><a class="art-full" href="https://content.ngv.vic.gov.au/col-images/api/EXHI056659/1280" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="https://content.ngv.vic.gov.au/col-images/api/EXHI056659/1280" alt="三角形画布上，许多顶黑色王冠堆起一座小山。点击打开原图。"></a>
+        <figcaption>哈林 ·《给让-米歇尔·巴斯奎特的一堆王冠》 · 1988 年 · 凯斯·哈林基金会</figcaption>
+        <p>1988 年，巴斯奎特去世了。哈林为了纪念他，画了一大堆朋友爱画的三尖王冠。仔细看看，这一次，画布本身也有三个角。</p>
+      </figure>
+    </div>
+    <div class="challenge">
+      <h2>给朋友留一个记号</h2>
+      <p>每人想一个代表自己的图形。一个人先画，另一个人接着画，让两个图形碰个面。最后交换位置，给对方的图形添一笔。</p>
+      <div class="choices"><a class="primary" href="visit.html?artist=basquiat#studio">去画室接力</a><a class="line-link" href="keith-haring.html#style">去试哈林的动作线 →</a></div>
+    </div>
+  </section>
+  <details id="credits">
+    <summary>图像与资料来源</summary>
+    <p>合画、合影及哈林的纪念画出自澳大利亚维多利亚州国立美术馆的<a href="https://www.ngv.vic.gov.au/exhibition/keith-haring-jean-michel-basquiat/">双人展 Crossing Lines</a>及<a href="https://www.ngv.vic.gov.au/exhibition/keith-haring-jean-michel-basquiat-archive/">展览档案</a>。合影由 George Hirose 拍摄。</p>
+    <p><a href="https://www.thebroad.org/art/jean-michel-basquiat/strings-two">The Broad · With Strings Two</a>。哈林作品 © Keith Haring Foundation。巴斯奎特作品 © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York.</p>
+    <p><a href="https://www.basquiat.com/70s-slider">巴斯奎特家族年表 · 相识</a>　<a href="https://www.basquiat.com/80s-slider">两人的展览</a>　<a href="https://www.pamm.org/en/guide/jean-michel-basquiat-figures-signs-symbols/">佩雷斯美术馆 · 王冠</a></p>
+  </details>
+</main>
+<footer class="foot"><div class="wrap"><a href="keith-haring.html">凯斯·哈林</a><a href="visit.html?artist=basquiat">巴斯奎特</a><a href="./">回图书馆</a></div></footer>
+<script>
+  const clues=[
+    [12.7,21,12.8,13.5,'左上角的王冠有三个尖。巴斯奎特常画这样的记号。再看看这张纸上还有几个尖尖的屋顶？'],
+    [69.7,25.6,16.5,27,'红色小人头朝下，双脚朝上。手脚边的短线让你想到哈林的画吗？'],
+    [68,85.4,8,8.9,'这颗心旁边有几条短线，像不像在跳动？再找找另一颗小红心。']
+  ];
+  const ring=document.getElementById('ring'),note=document.getElementById('observation');
+  const start=note.textContent,buttons=[...document.querySelectorAll('.steps button')];
+  buttons.forEach((button,i)=>{
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      const active=button.getAttribute('aria-pressed')!=='true';
+      const [x,y,w,h,copy]=clues[i];
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(active&&b===button)));
+      ring.hidden=!active;
+      Object.assign(ring.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+      note.textContent=active?copy:start;
+    };
+  });
+  const credits=document.getElementById('credits');
+  function showSource(){if(location.hash==='#credits')credits.open=true}
+  window.addEventListener('hashchange',showSource);
+  showSource();
+</script>
+</body></html>

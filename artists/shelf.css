@@ -46,3 +46,44 @@
 .jacket b{font-size:1.2rem}
 }
 @media(max-width:359px){#shelf{grid-template-columns:1fr}.jacket{aspect-ratio:1.88}.blurb h2{font-size:1.35rem}.shortcut a:nth-child(2){display:grid}.shortcut a{font-size:.95rem}.byline{flex-direction:row}}
+.shelf-find{display:flex;align-items:center;gap:10px;margin:-12px 0 27px;border:2px solid;border-radius:6px;background:#fff;padding:0 14px}
+.shelf-find input{flex:1;width:0;font:inherit;min-height:46px;line-height:1.4;border:0;color:inherit;background:transparent}
+.shelf-find input:focus{outline:0}
+.shelf-find:focus-within{box-shadow:0 0 0 3px #366cdc}
+.shelf-find input::-webkit-search-cancel-button{display:none}
+#reset-shelf{font-weight:750;min-height:44px;color:var(--blue)}
+#matches{margin:-9px 0 22px;font-weight:700}
+#order:disabled{opacity:.48;cursor:default}
+[data-id=basquiat] .jacket img{object-position:50% 53%}
+.duet{display:grid;grid-column:span 2;grid-template-columns:1.15fr 1fr;border:var(--edge);border-radius:5px;box-shadow:4px 5px 0 var(--ink);min-width:0;overflow:hidden;background:#ffe79a}
+.duet-photo{position:relative;min-height:175px;border-right:var(--edge);background:#eee6d4}
+.duet-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 45%}
+.duet-info{padding:clamp(18px,2.2vw,32px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.duet-info strong{padding:3px 10px;font-size:.91rem;background:var(--ink);color:white;transform:rotate(-3deg)}
+.duet-info h2{font-size:clamp(1.55rem,2.3vw,2rem);line-height:1.35;letter-spacing:-.04em}
+.duet-info p{font-size:1.06rem;line-height:1.85}
+.duet-info span{font-size:1.1rem;font-weight:850;text-decoration:underline;text-underline-offset:5px}
+.duet:hover .duet-info span{color:var(--blue)}
+@media(max-width:1000px){
+ .duet{grid-column:span 1;display:flex;flex-direction:column}
+ .duet-photo{min-height:0;aspect-ratio:1.7;border-right:0;border-bottom:var(--edge)}
+ .duet-info{padding:15px 17px;gap:6px;flex:1}
+ .duet-info h2{font-size:1.36rem}
+ .duet-info p{font-size:.96rem;line-height:1.45}
+ .duet-info strong{position:absolute;top:12px;left:12px;font-size:.8rem}
+ .duet{position:relative}
+ .duet-info span{font-size:.96rem}
+}
+@media(max-width:590px){
+ .duet{border-width:2px;box-shadow:3px 3px 0}
+ .duet-info{gap:7px;padding:10px}
+ .duet-info p{font-size:.9rem;line-height:1.5}
+ .duet-info h2{font-size:clamp(.95rem,4.1vw,1.32rem)}
+ .duet-photo{aspect-ratio:1.2;border-width:2px}
+ .shelf-find{margin:-5px 0 21px;padding:0 9px;gap:5px}
+ .shelf-find input{font-size:16px;min-height:43px}
+ .shelf-find input::placeholder{font-size:.88rem}
+ .duet-info span{font-size:.89rem}
+ .duet-info strong{top:7px;left:7px;padding:2px 6px}
+}
+@media(max-width:359px){.duet-photo{aspect-ratio:1.88}}

@@ -1244,5 +1244,279 @@ window.guides = {
       ]
     ],
     "studio": "在纸中央画一个大南瓜，给它添几条弯弯的腿，只让三只脚碰地。用黑笔沿着每条腿的中间画一排大圆点，再在两边添几排小圆点。给南瓜涂上黄色，瓜蒂换成黑底黄点。最后在抬起的脚下画一小块影子，记得留一条缝。两个人画时，一个人画腿，另一个人用圆点接力。"
+  },
+  "basquiat": {
+    "frames": {
+      "p60": [
+        "https://images.squarespace-cdn.com/content/v1/642cb8be6a725d2152b92df7/1720786005129-9XOVXGU64A2QIN2RAVQ8/1+%281%29.jpg",
+        "童年的巴斯奎特",
+        "https://www.basquiat.com/about",
+        "© The Estate of Jean-Michel Basquiat"
+      ],
+      "p70": [
+        "https://images.squarespace-cdn.com/content/v1/642cb8be6a725d2152b92df7/1720786093307-4RS5WMH7H9WZHRD4QNFH/2+%281%29.jpg",
+        "年轻时的巴斯奎特",
+        "https://www.basquiat.com/about",
+        "摄影 Nick Taylor"
+      ],
+      "p80": [
+        "https://images.squarespace-cdn.com/content/v1/642cb8be6a725d2152b92df7/1720786143067-OIXOOB4115OHKOV4ZA1Z/333+%281%29.jpg",
+        "安迪·沃霍尔镜头下的巴斯奎特",
+        "https://www.basquiat.com/about",
+        "摄影 Andy Warhol"
+      ],
+      "both": [
+        "https://content.ngv.vic.gov.au/col-images/api/PUBL018809/1280",
+        "1987 年，巴斯奎特和哈林在纽约惠特尼美国艺术博物馆",
+        "https://www.ngv.vic.gov.au/exhibition/keith-haring-jean-michel-basquiat-archive/",
+        "NGV · 摄影 © George Hirose"
+      ],
+      "strings": [
+        "https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/art/basquiat_with_strings.jpg.webp?itok=Jha_ISpV",
+        "With Strings Two · 1983",
+        "https://www.thebroad.org/art/jean-michel-basquiat/strings-two",
+        "The Broad · © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York"
+      ],
+      "cow": [
+        "https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/art/basquait_beef_ribs_longhorn.jpg.webp?itok=7FfKKC_s",
+        "Beef Ribs Longhorn · 1982",
+        "https://www.thebroad.org/art/jean-michel-basquiat/beef-ribs-longhorn",
+        "The Broad · © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York"
+      ],
+      "eggs": [
+        "https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/art/basquiat_eyes_and_eggs_1.jpg.webp?itok=CBUme8k2",
+        "Eyes and Eggs · 1983",
+        "https://www.thebroad.org/art/jean-michel-basquiat/eyes-and-eggs",
+        "The Broad · © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York"
+      ],
+      "horn": [
+        "https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/2021-01/Basquiat_Horn%20Players%202.png.webp?itok=T0OC_S1c",
+        "Horn Players · 1983",
+        "https://www.thebroad.org/art/jean-michel-basquiat/horn-players",
+        "The Broad · © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York · Douglas M. Parker Studio, Los Angeles"
+      ],
+      "gold": [
+        "https://www.thebroad.org/sites/default/files/styles/webp_convert_only/public/art/basquiat_gold_griot.jpg.webp?itok=w02elJxz",
+        "Gold Griot · 1984",
+        "https://www.thebroad.org/art/jean-michel-basquiat/gold-griot",
+        "The Broad · © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York"
+      ]
+    },
+    "stories": [
+      [
+        "童年",
+        "p60",
+        "1960 年 · 美国纽约",
+        "小画家用的是会计纸",
+        "让-米歇尔·巴斯奎特出生在纽约的布鲁克林。爸爸来自海地，妈妈的家人来自波多黎各。爸爸从会计公司带回来的纸，到了他手里，就住满了电视里的卡通人物。",
+        "妈妈也爱画画。她陪他一起画，还常常带他逛博物馆。小时候的一次车祸让他住进医院，妈妈送来一本厚厚的《格雷解剖学》，里面画满了人体的骨头和肌肉。",
+        "摸一摸手背上的骨头。假如让你画一只手，你会只画外面，还是也画里面？"
+      ],
+      [
+        "街头",
+        "p70",
+        "20 世纪 70 年代末 · 曼哈顿",
+        "街上的四个字母",
+        "那时的纽约，地铁里有涂鸦，街边有海报。巴斯奎特和同学阿尔·迪亚兹一起，在墙上写下像谜语一样的短句，签上同一个名字，SAMO。",
+        "有个学画的年轻人也读过这些话。他叫凯斯·哈林。1979 年秋天，两人在纽约视觉艺术学院认识了。过了一年，他们就一起画了一张画。",
+        "如果你和好朋友合用一个笔名，会选哪几个字？把它写在你们的画纸上。"
+      ],
+      [
+        "乐队",
+        "horn",
+        "1979 年起 · 纽约的音乐现场",
+        "画画的人也会组乐队",
+        "巴斯奎特还和朋友组建了乐队，后来取名叫 Gray，这个词也出现在他小时候那本解剖书的书名里。他会吹单簧管，也会弹合成器。合成器能发出许多奇妙的电子声音。",
+        "他特别喜欢爵士乐。几年后，他把两位自己崇拜的黑人音乐家画进了《号手》。同一个词写一遍，再写一遍，就像耳朵听见了反复出现的节拍。",
+        "找出画面右下方一叠相同的词。每看见一次，就用手指敲一下桌子。"
+      ],
+      [
+        "画展",
+        "p80",
+        "1982 年 · 德国卡塞尔",
+        "二十一岁，和大画家一起展出",
+        "在纽约，巴斯奎特从街头写字，走到了画廊里办展览。1982 年，他的画去了德国的卡塞尔文献展。世界各地的艺术家都来参加，他是其中最年轻的一位。",
+        "他让自己敬佩的黑人运动员和音乐家当上了画里的主角。他写下他们的名字，有时还画上一顶王冠。你觉得，除了国王，谁也值得戴一顶王冠？",
+        "如果你能把一张肖像挂进美术馆，你会把这个位置留给谁？"
+      ],
+      [
+        "朋友",
+        "both",
+        "1987–1988 年 · 纽约",
+        "一顶王冠，变成一整堆",
+        "照片里，左边是巴斯奎特，右边戴圆眼镜的是哈林。两个人一起参加过展览，哈林还亲自挑过巴斯奎特的作品，放进自己办的画展。",
+        "1988 年，巴斯奎特因吸毒过量去世，只有 27 岁。为了纪念这位朋友，哈林把他常画的王冠一顶一顶堆起来，画在一块三角形的画布上。",
+        "想想你的好朋友。有没有一个图形，大家一看到就知道你画的是谁？"
+      ]
+    ],
+    "works": [
+      [
+        "王冠",
+        "strings",
+        "1983 年 · 布上丙烯与油画棒",
+        "弦乐伴奏之二",
+        "一顶金色王冠，下面是一个伸出手的人。沿着手指往里看，手臂有粗粗的外轮廓，里面还有几根细线，画出了手臂里的骨头。",
+        "再找找胸前那一排排白线。它们让你想到肋骨，还是乐器上的弦？你可以有自己的看法，试着指出让你这么想的那几笔。",
+        "金色王冠有几个朝上的尖角？",
+        [
+          "三个",
+          "五个"
+        ],
+        0,
+        "中间的尖角最高。旁边还有一道红黑相间的闪电，像是给王冠加了电！"
+      ],
+      [
+        "长角牛",
+        "cow",
+        "1982 年 · 丙烯、油画棒与纸张拼贴",
+        "牛肋骨与长角牛",
+        "牛的身体是一大块黑色，身后却密密麻麻写着字。看左上角，TEXAS 是美国得克萨斯州的名字。牛角一直伸到了字里。",
+        "画布背后有木条绑成的架子。巴斯奎特把木条的头露在画面外边。想象把四个角遮起来，这头牛像是站在纸上，还是关在围栏里？",
+        "牛的两个眼窝和嘴巴里，都能找到什么颜色？",
+        [
+          "天蓝色",
+          "红色"
+        ],
+        1,
+        "黑色的头上，两只眼睛和锯齿形的嘴巴都带着红色。它们把你的目光引到牛脸上。"
+      ],
+      [
+        "煎鸡蛋",
+        "eggs",
+        "1983 年 · 棉布、丙烯、油画棒和拼贴",
+        "眼睛与鸡蛋",
+        "厨师的口袋上写着 JOE，读作“乔”。看他手里的锅，热气正往上冒。把视线从锅移到他的脸，你发现什么了？",
+        "巴斯奎特在两个地方用了很像的形状。眼睛和鸡蛋都一对一对地出现，白色里面都有两个小圆点。",
+        "锅里的两个圆点和眼睛里的两个瞳孔分别是什么颜色？",
+        [
+          "红色和黑色",
+          "黑色和红色"
+        ],
+        0,
+        "两个蛋黄被画成了红点。再看眼睛，瞳孔是黑色的，白眼珠外面还描了一圈红。"
+      ],
+      [
+        "号手",
+        "horn",
+        "1983 年 · 三联画，丙烯与油画棒",
+        "号手",
+        "左边的查理·帕克吹萨克斯，右边的迪齐·吉莱斯皮吹小号。巴斯奎特把三块画布并排放在一起，给这两位爵士乐手画了一幅大画。",
+        "找找右上角的长单词 ORNITHOLOGY。它的意思是“鸟类学”，也是帕克演奏过的一首曲子的名字。巴斯奎特说过，把字划掉，反而会让人更想读它。",
+        "中间那块画布上，什么东西盖住了一大片字？",
+        [
+          "一顶黄王冠",
+          "一个白色的大叉"
+        ],
+        1,
+        "两道白色的宽笔触交叉在一起。字还露出一点儿，你有没有想凑近辨认它们？"
+      ],
+      [
+        "说书人",
+        "gold",
+        "1984 年 · 木板上画丙烯与油画棒",
+        "金色说书人",
+        "在西非的一些地方，有人把历史和故事记在心里，讲给一代又一代人听。画名里的 Griot 就指这样的人。",
+        "这幅画有将近三米高。巴斯奎特把加州工作室后院的旧木围栏拆下来，给木条涂上金色。说书人张开双臂，像是正要开口。",
+        "想知道它原来是围栏，可以找哪条线索？",
+        [
+          "一条条横着的木板缝",
+          "脸旁的蓝色弧线"
+        ],
+        0,
+        "每块板的长短还有点儿不一样。看最下面，原来托住围栏的竖木条也露出来了。"
+      ]
+    ],
+    "hunt": [
+      "strings",
+      "1983 年 · With Strings Two",
+      "弦乐伴奏之二",
+      "沿着这个人的身体从头找到手。画里的字、骨头和小符号，哪些你也画过？"
+    ],
+    "tasks": [
+      [
+        "找到金色的王冠",
+        "在脸的正上方，找三个朝上的尖角。",
+        "王冠比脸还宽，边缘描了好几层。你最先注意到的是颜色，还是大小？",
+        68.6,
+        43.9,
+        13.8,
+        7.6
+      ],
+      [
+        "点一下那道闪电",
+        "看看脸的右边，哪一笔拐了好几个急弯？",
+        "黑色贴着红色，像两道紧紧挨着的闪电。",
+        85.6,
+        53.3,
+        6.5,
+        7.6
+      ],
+      [
+        "找到一排白色的肋骨",
+        "往头的下面看，它们横着排在黑色的胸口。",
+        "一根竖线把左右两排肋骨连起来。想想看，去掉这些线，这个人看起来有什么不同？",
+        69.1,
+        73.2,
+        11.3,
+        7.8
+      ],
+      [
+        "找到五指张开的手",
+        "顺着横向伸出的胳膊，往画面左边看。",
+        "每根手指只用了几笔，连指头里的骨头也看得见。",
+        36.3,
+        71.5,
+        9.4,
+        6.4
+      ],
+      [
+        "找到数字 420",
+        "从伸出的手再往左走一点，看看画纸边上。",
+        "数字也能成为图案。它下面还有一个像信封的小符号。假如要把生日藏进画里，你会写在哪里？",
+        7,
+        76.5,
+        6.4,
+        3.3
+      ]
+    ],
+    "sources": [
+      [
+        "巴斯奎特家族年表 · 童年、妈妈和解剖书",
+        "https://www.basquiat.com/60s-slider"
+      ],
+      [
+        "巴斯奎特家族年表 · 街头、乐队和哈林",
+        "https://www.basquiat.com/70s-slider"
+      ],
+      [
+        "巴斯奎特家族年表 · 展览和朋友",
+        "https://www.basquiat.com/80s-slider"
+      ],
+      [
+        "纽约现代艺术博物馆 · 画里的字和人物",
+        "https://www.moma.org/artists/370-jean-michel-basquiat"
+      ],
+      [
+        "布罗德美术馆 · 巴斯奎特与他的时代",
+        "https://www.thebroad.org/art/jean-michel-basquiat"
+      ],
+      [
+        "布罗德美术馆 · 作品导览与《金色说书人》",
+        "https://www.thebroad.org/sites/default/files/2021-05/TBRO-0043_guide_basquiat_digital_r4v4_ef.pdf#page=12"
+      ],
+      [
+        "维多利亚州国立美术馆 · 哈林与巴斯奎特双人展",
+        "https://www.ngv.vic.gov.au/exhibition/keith-haring-jean-michel-basquiat/"
+      ],
+      [
+        "迈阿密佩雷斯美术馆 · 王冠的意思",
+        "https://www.pamm.org/en/guide/jean-michel-basquiat-figures-signs-symbols/"
+      ],
+      [
+        "惠特尼美国艺术博物馆 · 生平与作品",
+        "https://whitney.org/artists/69"
+      ]
+    ],
+    "studio": "先给一件平常的东西画张肖像。它可以是一只跑得很快的鞋，也可以是每天叫你起床的闹钟。给它画一顶王冠，写三次它发出的声音，再划掉其中一个。两个人接力时，一个人画外面，另一个人画出里面藏着的零件。"
   }
 };
