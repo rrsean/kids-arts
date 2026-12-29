@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffda29">
+  <link rel="icon" href="./book.svg">
+  <link rel="stylesheet" href="./gallery.css">
+  <title>艺术家图书馆 · 艺术探索</title>
+  <meta name="description" content="读艺术家的故事，走进作品展厅，玩看画游戏、做画法实验，还能和朋友接力画画。">
+  <script src="catalogue.js" defer></script>
+  <script src="guides.js" defer></script>
+  <script src="experiments.js" defer></script>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="nav.css">
+  <script src="tour.js" defer></script>
+  <script src="visit.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body class="exhibit guide">
+<nav class="art-nav" aria-label="艺术探索">
+  <div>
+    <div class="brand"><img src="./book.svg" width="44" height="40" alt=""><span>艺术探索<small>ART EXPLORER</small></span></div>
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></svg>名画馆</a>
+    <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4Q7 3 12 6 17 3 22 4V19Q17 18 12 21 7 18 2 19Z M12 6V21"/></svg>艺术家图书馆</a>
+  </div>
+</nav>
+<main>
+  <div class="route">
+    <div class="wrap routebar">
+      <h1></h1>
+      <nav aria-label="展览目录">
+        <a href="#story">读故事</a><a href="#works">看作品</a><a href="#hunt">找一找</a><a href="#style">做实验</a><a href="#studio">画室</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap book">
+    <section id="story" aria-label="艺术家的相册">
+      <div id="years" class="tabs" role="group" aria-label="选择年代"></div>
+      <div class="spread" id="album"></div>
+    </section>
+    <section id="works" aria-label="作品展厅" hidden>
+      <div id="works-list" class="tabs" role="group" aria-label="选择作品"></div>
+      <div class="spread" id="show"></div>
+    </section>
+    <section id="hunt" aria-labelledby="hunt-title" hidden>
+      <div class="puzzle">
+        <div class="puz-text">
+          <div class="stamp"></div>
+          <h2 id="hunt-title"></h2>
+          <p></p>
+        </div>
+        <div class="puz-board">
+          <div class="surface" id="puzzle"><img alt="" draggable="false"></div>
+          <div class="cap"><span></span><button class="zoom" data-zoom="">放大看</button></div>
+        </div>
+        <div class="puz-play">
+          <div class="tally"><b id="count"></b><div id="dots" aria-hidden="true"></div></div>
+          <h3 id="quest" aria-live="polite"></h3>
+          <p id="feedback" role="status"></p>
+          <div class="choices"><button class="dark" id="hint">给我提示</button><button id="reveal" class="line-link">看看答案</button><button class="primary" id="more" hidden>下一题</button></div>
+          <a href="#style" class="line-link" id="hunt-next" hidden>去做画法实验</a>
+        </div>
+      </div>
+    </section>
+    <section id="style" hidden>
+      <div class="spread">
+        <figure class="photo">
+          <svg id="experiment" viewBox="0 0 600 430" role="img" aria-labelledby="lab-info"></svg>
+          <figcaption>本馆绘制的实验图 · 试试四种画法</figcaption>
+        </figure>
+        <div class="copy">
+          <div class="stamp">画法实验室</div>
+          <h2></h2>
+          <p class="question"></p>
+          <div class="steps" role="group" aria-label="改变画法"></div>
+          <p id="lab-info" class="note" aria-live="polite"></p>
+          <a class="primary" href="#studio">我也来画</a>
+        </div>
+      </div>
+    </section>
+    <section id="studio" hidden>
+      <h2>两个人，一张画</h2>
+      <p class="lead"></p>
+      <div id="paint-lab"></div>
+    </section>
+    <section id="sources" hidden>
+      <h2>图像与资料来源</h2>
+      <p>轻点资料名称，可查看出处。中文画名采用便于阅读的译名。实验室的示意图由本馆绘制。</p>
+      <h3>艺术家和时代</h3>
+      <ul id="reading"></ul>
+      <h3>作品与照片</h3>
+      <ul id="credits"></ul>
+      <a class="primary" href="#story">回到故事开头</a>
+    </section>
+    <noscript>请开启 JavaScript 后使用互动展厅。</noscript>
+  </div>
+</main>
+<dialog id="zoom" aria-label="放大看图">
+  <div class="dialogbar"><b id="photo-caption"></b><button id="enlarge">看细节</button><button id="close-zoom">关闭</button></div>
+  <div id="magnifier"><img alt="" id="bigpic"></div>
+</dialog>
+<footer class="foot"><div class="wrap"><a href="./">← 换一位艺术家</a><a href="../">名画馆</a><a href="#sources">图像与资料来源</a></div></footer>
+</body></html>

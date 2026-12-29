@@ -1,0 +1,18 @@
+.art-nav{background:#fffaf0;color:#151512;border-bottom:3px solid #151512;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.art-nav>div{width:min(1140px,90vw);margin:auto;display:flex;align-items:center;gap:8px;height:72px}
+.art-nav .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;letter-spacing:.05em;margin-right:auto;line-height:1.25}
+.art-nav img{width:44px;height:40px}
+.art-nav small{display:block;font:800 .65rem/1.2 Arial,sans-serif;letter-spacing:.17em;margin-top:2px}
+.art-nav a{display:flex;align-items:center;justify-content:center;gap:7px;width:180px;height:46px;color:#151512;text-decoration:none;font-size:1.04rem;font-weight:800;border:2px solid transparent;border-radius:6px;line-height:1.4}
+.art-nav svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.art-nav a[aria-current]{background:#151512;color:#fffaf0}
+.art-nav a:hover,.art-nav a:focus-visible{background:#ffda29;color:#151512;border-color:currentColor}
+.ov-info .artist-jump,.artist-jump{display:inline-block;color:#ffdc77;border-bottom:1px solid currentColor;margin:4px 0 6px;font-size:15px;text-decoration:none;font-weight:700}
+@media(max-width:700px){
+.art-nav>div{width:94%;height:62px;gap:4px}
+.art-nav .brand span{display:none}
+.art-nav img{width:33px}
+.art-nav a{width:auto;flex:1;font-size:clamp(.88rem,4.1vw,1.04rem);padding:0 2px;gap:5px;white-space:nowrap;height:43px}
+.art-nav svg{width:18px;height:18px}
+}
+@media(max-width:360px){.art-nav .brand{display:none}}

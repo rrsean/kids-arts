@@ -163,8 +163,6 @@
         padding: 6px 14px; color: rgba(239,233,220,0.78); background: rgba(255,255,255,0.035);
         font: inherit; font-size: 0.84em; cursor: pointer; transition: 0.18s ease;
     }
-    .artist-library { display: inline-flex; align-items: center; text-decoration: none; color: #f4d474; font-weight: 650; white-space: nowrap; }
-    .artist-library:focus-visible { outline: 3px solid #ffe393; }
     .control-btn:hover { color: #fff4ca; border-color: rgba(201,162,39,0.7); }
     .control-btn[aria-pressed="true"] { color: #1b170d; background: #e1bd48; border-color: #e1bd48; font-weight: 700; }
     .discovery-controls { display: flex; align-items: center; gap: 7px; }
@@ -593,8 +591,17 @@
     }
     @media (max-width: 640px) { .counter { display: none; } }
 </style>
+<link rel="stylesheet" href="./artists/nav.css">
+<script src="./artists/catalogue.js"></script>
 </head>
 <body>
+<nav class="art-nav" aria-label="艺术探索">
+  <div>
+    <div class="brand"><img src="./artists/book.svg" width="44" height="40" alt=""><span>艺术探索<small>ART EXPLORER</small></span></div>
+    <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></svg>名画馆</a>
+    <a href="./artists/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4Q7 3 12 6 17 3 22 4V19Q17 18 12 21 7 18 2 19Z M12 6V21"/></svg>艺术家图书馆</a>
+  </div>
+</nav>
 
 <header>
     <div class="page-nav"><a href="https://seans-mac.tail0a260b.ts.net/music/kids.html">← 返回 Kids 首页</a></div>
@@ -609,7 +616,6 @@
         <span class="control-label">浏览方式</span>
         <button class="control-btn view-btn" type="button" data-view="gallery" aria-pressed="true">▦ 展厅</button>
         <button class="control-btn view-btn" type="button" data-view="timeline" aria-pressed="false">↕ 时间轴</button>
-        <a class="control-btn artist-library" href="./artists/">艺术家图书馆</a>
     </div>
     <div class="discovery-controls" aria-label="馆藏发现">
         <button class="control-btn discovery-btn search-open" type="button" aria-haspopup="dialog">查找名画</button>
@@ -2214,30 +2220,28 @@ function renderSearchResults() {
         ? (query || activeSearchSection !== '全部' ? '找到 ' : '馆藏共 ') + currentSearchMatches.length +
             ' 幅' + (currentSearchMatches.length > shown.length ? '，先展示前 ' + shown.length + ' 幅' : '')
         : '没有找到匹配作品';
-    const artistQuery = normalizeSearchText(query).replace(/[·•.\s]/g, '');
-    const showHaring = activeSearchSection === '全部' && artistQuery.length > 1 &&
-        ['凯斯哈林','基斯哈林','keithharing','tuttomondo','整个世界','地铁粉笔画','crackiswack','艺术家图书馆']
-            .some(name => name.includes(artistQuery));
-    if (showHaring) {
-        if (!shown.length) searchStatus.textContent = '找到 1 位艺术家';
-        else searchStatus.textContent += '，另有 1 位艺术家';
+    const artistMatches = activeSearchSection === '全部' ? window.findArtists(query) : [];
+    if (artistMatches.length) {
+        const count = artistMatches.length + ' 位艺术家';
+        searchStatus.textContent = shown.length ? searchStatus.textContent + '，另有 ' + count : '找到 ' + count;
     }
-    if (!shown.length && !showHaring) {
+    if (!shown.length && !artistMatches.length) {
         searchResults.innerHTML = '<div class="search-empty">换一个画名、画家或时代试试。<br>例如“莫奈”“宋”“印象派”。</div>';
         return;
     }
     const fragment = document.createDocumentFragment();
-    if (showHaring) {
+    artistMatches.forEach(item => {
         const artist = document.createElement('button');
         artist.className = 'search-result';
         artist.type = 'button';
-        artist.innerHTML = '<img referrerpolicy="no-referrer" src="https://haring.com/wp-content/uploads/page/artist/1986-pop-shop-nyc-02-1024x692.jpg" alt="">' +
-            '<span class="search-result-copy"><span class="search-result-title">凯斯·哈林</span>' +
-            '<span class="search-result-artist">Keith Haring · 1958–1990</span>' +
+        const cover = new URL(item.cover, new URL('./artists/', document.baseURI));
+        artist.innerHTML = '<img referrerpolicy="no-referrer" src="' + cover.href + '" alt="">' +
+            '<span class="search-result-copy"><span class="search-result-title">' + item.name + '</span>' +
+            '<span class="search-result-artist">' + item.en + ' · ' + item.years + '</span>' +
             '<span class="search-result-meta">艺术家图书馆 · 看展</span></span>';
-        artist.addEventListener('click', () => location.assign('./artists/keith-haring.html#works'));
+        artist.addEventListener('click', () => location.assign('./artists/' + item.page + item.hash));
         fragment.appendChild(artist);
-    }
+    });
     shown.forEach(w => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -2926,6 +2930,7 @@ function openModal(i) {
     requestAnimationFrame(() => document.getElementById('closeBtn').focus());
 }
 function closeModal() {
+    if (location.hash.startsWith('#work=')) history.replaceState(null, '', location.pathname + location.search);
     leaveNativeView();
     overlay.classList.remove('open');
     document.body.style.overflow = document.body.classList.contains('timeline-mode') ? 'hidden' : '';
@@ -2952,9 +2957,11 @@ function render() {
         updateResolutionButton(w);
     }
     bigImg.alt = w.cname;
+    const author = window.artistCatalog.find(item => item.name === w.artist);
     ovInfo.innerHTML =
         '<div class="ov-name"><span class="en">' + w.en + '</span>《' + w.cname + '》</div>' +
         '<div class="ov-artist">' + w.artist + ' · ' + w.period + '</div>' +
+        (author ? '<a class="artist-jump" href="./artists/' + author.page + '">艺术家图书馆 · 读画家的故事 →</a>' : '') +
         '<div><span class="ov-tag">' + w.section + '</span><span class="ov-tag subject">' + w.tag + '</span></div>' +
         '<div class="ov-desc">' + w.desc + '</div>' +
         '<div class="ov-fact">💡 ' + w.fact + '</div>' +
@@ -3042,6 +3049,13 @@ overlay.addEventListener('touchend', e => {
     if (Math.abs(dx) > 55) step(dx > 0 ? -1 : 1);
     touchX = null;
 }, { passive: true });
+// Let a guide point back to the exact painting, even from a new tab.
+function visitLinkedWork() {
+    const work = VISUAL_ORDER.find(w => '#work=' + w.key === location.hash);
+    if (work) openModalWork(work, VISUAL_ORDER);
+}
+window.addEventListener('hashchange', visitLinkedWork);
+visitLinkedWork();
 </script>
 </body>
 </html>

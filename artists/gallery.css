@@ -14,55 +14,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #00
 h2:focus{outline:0}
 .sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
 .wrap{width:min(1140px,90vw);margin:auto}
-.mast{border-bottom:var(--edge);background:var(--paper)}
-.mastinner,.brand,.museum,.foot .wrap,.choices,.primary,.dark,.routebar,.above,.turn,.dialogbar,.steps,.tally,.cap{display:flex;align-items:center}
-.mastinner,.routebar,.above,.tally,.cap{justify-content:space-between}
-.mastinner{height:84px}
-.brand,.museum{font-weight:850;gap:12px}
-.brand{font-size:1.32rem;letter-spacing:.05em;line-height:1.2}
-.brand small{display:block;font:bold .73rem/1 Arial,sans-serif;letter-spacing:.23em;margin-top:5px}
-.museum{gap:8px;font-size:1rem;min-height:44px}
-.museum:hover,.foot a:hover{color:var(--blue)}
-.cover{background:var(--yellow);border-bottom:var(--edge);overflow:hidden}
-.covergrid{display:grid;grid-template-columns:43fr 54fr;gap:5%;align-items:center;padding:clamp(58px,5.8vw,86px) 0 clamp(70px,6.1vw,97px)}
-.country{display:flex;align-items:center;gap:16px;font:bold 1.12rem/1.4 Arial,sans-serif;letter-spacing:.06em}
-.country span{font:bold 1rem/1.45 "PingFang SC","Microsoft YaHei",sans-serif;border:2px solid;padding:3px 12px;border-radius:25px}
-.covercopy h2{font-size:clamp(3.8rem,6.65vw,5.4rem);letter-spacing:.01em;line-height:1.17;font-weight:800;-webkit-text-stroke:.01em;margin:20px 0 0 -3px;white-space:nowrap}
-.covercopy h2 span{font-family:Arial,sans-serif;padding:0 .03em}
-.latin{position:relative;width:fit-content;font:1000 clamp(1.7rem,3.2vw,2.8rem)/1 Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin-top:9px}
-.latin svg{width:101%;height:18px;position:absolute;bottom:-18px;left:-3px;transform:rotate(-1deg)}
-.covercopy p{font-size:clamp(1.1rem,1.53vw,1.31rem);font-weight:550;line-height:1.78;margin:34px 0 28px;max-width:23em;text-wrap:pretty}
+.foot .wrap,.choices,.primary,.dark,.routebar,.above,.turn,.dialogbar,.steps,.tally,.cap{display:flex;align-items:center}
+.routebar,.above,.tally,.cap{justify-content:space-between}
+.foot a:hover{color:var(--blue)}
 .choices{gap:24px;flex-wrap:wrap}
 .primary,.dark{min-height:50px;padding:11px 23px;gap:10px;display:inline-flex;justify-content:center;border:2.5px solid var(--ink);font-size:1.09rem;line-height:1.45;border-radius:5px;background:var(--ink);color:white;font-weight:800}
 .primary:hover,.dark:hover{background:var(--blue)}
-.cover .primary{box-shadow:4px 4px 0 var(--paper);min-height:58px;padding:13px 27px;font-size:1.18rem}
 .line-link,.zoom,.broken a,#sources li a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:700;line-height:1.6}
 .line-link,.zoom{padding:10px 0;display:inline-block}
 .line-link:hover,.zoom:hover{color:var(--blue)}
-.coverart{position:relative;transform:rotate(2.4deg);background:#fffef8;padding:12px 12px 10px;border:var(--edge);box-shadow:8px 8px 0 #141411;margin-right:14px}
-.coverart a{overflow:hidden;display:block;background:#ddd5c1}
-.coverart img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover}
-.coverart figcaption{display:flex;align-items:baseline;gap:12px;font-size:.96rem;margin:10px 0 0 5px;font-weight:600}
-.coverart b{color:var(--blue)}
-.rays,.redheart{position:absolute;pointer-events:none}
-.rays{top:-10%;left:-11%;width:19%;transform:rotate(-9deg)}
-.redheart{bottom:-9%;right:-7%;width:26%;transform:rotate(-14deg)}
-.rooms{padding:48px 0 80px}
-.rooms h2,.book h2{font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.035em;font-weight:950;line-height:1.28}
-.rooms h2{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:clamp(1.65rem,2.6vw,2.1rem)}
-.rooms h2:before{content:"";width:30px;height:23px;transform:skewX(-18deg);background:repeating-linear-gradient(90deg,var(--blue) 0 6px,transparent 6px 11px)}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.thumb{border:var(--edge);background:var(--yellow);overflow:hidden;aspect-ratio:1.68}
-.thumb img{object-fit:cover;object-position:50% 46%;width:100%;height:100%}
-.doors a:last-child img{object-position:50% 39%}
-.doors h3{margin:14px 0 5px;font-size:1.34rem}
-.doors p{font-size:1.03rem;line-height:1.7}
-.doors a:hover .thumb{box-shadow:5px 5px var(--ink)}
+.book h2{font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.035em;font-weight:950;line-height:1.28}
 .foot{border-top:2px solid #151512;background:var(--paper)}
 .foot .wrap{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:.94rem;gap:8px 20px;flex-wrap:wrap;font-weight:700}
 .foot span{color:#5e5a54;font-weight:500}
 .foot a:last-child{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
-.exhibit .mastinner{height:72px}
 .route{border-bottom:var(--edge);background:var(--yellow)}
 .routebar{padding:17px 0;gap:12px}
 .route h1{letter-spacing:-.04em;font-size:1.76rem;line-height:1.2;font-weight:950}
@@ -144,44 +109,16 @@ body:has(dialog[open]){overflow:hidden}
 .broken{line-height:1.8;padding:14px;background:var(--paper);color:var(--ink)}
 @media(max-width:980px){
  .route h1 small{display:none}
- .covergrid{gap:4%;grid-template-columns:46fr 54fr}
- .covercopy h2{font-size:7.65vw}
- .covercopy p{font-size:1.08rem}
- .coverart figcaption{font-size:.85rem;gap:7px}
- .cover .primary{padding:11px 22px;min-height:50px}
  .route nav a{padding:7px 10px}
  .spread,.puzzle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .tabs{gap:12px}
  .steps button{padding-inline:9px}
  .above{flex-wrap:wrap}
- .doors{gap:20px}
  .choices{gap:16px}
 }
 @media(max-width:760px){
  .wrap{width:90%}
- .mastinner,.exhibit .mastinner{height:67px}
- .brand{font-size:1.08rem;gap:8px}
- .brand small{font-size:.61rem}
- .brand img{width:39px}
- .museum{font-size:.92rem;gap:5px}
- .museum svg{width:19px}
- .covergrid{grid-template-columns:1fr;gap:25px;padding:31px 0 44px;max-width:530px}
- .country{font-size:1rem;gap:12px}
- .country span{font-size:.92rem;padding:1px 10px}
- .covercopy h2{font-size:clamp(3.25rem,14.5vw,4.6rem);margin-top:12px}
- .latin{font-size:1.75rem;margin:5px 0 0}
- .latin svg{height:13px;bottom:-13px}
- .covercopy p{font-size:1.04rem;margin:24px 0 19px;line-height:1.7}
- .cover .primary{font-size:1.08rem}
- .coverart{margin:8px 10px 0 13px;padding:7px 7px 9px;box-shadow:5px 5px}
- .coverart figcaption{margin-left:2px;font-size:.8rem}
- .redheart{right:-6%;width:23%}
- .rays{width:14%;top:-7%;left:-8%}
- .doors,.spread,.puzzle{grid-template-columns:minmax(0,1fr)}
- .doors{gap:28px}
- .rooms{padding:31px 0 48px}
- .rooms h2{margin-bottom:20px}
- .doors h3{margin:10px 0 2px}
+ .spread,.puzzle{grid-template-columns:minmax(0,1fr)}
  .foot .wrap{font-size:.87rem}
  .foot span{display:none}
  .routebar{align-items:start;flex-direction:column;gap:8px;padding:13px 0 8px}
@@ -217,4 +154,27 @@ body:has(dialog[open]){overflow:hidden}
  .primary,.dark{font-size:1rem;padding:9px 16px}
  #style .spread,#studio,#sources{padding-top:6px}
 }
-@media(max-width:355px){.route nav a{padding-inline:2px}.routebar,.tabs{width:94%}.tabs a{font-size:.82rem}.choices{gap:14px}.coverart figcaption{font-size:.74rem}.foot .wrap{gap:8px}.copy .above{gap:4px}}
+@media(max-width:355px){.route nav a{padding-inline:2px}.routebar,.tabs{width:94%}.tabs a{font-size:.82rem}.choices{gap:14px}.foot .wrap{gap:8px}.copy .above{gap:4px}}
+
+/* Each hunt is mapped to the full, uncropped picture. */
+.guide .surface img{aspect-ratio:auto}
+.guide .photo figcaption a{white-space:normal;overflow-wrap:anywhere}
+.photo .back-to-work{display:block;color:var(--blue);font-weight:800;width:fit-content;padding:10px 0}
+#experiment{background:#fffdf6;width:100%;height:auto;border:var(--edge)}
+.guide .cap{gap:8px}
+.guide .cap button,.guide .voice{flex:none}
+.guide .puz-board,.guide .copy{min-width:0}
+.guide .stamp{line-height:1.6}
+.guide .route h1{overflow-wrap:anywhere}
+.guide .routebar{flex-wrap:wrap}
+.guide .copy h2{font-size:clamp(1.55rem,3.05vw,2.6rem)}
+.guide .tabs a{text-align:center}
+@media(max-width:760px){
+  .guide .route h1 small{display:inline-block;font-size:.84rem;margin:2px 0 0 5px}
+  .guide .route nav a{font-size:clamp(.78rem,3.55vw,1rem);padding-inline:3px}
+  .guide #years{gap:4px;border:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .guide #years a{line-height:1.32;padding:3px 0;font-size:clamp(.8rem,3.45vw,1rem)}
+  .guide #years a[aria-current]{background:var(--blue);color:white}
+  .guide #years a:after{display:none}
+  .guide .copy h2{line-height:1.4}
+}

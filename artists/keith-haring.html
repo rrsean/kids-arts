@@ -11,14 +11,19 @@
   <title>凯斯·哈林 · 艺术家图书馆</title>
   <meta name="description" content="走进哈林的时代。看地铁粉笔画，读懂会说话的线条，在《整个世界》里找一找，再自己创作。">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="nav.css">
+  <script src="tour.js" defer></script>
   <script src="haring.js" defer></script>
   <script src="studio.js" defer></script>
 </head>
 <body class="exhibit">
-<header class="mast"><div class="wrap mastinner">
-  <a class="brand" href="./" aria-label="艺术家图书馆首页"><img alt="" src="book.svg" width="50" height="43"><span>艺术家图书馆<small>ARTIST LIBRARY</small></span></a>
-  <a class="museum" href="../"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 9L12 3 22 9Z M5 11V18M10 11V18M14 11V18M19 11V18M2 21H22"/></svg>名画博物馆</a>
-</div></header>
+<nav class="art-nav" aria-label="艺术探索">
+  <div>
+    <div class="brand"><img src="./book.svg" width="44" height="40" alt=""><span>艺术探索<small>ART EXPLORER</small></span></div>
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></svg>名画馆</a>
+    <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4Q7 3 12 6 17 3 22 4V19Q17 18 12 21 7 18 2 19Z M12 6V21"/></svg>艺术家图书馆</a>
+  </div>
+</nav>
 <main>
   <div class="route">
     <div class="wrap routebar">
@@ -46,7 +51,7 @@
         </div>
         <div class="puz-board">
           <div class="surface" id="puzzle">
-            <img src="https://artemagazine.it/wp-content/uploads/2024/06/tuttomondo-di-keith-haring.jpg" alt="色彩缤纷的比萨壁画，人物和动物交织在一起" width="1024" height="1016" draggable="false" loading="lazy">
+            <img alt="色彩缤纷的比萨壁画，人物和动物交织在一起" width="1024" height="1016" draggable="false" loading="lazy">
           </div>
           <div class="cap">Tuttomondo · 图源 ArteMagazine <button class="zoom" data-zoom="tutto2">放大看</button></div>
         </div>
@@ -115,5 +120,5 @@
   <div class="dialogbar"><b id="photo-caption"></b><button id="enlarge">看细节</button><button id="close-zoom">关闭</button></div>
   <div id="magnifier"><img alt="" id="bigpic"></div>
 </dialog>
-<footer class="foot"><div class="wrap"><a href="./">艺术家图书馆</a><span>名画博物馆</span><a href="./keith-haring.html#sources">图像与资料来源</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="./">← 换一位艺术家</a><a href="../">名画馆</a><a href="#sources">图像与资料来源</a></div></footer>
 </body></html>
