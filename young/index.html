@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fffaf0">
+  <title>小画家作品馆 · 艺术探索</title>
+  <meta name="description" content="把小画家的五幅原画和七幅 AI 再创作并排，放大同一个细节，一起找不同。">
+  <link rel="icon" href="../artists/book.svg">
+  <link rel="stylesheet" href="../artists/gallery.css?v=4">
+  <link rel="stylesheet" href="../artists/nav.css?v=2">
+  <link rel="stylesheet" href="young.css">
+  <script src="paintings.js" defer></script>
+  <script src="viewer.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+<nav class="art-nav" aria-label="艺术探索">
+  <div>
+    <div class="brand"><img src="../artists/book.svg" width="44" height="40" alt=""><span>艺术探索<small>ART EXPLORER</small></span></div>
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></svg>名画馆</a>
+    <a href="../artists/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4Q7 3 12 6 17 3 22 4V19Q17 18 12 21 7 18 2 19Z M12 6V21"/></svg>艺术家图书馆</a>
+    <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13q1-1 2 0l3 3q1 1 0 2L8 21l-6 1zM13 6l5 5M3 16l5 5M2 22l3-3m8 2q4-3 9-1"/></svg>小画家作品馆</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="collection" aria-labelledby="gallery-title">
+    <header class="intro">
+      <div>
+        <h1 id="gallery-title">小画家作品馆<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 28 17 7M22 37 46 15M29 49 54 44" fill="none" stroke="#ef402b" stroke-width="7" stroke-linecap="round"/></svg></h1>
+        <p>5 幅原画，7 幅 AI 再创作。点一幅画，放大找不同！</p>
+      </div>
+      <div class="view-switch" role="group" aria-label="切换封面">
+        <button aria-pressed="true" data-view="mix"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H3v16h5m8-16h5v16h-5M14 2l-4 20"/></svg>对照看</button>
+        <button aria-pressed="false" data-view="solo">只看原画</button>
+      </div>
+    </header>
+    <div id="wall"></div>
+    <noscript>请启用 JavaScript 来放大和切换作品。</noscript>
+  </section>
+  <section id="work" aria-labelledby="piece-title" hidden>
+    <div class="route-row">
+      <a id="back" href="#all"><span aria-hidden="true">←</span> 全部作品</a>
+      <div class="pager"><a id="prior" aria-label="上一幅"></a><b id="number"></b><a id="after" aria-label="下一幅"></a></div>
+    </div>
+    <div class="piece-head">
+      <h1 id="piece-title" tabindex="-1"></h1>
+      <div id="parts" role="group" aria-label="选择细节"></div>
+    </div>
+    <div id="guide"><span>点画放大，拖动画面看细节。</span><button id="compare">并排放大</button></div>
+    <div id="display"></div>
+    <div id="game">
+      <div class="game-top">
+        <h2 id="question"></h2><div id="answers" role="group" aria-labelledby="question"></div>
+      </div>
+      <div id="feedback" role="status"></div>
+    </div>
+    <div id="learn"><strong>去看艺术家的作品</strong></div>
+    <a class="next" id="next"></a>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span>原画出自小画家。标有 AI 的作品是用原画做的风格练习。</span><a href="../artists/friends.html#dragon">去看双人展 →</a></div></footer>
+<dialog id="viewer" aria-labelledby="lens-title">
+  <div class="lens-head">
+    <strong id="lens-title"></strong>
+    <div id="scale">
+      <button id="minus" aria-label="缩小">−</button><button id="zoom-value" aria-label="恢复初始大小">100%</button><button id="plus" aria-label="放大">＋</button>
+    </div>
+    <button id="close" autofocus>关闭</button>
+  </div>
+  <div id="viewport" aria-label="拖动画面查看细节，双击放大或还原"></div>
+  <div class="lens-foot">
+    <div id="variants" role="group" aria-label="选择画法"></div>
+    <div class="detail-step"><button id="part-prev" aria-label="上一个细节"></button><b id="lens-part"></b><button id="part-next" aria-label="下一个细节"></button></div>
+  </div>
+</dialog>
+</body>
+</html>

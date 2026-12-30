@@ -8,11 +8,15 @@
 .art-nav a[aria-current]{background:#151512;color:#fffaf0}
 .art-nav a:hover,.art-nav a:focus-visible{background:#ffda29;color:#151512;border-color:currentColor}
 .ov-info .artist-jump,.artist-jump{display:inline-block;color:#ffdc77;border-bottom:1px solid currentColor;margin:4px 0 6px;font-size:15px;text-decoration:none;font-weight:700}
-@media(max-width:700px){
-.art-nav>div{width:94%;height:62px;gap:4px}
+@media(max-width:840px){
+.art-nav>div{width:94%;height:64px;gap:4px}
 .art-nav .brand span{display:none}
-.art-nav img{width:33px}
-.art-nav a{width:auto;flex:1;font-size:clamp(.88rem,4.1vw,1.04rem);padding:0 2px;gap:5px;white-space:nowrap;height:43px}
-.art-nav svg{width:18px;height:18px}
+.art-nav img{width:36px}
+.art-nav a{width:auto;flex:1;font-size:clamp(.9rem,2.8vw,1.04rem);padding:0 2px;gap:5px;white-space:nowrap;height:46px}
+.art-nav svg{width:20px;height:20px}
 }
-@media(max-width:360px){.art-nav .brand{display:none}}
+@media(max-width:500px){
+.art-nav>div{height:70px;gap:3px}
+.art-nav .brand{display:none}
+.art-nav a{flex-direction:column;gap:2px;height:56px;font-size:clamp(.84rem,4.3vw,1rem)}
+}
