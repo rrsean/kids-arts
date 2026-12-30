@@ -1,0 +1,82 @@
+/* The three studies share a window shape, with individual framing per subject. */
+.dragon-jump{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);background:#81dfcf;padding:8px 14px;border-radius:5px;min-height:44px;box-shadow:2px 2px var(--ink)}
+.dragon-jump:hover{background:var(--yellow)}
+#dragon{scroll-margin-top:8px}
+.dragon-heading,.dragon-parts,.spot-row,.spot-answers,.large-bar,.large-switch{display:flex;gap:8px;align-items:center}
+.dragon-heading,.spot-row{justify-content:space-between;flex-wrap:wrap}
+.joint #dragon-title{margin:6px 0}
+.joint .dragon-intro{margin:9px 0 21px;font-size:1.04rem}
+.dragon-intro .phone-note{display:none}
+.dragon-parts button,.spot-answers button,.large-bar button,.large-switch button{font:inherit;font-weight:800;border:2px solid var(--ink);padding:8px 14px;border-radius:5px;min-height:44px;background:#fff}
+.dragon-parts button:hover,.large-switch button:hover,.spot-answers button:hover{background:#ffeda0}
+.dragon-parts [aria-pressed=true],.large-switch [aria-pressed=true],.spot-answers [aria-pressed=true]{background:var(--ink);color:white}
+.dragon-parts [aria-pressed=true]:hover,.large-switch [aria-pressed=true]:hover,.spot-answers [aria-pressed=true]:hover{background:var(--ink)}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.take[data-kind=haring]{--strip:#ffda29}
+.take[data-kind=pencil]{--strip:#fff}
+.take[data-kind=basquiat]{--strip:#80ddd7}
+.art-pick,.current-take button{width:100%;display:block;position:relative;border:var(--edge);background:var(--strip,#fff);cursor:zoom-in;border-radius:5px;overflow:hidden}
+.art-pick:hover,.current-take button:hover{box-shadow:3px 4px var(--ink)}
+.take-title{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;font-size:1.18rem;font-weight:900;border-bottom:2px solid}
+.take-title small{font-size:.85rem;font-weight:650}
+#dragon .crop{display:block;aspect-ratio:1;position:relative;overflow:hidden;width:100%;background:#e9e1d2;isolation:isolate}
+#dragon .crop img{position:absolute;left:0;top:0;width:100%;max-width:none;height:auto;max-height:none}
+.take figcaption,.current-take figcaption{font-size:1.04rem;line-height:1.74;margin-top:12px}
+.enlarge-label{position:absolute;right:8px;bottom:8px;background:var(--paper);border:1.6px solid var(--ink);padding:4px 9px;font-weight:800;border-radius:4px;line-height:1.45;font-size:.88rem}
+.spot-game{background:#ffefae;margin-top:22px;padding:17px 21px 18px;border-left:6px solid var(--ink)}
+.spot-row h3{flex:1 1 330px;line-height:1.6;font-size:1.08rem}
+.spot-answers{flex-wrap:wrap}
+.joint .spot-result{padding:11px 0 0;border-top:1px solid #b19444;font-size:1.02rem;margin:13px 0 0}
+.joint .make-art{border:0;padding:0;margin-top:30px}
+.joint .challenge{margin:0}
+.dragon-dialog{border:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;padding:0;background:#131310;color:white}
+.dragon-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.dragon-dialog::backdrop{background:#131310}
+.large-bar,.large-switch{justify-content:center;flex-wrap:wrap;gap:8px;background:var(--paper);color:var(--ink);padding:9px 4%}
+.large-bar{padding-top:max(10px,env(safe-area-inset-top))}
+.large-bar strong{margin-right:auto;font-size:1.2rem}
+.large-bar button,.large-switch button{font-size:1rem}
+.large-bar .large-close{background:var(--yellow)}
+.large-switch{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.large-body{min-height:0;min-width:0;display:flex;overflow:auto;overscroll-behavior:contain;container-type:size}
+#dragon .large-body .crop{width:min(100%,calc(80vh * var(--ratio)));width:min(100cqw,calc(100cqh * var(--ratio)));flex:none;margin:auto}
+#dragon .large-body.closer .crop{width:180%;width:calc(2.2 * min(100cqw,100cqh * var(--ratio)))}
+@media(max-width:950px){
+ .take-title{font-size:1.04rem;padding:8px 10px}
+ .take-title small{font-size:.75rem}
+ .dragon-heading{gap:10px}
+}
+@media(max-width:760px){
+ .joint .kicker{gap:9px;flex-wrap:wrap}
+ .joint .kicker a,.joint .kicker span{font-size:.9rem}
+ .dragon-jump{padding:6px 9px}
+ .joint #dragon{padding-top:17px}
+ .joint .dragon-intro{font-size:.96rem;line-height:1.65;margin:12px 0 13px}
+ .dragon-intro .phone-note{display:block}
+ .dragon-intro .wide-note{display:none}
+ .dragon-parts,.spot-answers,.large-switch{width:100%;gap:6px;flex-wrap:nowrap}
+ .dragon-parts button,.spot-answers button,.large-bar button,.large-switch button{font-size:clamp(.82rem,3.8vw,1rem);flex:1 0 auto;padding:6px 4px;white-space:nowrap}
+ .triptych{gap:8px}
+ .take figcaption{display:none}
+ .art-pick{cursor:pointer;border-width:2px}
+ .take-title{display:block;padding:6px 1px 4px;line-height:1.4;font-size:clamp(.82rem,3.55vw,1rem);letter-spacing:-.016em}
+ .take-title small{display:block;font-size:.72rem;line-height:1.43}
+ .art-pick:hover,.current-take button:hover{box-shadow:none}
+ .art-pick[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--blue)}
+ .current-take{margin-top:14px}
+ .current-take figcaption{margin-top:8px;line-height:1.65;font-size:1rem}
+ .current-take button{border-width:2px}
+ .spot-game{padding:11px 12px 14px;margin-top:14px;border-width:4px}
+ .spot-row h3{font-size:1rem}
+ .large-bar{gap:5px;padding-inline:10px}
+ .large-bar strong{font-size:.95rem}
+ .large-bar button{flex:0 0 auto;padding-inline:10px}
+ .large-switch{min-width:0}
+}
+@media(max-width:360px){
+ .joint .kicker{gap:5px}
+ .joint .kicker span{padding:2px 6px}
+ .joint .kicker a,.joint .kicker span{font-size:.81rem}
+ .large-bar strong{font-size:.85rem}
+ .large-bar button{padding-inline:6px}
+}

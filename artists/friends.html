@@ -35,6 +35,8 @@
 .joint .challenge h2{margin-top:0}
 @media(max-width:760px){.joint{padding:22px 0 30px}.joint .pals{grid-template-columns:1fr}.joint .pals figure{order:0}.joint .compare{display:grid;grid-template-columns:1fr;gap:18px}.joint .compare img{height:auto;max-height:60vh}.joint p{font-size:1.05rem}.joint .photo figcaption a{white-space:normal}.joint section+section,.joint details{margin-top:23px;padding-top:23px}.challenge{padding:14px}.challenge .choices{gap:10px}.joint .steps{gap:6px}.joint .steps button{padding:7px 9px}}
 </style>
+  <link rel="stylesheet" href="dragon.css">
+  <script src="dragon.js" defer></script>
 </head>
 <body>
 <nav class="art-nav" aria-label="艺术探索">
@@ -45,7 +47,7 @@
   </div>
 </nav>
 <main class="wrap joint">
-  <div class="kicker"><a href="./">← 艺术家图书馆</a><span>双人展</span></div>
+  <div class="kicker"><a href="./">← 艺术家图书馆</a><span>双人展</span><a class="dragon-jump" href="#dragon">三幅画对比 ↓</a></div>
   <h1>哈林和巴斯奎特</h1>
   <section class="spread together">
     <figure class="photo">
@@ -67,7 +69,7 @@
   </section>
   <section class="spread pals">
     <figure class="photo">
-      <img loading="lazy" src="https://content.ngv.vic.gov.au/col-images/api/PUBL018809/1280" alt="打领结的巴斯奎特搂着戴圆眼镜的哈林">
+      <img width="1280" height="1113" loading="lazy" src="https://content.ngv.vic.gov.au/col-images/api/PUBL018809/1280" alt="打领结的巴斯奎特搂着戴圆眼镜的哈林">
       <figcaption>1987 年 · 纽约惠特尼美国艺术博物馆 · 摄影 © George Hirose</figcaption>
     </figure>
     <div class="copy">
@@ -91,6 +93,59 @@
         <p>1988 年，巴斯奎特去世了。哈林为了纪念他，画了一大堆朋友爱画的三尖王冠。仔细看看，这一次，画布本身也有三个角。</p>
       </figure>
     </div>
+  </section>
+  <section id="dragon" aria-labelledby="dragon-title">
+    <div class="stamp">第四站 · 小画家实验室</div>
+    <div class="dragon-heading">
+      <h2 id="dragon-title">同一张画，三种画法</h2>
+      <div class="dragon-parts" role="group" aria-label="选择要比较的部位">
+        <button aria-pressed="true">全图</button><button aria-pressed="false">机械龙</button><button aria-pressed="false">骨架</button><button aria-pressed="false">漩涡</button><button aria-pressed="false">宝箱</button>
+      </div>
+    </div>
+    <p class="dragon-intro">中间是小画家的铅笔原稿，两边是 AI 用哈林和巴斯奎特的画法改画的。<strong class="phone-note">点小图换画法，点大图看细节。</strong><strong class="wide-note">点任意一幅画放大看。</strong></p>
+    <div class="triptych" role="group" aria-label="比较三张画">
+      <figure class="take" data-kind="haring">
+        <button class="art-pick" aria-label="放大看哈林风格的再创作">
+          <span class="take-title">哈林风格<small>AI 再创作</small></span>
+          <span class="crop"><img width="1254" height="1254" src="dragon-haring.webp" alt="亮黄色底上，蓝色方嘴机械龙有红色背鳍，旁边是跳动的黑色短线。"></span>
+        </button>
+        <figcaption>粗黑线把形状围起来。红、黄、蓝一块块涂平，小短线让画面像在蹦跳。</figcaption>
+      </figure>
+      <figure class="take" data-kind="pencil">
+        <button class="art-pick" aria-label="放大看小画家的铅笔原稿">
+          <span class="take-title">铅笔原稿<small>小画家原创</small></span>
+          <span class="crop"><img width="801" height="801" src="dragon-pencil.webp" alt="小画家的铅笔画，一竖一横两副骨架围着方嘴机械龙，右上有漩涡，左下有宝箱。"></span>
+        </button>
+        <figcaption>一副骨架竖着，一副横着。一条方嘴机械龙挤在中间。小画家用细细的斜线涂出了深浅。</figcaption>
+      </figure>
+      <figure class="take" data-kind="basquiat">
+        <button class="art-pick" aria-label="放大看巴斯奎特风格的再创作">
+          <span class="take-title">巴斯奎特风格<small>AI 再创作</small></span>
+          <span class="crop"><img width="1254" height="1254" src="dragon-basquiat.webp" alt="蓝绿和红色的笔触层层叠在一起，骨架戴上黄色王冠，右下角写着两遍 BONE。"></span>
+        </button>
+        <figcaption>粗线和细线叠在一起，颜色露着笔刷的痕迹。右下角的数字、箭头和单词也成了画的一部分。</figcaption>
+      </figure>
+    </div>
+    <figure class="current-take" hidden>
+      <button aria-haspopup="dialog"><span class="crop"><img alt=""></span><span class="enlarge-label">放大看</span></button>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <div class="spot-game">
+      <div class="spot-row">
+        <h3 id="spot-question">哪个版本把画纸右下角的空地变成了写字的地方？</h3>
+        <div class="spot-answers" role="group" aria-labelledby="spot-question">
+          <button>哈林风格</button><button>铅笔原稿</button><button>巴斯奎特风格</button>
+        </div>
+      </div>
+      <p class="spot-result" role="status" hidden></p>
+    </div>
+    <dialog class="dragon-dialog" aria-labelledby="large-title">
+      <div class="large-bar"><strong id="large-title"></strong><button class="large-scale">看细节</button><button class="large-close" autofocus>关闭</button></div>
+      <div class="large-body"><div class="crop"><img alt=""></div></div>
+      <div class="large-switch" aria-label="切换画法" role="group"><button>哈林风格</button><button>铅笔原稿</button><button>巴斯奎特风格</button></div>
+    </dialog>
+  </section>
+  <section class="make-art">
     <div class="challenge">
       <h2>给朋友留一个记号</h2>
       <p>每人想一个代表自己的图形。一个人先画，另一个人接着画，让两个图形碰个面。最后交换位置，给对方的图形添一笔。</p>
@@ -99,6 +154,7 @@
   </section>
   <details id="credits">
     <summary>图像与资料来源</summary>
+    <p>第四站里的铅笔画由小画家原创，这里展示照片的绘画部分。两幅彩色图是根据这张画生成的 AI 风格练习，供观察和比较。前三站的作品与照片来源如下。</p>
     <p>合画、合影及哈林的纪念画出自澳大利亚维多利亚州国立美术馆的<a href="https://www.ngv.vic.gov.au/exhibition/keith-haring-jean-michel-basquiat/">双人展 Crossing Lines</a>及<a href="https://www.ngv.vic.gov.au/exhibition/keith-haring-jean-michel-basquiat-archive/">展览档案</a>。合影由 George Hirose 拍摄。</p>
     <p><a href="https://www.thebroad.org/art/jean-michel-basquiat/strings-two">The Broad · With Strings Two</a>。哈林作品 © Keith Haring Foundation。巴斯奎特作品 © The Estate of Jean-Michel Basquiat. Licensed by Artestar, New York.</p>
     <p><a href="https://www.basquiat.com/70s-slider">巴斯奎特家族年表 · 相识</a>　<a href="https://www.basquiat.com/80s-slider">两人的展览</a>　<a href="https://www.pamm.org/en/guide/jean-michel-basquiat-figures-signs-symbols/">佩雷斯美术馆 · 王冠</a></p>
@@ -112,7 +168,7 @@
     [68,85.4,8,8.9,'这颗心旁边有几条短线，像不像在跳动？再找找另一颗小红心。']
   ];
   const ring=document.getElementById('ring'),note=document.getElementById('observation');
-  const start=note.textContent,buttons=[...document.querySelectorAll('.steps button')];
+  const start=note.textContent,buttons=[...document.querySelectorAll('.together .steps button')];
   buttons.forEach((button,i)=>{
     button.setAttribute('aria-pressed','false');
     button.onclick=()=>{

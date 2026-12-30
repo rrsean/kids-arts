@@ -87,3 +87,15 @@
  .duet-info strong{top:7px;left:7px;padding:2px 6px}
 }
 @media(max-width:359px){.duet-photo{aspect-ratio:1.88}}
+.duet{position:relative}
+.duet-links{display:flex;gap:0 18px;flex-wrap:wrap}
+.duet-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-size:1rem;font-weight:850}
+.duet-start:after{content:"";position:absolute;inset:0;z-index:1}
+.duet-links .duet-dragon{position:relative;z-index:2}
+.duet-links a:hover{color:var(--blue)}
+.duet:focus-within{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:590px){
+ .duet-links{width:100%;gap:0}
+ .duet-links a{font-size:.9rem;min-height:42px}
+ .duet-info{padding-block:9px 4px;gap:5px}
+}

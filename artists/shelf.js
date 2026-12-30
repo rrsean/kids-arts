@@ -28,12 +28,11 @@
     img.onerror=()=>{img.replaceWith(Object.assign(document.createElement('b'),{textContent:artist.en}))};
     return card;
   });
-  const feature=document.createElement('a');
-  feature.href='friends.html';
+  const feature=document.createElement('div');
   feature.className='duet';
   feature.innerHTML=`
     <div class="duet-photo"><img src="https://content.ngv.vic.gov.au/col-images/api/EXHI056629/1280" alt="哈林和巴斯奎特合画的《无题》局部"></div>
-    <div class="duet-info"><strong>双人展</strong><h2>哈林和巴斯奎特</h2><p>一张纸，两支笔。他们一起画画时，留下了哪些记号？</p><span>一起看画 →</span></div>`;
+    <div class="duet-info"><strong>双人展</strong><h2>哈林和巴斯奎特</h2><p>一张纸，两支笔。他们一起画画时，留下了哪些记号？</p><div class="duet-links"><a class="duet-start" href="friends.html">一起看画 →</a><a class="duet-dragon" href="friends.html#dragon">三幅画对比 →</a></div></div>`;
   const look=document.getElementById('look'), clear=document.getElementById('reset-shelf');
   const status=document.getElementById('matches');
   const lucky=document.getElementById('lucky');
@@ -54,7 +53,9 @@
       rows.push(book);
     }
     if(!q)rows.splice(byYear?rows.length:1,0,feature);
-    if(q&&/双人展|合画|一堆王冠|两位朋友|哈林和巴斯奎特/.test(q))rows.push(feature);
+    const compare=/机械龙|骨架|漩涡|宝箱|铅笔|小画家|原画|三幅画|三种画法|对比|方嘴龙/.test(q);
+    if(q&&(compare||/双人展|合画|一堆王冠|两位朋友|哈林和巴斯奎特/.test(q)))rows.push(feature);
+    feature.dataset.match=compare?'dragon':'exhibit';
     clear.hidden=!look.value;status.hidden=!q;
     status.textContent=rows.length?'找到 '+rows.length+' 项':'没找到。试试「王冠」「南瓜」或「地铁」。';
     order.disabled=found.length<2;
@@ -69,7 +70,7 @@
   look.oninput=refresh;
   clear.onclick=()=>{look.value='';refresh();look.focus()};
   look.onkeydown=e=>{
-    if(e.key==='Enter'&&!e.isComposing&&look.value.trim())shelf.querySelector('.entry,.duet')?.click();
+    if(e.key==='Enter'&&!e.isComposing&&look.value.trim())shelf.querySelector('.entry,.duet[data-match=dragon] .duet-dragon,.duet[data-match=exhibit] .duet-start')?.click();
   };
   lucky.onclick=()=>location.assign(artists[Math.floor(Math.random()*artists.length)].page);
   refresh();
